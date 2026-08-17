@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- index.html — 사후관리 AI · 랜덤 피드 + 핵심 노출 시뮬레이터 | version: 1.0.0 -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>랜덤 피드 + 핵심 노출 시뮬레이터</title>
+
+<!-- 스타일시트 -->
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header>
+  <h1>🗂️ 랜덤 피드 + 핵심 노출 시뮬레이터</h1>
+  <p>퀘스트가 진행될수록 그룹이 누적되고, 일반 게시글은 랜덤 셔플 · 핵심 게시글(단서)은 피드 상단 1~3번째 안에 랜덤 배치되는 방식을 시각적으로 검증하는 도구입니다.</p>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="sim">시뮬레이터</button>
+    <button class="tab-btn" data-tab="edit">게시글 편집</button>
+    <button class="tab-btn" data-tab="intent">기획 의도</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===================== 시뮬레이터 ===================== -->
+  <section class="tabpane active" id="tab-sim">
+    <div class="sim-layout">
+
+      <!-- 컨트롤 패널 -->
+      <div>
+        <div class="card">
+          <h3>퀘스트 선택</h3>
+          <div class="quest-btns" id="questBtns"></div>
+          <button class="add-quest-btn" id="addQuestBtn" style="width:100%;margin-top:8px;">+ 다음 퀘스트 그룹 추가</button>
+        </div>
+
+        <div class="card">
+          <h3>표시 옵션</h3>
+          <div class="row">
+            <span class="label">핵심 게시글 하이라이트</span>
+            <label class="switch">
+              <input type="checkbox" id="highlightToggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="row">
+            <span class="label">최대 노출 게시글 수</span>
+            <input type="number" class="num-input" id="capInput" value="20" min="1" max="200">
+          </div>
+          <button class="btn" id="reshuffleBtn">🔀 다시 섞기</button>
+          <button class="btn ghost" id="resetBtn">기본 데이터로 초기화</button>
+          <p class="hint">초과분 처리: 누적된 일반 게시글이 최대 개수를 넘으면 가장 오래된(먼저 추가된) 게시글부터 풀에서 제외합니다. (기획 문서에 방향 미명시 — 임의 가정, 편집 탭에서 데이터로 검증하세요)</p>
+        </div>
+
+        <div class="card">
+          <h3>현재 상태</h3>
+          <div class="row"><span class="label">현재 퀘스트</span><span class="value" id="statQuest">-</span></div>
+          <div class="row"><span class="label">누적 일반 게시글 풀</span><span class="value" id="statPool">-</span></div>
+          <div class="row"><span class="label">실제 노출 개수</span><span class="value" id="statShown">-</span></div>
+          <div class="row"><span class="label">핵심 게시글</span><span class="value core" id="statCoreLabel">-</span></div>
+          <div class="row"><span class="label">핵심 게시글 노출 위치</span><span class="value core" id="statCorePos">-</span></div>
+        </div>
+      </div>
+
+      <!-- 폰 목업 -->
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="status-bar"><span id="clock">9:41</span><span>🔋 100%</span></div>
+            <div class="app-bar">
+              <span>📱 SNS 피드</span>
+              <span class="quest-tag" id="appBarQuest">퀘스트 1</span>
+            </div>
+            <div class="feed" id="feedEl"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 설명 -->
+      <div>
+        <div class="card">
+          <h3>이 화면이 보여주는 것</h3>
+          <p class="hint" style="font-size:12.5px;line-height:1.7;">
+            현재 선택한 퀘스트까지 누적된 <b style="color:var(--text)">모든 그룹의 일반 게시글</b>이 랜덤 순서로 섞여 노출됩니다.<br><br>
+            그중 <b style="color:var(--core)">현재 퀘스트 그룹의 핵심 게시글 1개</b>만 피드 상단 1~3번째 사이 임의 위치에 삽입됩니다.<br><br>
+            이전 퀘스트의 핵심 게시글은 이미 발견된 단서로 간주하여 피드에서 더 이상 강조 노출되지 않고, 해당 그룹의 <i>일반 게시글 풀</i>에는 남지 않습니다(그룹 내 일반 게시글만 계속 누적).
+          </p>
+          <button class="btn ghost" id="revealInfoBtn" style="margin-top:10px;">하이라이트 끄고 플레이어 시점으로 보기</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== 편집 ===================== -->
+  <section class="tabpane" id="tab-edit">
+    <div class="group-grid" id="groupGrid"></div>
+  </section>
+
+  <!-- ===================== 기획 의도 ===================== -->
+  <section class="tabpane" id="tab-intent">
+    <div class="intent-grid">
+      <div class="intent-card wide">
+        <h4>📌 랜덤 피드 + 핵심 노출 방식</h4>
+        <p>피드에 노출될 게시글 그룹을 만들고, 각 퀘스트에서 단서와 직결된 게시글을 하나씩 지정한다. 1번 그룹의 핵심 게시물 1개, 2번 그룹의 핵심 게시물 1개... 이런 식으로 그룹마다 1개의 핵심 게시글을 포함한다.</p>
+      </div>
+
+      <div class="intent-card">
+        <h4>🎯 기획의도 &amp; 기대효과</h4>
+        <p>핵심 게시글(현재 퀘스트의 단서와 관련이 있는 게시글)을 피드 상단에 노출시키기 위함</p>
+        <ol>
+          <li>단서에 대한 힌트를 제공</li>
+          <li>어느 정도의 찾는 재미도 충족</li>
+          <li>피드에 노출된 다른 게시글로 현실 SNS라고 느껴지는 몰입감을 제공</li>
+          <li>해시태그를 거치는 정석 루트와 피드에서 찾는 지름길 루트 등 2가지 이상의 선택지를 제공하여 여러 방식의 플레이 경험을 제공</li>
+        </ol>
+      </div>
+
+      <div class="intent-card">
+        <h4>⚙️ 누적 / 상한 규칙</h4>
+        <ol>
+          <li>일반 게시글은 퀘스트가 거듭될수록 계속 쌓이도록 설계 (예: 퀘스트 2라면 1번 + 2번 그룹의 일반 게시글을 랜덤 정렬)</li>
+          <li>최대 게시수 제한이 필요하다면 게시글 20개로 설정</li>
+        </ol>
+        <div class="flow-note">시뮬레이터의 "최대 노출 게시글 수" 값과 동일한 개념입니다. 기본값 20으로 설정되어 있습니다.</div>
+      </div>
+
+      <div class="intent-card wide">
+        <h4>🔀 퀘스트별 진행 흐름 (원본 기획서 기준)</h4>
+        <p><b style="color:var(--text)">퀘스트 1 시작</b> → 1번 그룹 피드에 노출 → ① 1번 그룹 일반 게시글 랜덤 정렬 → ② 1번 그룹 핵심 게시글을 상단 1~3번째 안에 배치</p>
+        <p><b style="color:var(--text)">퀘스트 2 시작</b> → 1+2번 그룹 피드에 노출 → ① 1+2번 그룹 일반 게시글 랜덤 정렬 → ② 2번 그룹 핵심 게시글을 상단 1~3번째 안에 배치</p>
+        <p><b style="color:var(--text)">퀘스트 3 시작 (반복)</b> → 같은 패턴이 그룹을 늘려가며 반복</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 앱 로직 -->
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>
