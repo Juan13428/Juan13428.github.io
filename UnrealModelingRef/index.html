@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unreal Modeling Reference</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Unreal Modeling Reference</h1>
+    <span class="subtitle">언리얼 엔진 모델링 기능 카탈로그</span>
+    <span id="app-version"></span>
+  </header>
+
+  <div class="search-bar">
+    <input id="search-input" type="text" placeholder="기능 이름, 설명, 태그로 검색... (예: bevel, uv, boolean)" />
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h3>카테고리</h3>
+      <div id="category-list"></div>
+    </aside>
+
+    <main class="main">
+      <div id="result-count"></div>
+      <div id="feature-grid"></div>
+    </main>
+  </div>
+
+  <div id="detail-panel"></div>
+  <div id="lightbox"></div>
+
+  <!-- file:// 실행용 폴백 데이터 (fetch가 막힐 때만 사용됨) -->
+  <script src="data/data-fallback.js"></script>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/search.js"></script>
+  <script src="assets/js/view-list.js"></script>
+  <script src="assets/js/view-detail.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

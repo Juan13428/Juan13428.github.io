@@ -1,0 +1,14 @@
+[
+  { "id": "create", "name": "생성 (Create)", "desc": "기본 도형 및 프리미티브 메시를 새로 만드는 도구" },
+  { "id": "polyedit", "name": "폴리곤 편집 (PolyEdit)", "desc": "정점·엣지·면 단위로 메시를 직접 편집하는 도구" },
+  { "id": "polygroup", "name": "PolyGroup", "desc": "메시를 서브 그룹으로 나누고 그룹 단위로 다루는 도구" },
+  { "id": "deform", "name": "디폼 / 스컬프트 (Deform)", "desc": "브러시·함수 기반으로 메시 형태를 변형하는 도구" },
+  { "id": "transform", "name": "트랜스폼 (Transform)", "desc": "오브젝트 정렬, 피벗, 트랜스폼 굽기(Bake) 관련 도구" },
+  { "id": "meshops", "name": "메시 연산 (MeshOps)", "desc": "불리언, 병합, 리메시, 단순화 등 메시를 가공하는 연산" },
+  { "id": "voxel", "name": "복셀 (Voxel)", "desc": "복셀 표현으로 변환해 처리하는 불리언·블렌드·솔리디파이 도구" },
+  { "id": "uv", "name": "UV", "desc": "UV 언랩, 레이아웃, 시접(Seam) 편집 도구" },
+  { "id": "attributes", "name": "속성 / 베이킹 (Attributes & Baking)", "desc": "버텍스 컬러, 텍스처 베이크, 메시 속성 편집 도구" },
+  { "id": "volumes", "name": "볼륨 변환 (Volumes)", "desc": "메시 ↔ 볼륨(BSP) 상호 변환 도구" },
+  { "id": "geoscript", "name": "지오메트리 스크립트 (Geometry Script)", "desc": "블루프린트/파이썬으로 메시를 절차적으로 생성·수정하는 스크립팅 시스템" },
+  { "id": "staticmesh", "name": "스태틱 메시 에디터", "desc": "LOD, 콜리전, 소켓, Nanite 등 모델링 결과물을 다듬는 스태틱 메시 에디터 기능" }
+]
