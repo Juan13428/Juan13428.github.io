@@ -1,9 +1,15 @@
-// state.js v1.1.0 — 전역 상태 · 데이터 로드
-const APP_VERSION = '1.1.0';
+// state.js v1.2.0 — 전역 상태 · 데이터 로드
+const APP_VERSION = '1.2.0';
 
-// S: 로드된 데이터, U: UI 상태(검색어, 활성 카테고리, 선택 기능, 라이트박스 이미지 인덱스)
+// S: 로드된 데이터, U: UI 상태(검색어, 활성 카테고리, 선택 기능, 라이트박스 인덱스, 대기 중인 업로드)
 const S = { categories: [], features: [] };
-const U = { query: '', activeCategoryIds: new Set(), selectedFeatureId: null, lightboxIndex: null };
+const U = {
+  query: '',
+  activeCategoryIds: new Set(),
+  selectedFeatureId: null,
+  lightboxIndex: null,
+  pendingUploads: [], // [{ uid, file, objectUrl, caption, slug }] — 현재 선택된 기능에만 유효
+};
 
 async function loadData() {
   try {

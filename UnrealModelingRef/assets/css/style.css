@@ -413,6 +413,150 @@ body {
 
 .lightbox-count { color: var(--text-dim); }
 
+/* 이미지 반자동 업로드 */
+.upload-dropzone {
+  display: block;
+  margin-top: 8px;
+  padding: 18px 12px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.upload-dropzone:hover { border-color: var(--accent); color: var(--text); }
+
+.upload-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+}
+
+.upload-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex: 0 0 auto;
+  background: #000;
+}
+
+.upload-fields {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.upload-fields input[type="text"] {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text);
+  font-size: 12.5px;
+}
+
+.upload-fields input[type="text"]:focus { outline: none; border-color: var(--accent); }
+
+.upload-filename-preview {
+  font-size: 11px;
+  color: var(--text-dim);
+  word-break: break-all;
+}
+
+.upload-filename-preview code {
+  background: #1a1d23;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.upload-item-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.upload-item-actions button {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.upload-item-actions button:hover { background: var(--bg-card-hover); }
+.upload-remove-btn { color: var(--warn-text); }
+
+.upload-json-head {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.upload-json-output {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: #14171b;
+  color: var(--text);
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 11.5px;
+  resize: vertical;
+}
+
+.upload-actions-row {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.upload-actions-row button {
+  font-size: 12.5px;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.upload-actions-row .btn-primary {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.upload-actions-row button:hover { background: var(--bg-card-hover); }
+
+.upload-hint {
+  margin-top: 10px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+
+.upload-hint code {
+  background: #1a1d23;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
 @media (max-width: 720px) {
   .layout { flex-direction: column; }
   .sidebar { width: 100%; flex: none; border-right: none; border-bottom: 1px solid var(--border); min-height: auto; }

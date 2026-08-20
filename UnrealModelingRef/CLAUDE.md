@@ -18,7 +18,8 @@ UnrealModelingRef/
 │       ├── state.js           ← 전역 상태 · 데이터 로드 · esc()
 │       ├── search.js          ← 검색/필터 순수 함수
 │       ├── view-list.js       ← 카테고리 사이드바 · 기능 카드 그리드
-│       ├── view-detail.js     ← 기능 상세 패널 · 이미지 갤러리 · 라이트박스
+│       ├── upload.js          ← 이미지 반자동 첨부: 파일명 규칙 · JSON 생성 · 다운로드 트리거
+│       ├── view-detail.js     ← 기능 상세 패널 · 이미지 갤러리 · 라이트박스 · 업로드 UI
 │       └── app.js             ← 진입점: App 액션 객체 · render() · 초기화
 ├── data/
 │   ├── categories.json        ← 카테고리 목록 (여기를 수정한다)
@@ -52,7 +53,7 @@ node scripts/sync-fallback.mjs    # categories.json / features.json을 고쳤다
 - 기본 데이터는 `data/categories.json`, `data/features.json`만 수정하고,
   `node scripts/sync-fallback.mjs`를 실행한다. `data/data-fallback.js`는 자동 생성물이므로
   직접 편집하지 말 것 (`file://` 실행용 폴백).
-- **로드 순서를 지킨다**: `data-fallback.js → state.js → search.js → view-*.js → app.js`.
+- **로드 순서를 지킨다**: `data-fallback.js → state.js → search.js → upload.js → view-*.js → app.js`.
 
 ### 2. 데이터 스키마
 
@@ -92,6 +93,29 @@ node scripts/sync-fallback.mjs    # categories.json / features.json을 고쳤다
   일치하는지 확인한다 (존재하지 않는 파일을 참조하면 ⛔ 오류로 잡힌다).
 - UI: 상세 패널에 썸네일 그리드로 표시되고, 클릭하면 라이트박스(전체화면 확대 보기)가 열린다.
   이미지가 여러 장이면 라이트박스에서 ‹ › 버튼 또는 방향키(←/→)로 넘기고, Esc로 닫는다.
+
+### 2-2. 웹페이지에서 이미지 준비 (반자동 업로드 UI)
+정적 사이트라 브라우저에서 올린 파일이 서버에 자동 저장되지는 않는다. 대신 상세 패널
+하단 "이미지 추가 (반자동)" 영역이 **파일명 정리 + JSON 생성까지만** 대신해주고,
+폴더에 넣는 것과 `features.json`에 붙여넣는 것은 사용자가 마지막으로 손으로 한다.
+
+1. 상세 패널을 열고 이미지를 드롭존에 끌어놓거나 클릭해서 선택한다 (`assets/js/upload.js`,
+   `renderUploadSection()` in `view-detail.js`).
+2. 각 이미지마다 "설명(캡션)"과 "파일명 키워드(영문)"를 입력한다. 파일명은
+   `NN-<키워드>.<확장자>`로 자동 계산되어 미리보기에 표시된다 (`uploadFileName()`).
+   순번(`NN`)은 그 기능에 이미 등록된 `images.length` 다음부터 이어진다.
+3. "전체 다운로드"를 누르면 각 파일이 계산된 파일명 그대로 다운로드된다
+   (`triggerFileDownload()` — 실제 파일을 서버에 올리는 게 아니라 브라우저 다운로드일 뿐이다).
+4. "JSON 복사"로 `features.json`의 `images` 배열에 붙여넣을 JSON을 클립보드에 복사한다
+   (`buildUploadJson()`).
+5. 사용자가 다운로드된 파일을 `assets/images/<featureId>/`에 옮기고, JSON을
+   `data/features.json`의 해당 기능에 붙여넣은 뒤 `node scripts/validate.mjs`로 확인한다.
+
+- `U.pendingUploads`는 순전히 브라우저 메모리 상태(새로고침하면 사라짐)이며, 기능을
+  바꾸거나 상세 패널을 닫으면 `clearPendingUploads()`가 정리한다(`URL.revokeObjectURL` 포함).
+  이 상태를 `S`(저장 데이터)에 섞지 말 것 — 아직 커밋되지 않은 준비 중 항목이다.
+- File System Access API(`showDirectoryPicker` 등)로 폴더에 직접 쓰는 방식은 Chrome/Edge
+  전용이라 채택하지 않았다. 지금 방식은 모든 브라우저에서 동작한다.
 
 ### 3. 출력 이스케이프
 - 템플릿 문자열로 HTML을 만들기 때문에 데이터를 삽입할 때는 항상 `esc()`(state.js)를 거친다.

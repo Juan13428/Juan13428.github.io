@@ -1,4 +1,4 @@
-// view-detail.js v1.1.0 — 선택한 기능의 상세 패널 · 이미지 갤러리 · 라이트박스
+// view-detail.js v1.2.0 — 선택한 기능의 상세 패널 · 이미지 갤러리 · 라이트박스 · 반자동 업로드
 
 function renderDetail() {
   const el = document.getElementById('detail-panel');
@@ -26,6 +26,7 @@ function renderDetail() {
     </div>
     <div class="detail-tags">${(f.tags || []).map((t) => `<span class="tag">#${esc(t)}</span>`).join('')}</div>
     ${renderGallerySection(images)}
+    ${renderUploadSection(f)}
   `;
 }
 
@@ -43,6 +44,56 @@ function renderGallerySection(images) {
         )
         .join('')}
     </div>
+  `;
+}
+
+function renderUploadSection(f) {
+  const existingCount = (f.images || []).length;
+  const items = U.pendingUploads;
+
+  const rows = items
+    .map((item, i) => {
+      const position = existingCount + i + 1;
+      const filePath = uploadFilePath(f.id, item, position);
+      return `
+        <div class="upload-item">
+          <img class="upload-thumb" src="${item.objectUrl}" alt="">
+          <div class="upload-fields">
+            <input type="text" class="upload-caption" data-uid="${item.uid}" placeholder="설명 (예: 베벨 적용 전/후)" value="${esc(item.caption)}">
+            <input type="text" class="upload-slug" data-uid="${item.uid}" placeholder="파일명 키워드 (영문, 예: before-after)" value="${esc(item.slug)}">
+            <div class="upload-filename-preview"><code>${esc(filePath)}</code></div>
+          </div>
+          <div class="upload-item-actions">
+            <button data-action="upload-download-one" data-uid="${item.uid}">↓ 다운로드</button>
+            <button class="upload-remove-btn" data-action="upload-remove" data-uid="${item.uid}" aria-label="삭제">✕</button>
+          </div>
+        </div>`;
+    })
+    .join('');
+
+  const jsonBlock = items.length
+    ? `
+    <div class="upload-json-head">features.json 의 "images" 배열에 붙여넣을 JSON</div>
+    <textarea class="upload-json-output" readonly rows="${Math.min(items.length * 3 + 1, 12)}">${esc(buildUploadJson(f.id, items, existingCount))}</textarea>
+    <div class="upload-actions-row">
+      <button class="btn-primary" data-action="upload-download-all">전체 다운로드</button>
+      <button data-action="upload-copy-json">JSON 복사</button>
+    </div>
+    <div class="upload-hint">
+      1) 다운로드된 파일을 <code>assets/images/${esc(f.id)}/</code> 폴더에 넣기
+      → 2) 위 JSON을 복사해 <code>data/features.json</code>의 "${esc(f.id)}" 기능 <code>images</code> 배열에 붙여넣기
+      → 3) <code>node scripts/validate.mjs</code> 실행
+    </div>`
+    : '';
+
+  return `
+    <div class="detail-gallery-head">이미지 추가 (반자동)</div>
+    <label class="upload-dropzone" id="upload-dropzone">
+      이미지를 여기로 끌어놓거나 클릭해서 선택하세요
+      <input type="file" id="upload-input" accept="image/*" multiple hidden>
+    </label>
+    ${rows}
+    ${jsonBlock}
   `;
 }
 
