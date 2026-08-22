@@ -2,7 +2,7 @@
 - [설녀 — 잊혀진 설산의 수호자 (컨셉 기획서)](https://juan13428.github.io/ConceptDesign/index.html)
 
 **AfterLifeAI**
-- [답장 합성 프로토타입](https://juan13428.github.io/AfterLifeAI/index.html)
+- [답장 합성 프로토타입](https://juan13428.github.io/AfterLifeAI/reply-synthesis/index.html)
 - [단서를 찾아라! — SNS 탐색 시뮬레이터 (와이어프레임)](https://juan13428.github.io/AfterLifeAI/TteokbokkiSNS/index.html)
 - [Instory Planner — 사후관리 AI SNS 기획 툴](https://juan13428.github.io/AfterLifeAI/InstoryPlanner/index.html)
 - [Ch.0 튜토리얼 시뮬레이터](https://juan13428.github.io/AfterLifeAI/tutorial/index.html)
