@@ -172,7 +172,7 @@ section: 사후관리 AI
 
 ---
 layout: two-cols
-label: PROTOTYPE 01 · 2026.06.28
+label: PROTOTYPE 01
 section: 사후관리 AI
 ---
 
@@ -203,7 +203,7 @@ section: 사후관리 AI
 
 ---
 layout: two-cols
-label: PROTOTYPE 02 · 2026.07.22
+label: PROTOTYPE 02
 section: 사후관리 AI
 ---
 
@@ -233,7 +233,7 @@ section: 사후관리 AI
 
 ---
 layout: default
-label: PROTOTYPE 03 · 2026.07.26
+label: PROTOTYPE 03
 section: 사후관리 AI
 ---
 
@@ -275,7 +275,7 @@ section: 사후관리 AI
 
 ---
 layout: default
-label: PROTOTYPE 04 · 2026.08.03~04
+label: PROTOTYPE 04
 section: 사후관리 AI
 ---
 
@@ -337,7 +337,7 @@ section: 사후관리 AI
 
 ---
 layout: two-cols
-label: PROTOTYPE 05 · 2026.08.17
+label: PROTOTYPE 05
 section: 사후관리 AI
 ---
 
