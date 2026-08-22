@@ -8,8 +8,6 @@
 - [0챕터: 3주만의 답장](https://juan13428.github.io/AfterLifeAI/three-weeks-reply/index.html)
 - [0챕터 갑작스러운 중재_1 메신저 시뮬레이터](https://juan13428.github.io/AfterLifeAI/sister-mediation/index.html)
 - [랜덤 피드 + 핵심 노출 시뮬레이터](https://juan13428.github.io/AfterLifeAI/random-feed-simulator/index.html)
-
-**사후관리 AI 관련 프로토타입**
 - [단서를 찾아라! — SNS 탐색 시뮬레이터 (와이어프레임)](https://juan13428.github.io/TteokbokkiSNS/index.html)
 - [Instory Planner — 사후관리 AI SNS 기획 툴](https://juan13428.github.io/InstoryPlanner/index.html)
 
