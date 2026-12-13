@@ -1,0 +1,1 @@
+{"name": "환상공방 : Mythic Forge", "short_name": "환상공방", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#24202b", "theme_color": "#24202b", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
