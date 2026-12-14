@@ -31,7 +31,7 @@ const RESEARCH = {
       "농도가 높을수록 냉각이 느려진다.",
       "고온 금속과 접촉할 때 탄성층이 형성된다."
     ],
-    "purchasePrice": 4,
+    "purchasePrice": 3,
     "initialStock": 10,
     "methods": {
       "heat": {
@@ -132,7 +132,7 @@ const RESEARCH = {
       "너무 빠르거나 느린 타격은 공명을 방해한다.",
       "연화 온도 부근에서 공명이 강하다."
     ],
-    "purchasePrice": 5,
+    "purchasePrice": 4,
     "initialStock": 10
   },
   "dragon": {
@@ -167,7 +167,7 @@ const RESEARCH = {
       "비늘 결과 평행한 방향이 유리하다.",
       "과열하면 비늘 결합이 약해진다."
     ],
-    "purchasePrice": 6,
+    "purchasePrice": 5,
     "initialStock": 10,
     "methods": {
       "combine_elasticFiber": {

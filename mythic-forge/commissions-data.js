@@ -40,7 +40,7 @@ const NPC_ORDERS = [
     "stats": {
       "magic": 45
     },
-    "reward": 260,
+    "reward": 300,
     "rep": 3,
     "requires": [
       "rookie"
@@ -58,7 +58,7 @@ const NPC_ORDERS = [
     "stats": {
       "hard": 45
     },
-    "reward": 280,
+    "reward": 320,
     "rep": 3,
     "requires": [
       "guard"
@@ -76,7 +76,7 @@ const NPC_ORDERS = [
     "stats": {
       "tough": 45
     },
-    "reward": 300,
+    "reward": 340,
     "rep": 3,
     "requires": [
       "guard"
