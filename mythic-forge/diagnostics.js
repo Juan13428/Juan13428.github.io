@@ -1,0 +1,13 @@
+(()=>{'use strict';
+const panel=document.createElement('section');panel.innerHTML='<h3>실행 환경 진단</h3><button type="button">읽기 전용 점검 실행</button><pre style="white-space:pre-wrap"></pre>';document.getElementById('gameSettings').append(panel);
+panel.querySelector('button').onclick=()=>{const out=[],check=(name,fn)=>{try{out.push((fn()?'PASS ':'FAIL ')+name);}catch(e){out.push('FAIL '+name+': '+e.message);}};
+check('필수 화면 9개',()=>['hub','forge','assembly','lab','shop','expedition','facilities','codex','inventory'].every(k=>k==='forge'?!!document.querySelector('main'):!!document.getElementById(k)));
+check('저장소 접근',()=>{localStorage.getItem('mythic-v1');return true;});
+check('도트 렌더러',()=>{const c=document.createElement('canvas');window.drawMaterialPixel(c,'frostResin');return c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0);});
+check('연구 데이터',()=>Object.keys(RESEARCH).every(k=>g.save.lab[k]&&Number.isInteger(g.save.researchStock[k])));
+check('팝업 지원',()=>typeof document.getElementById('eventDialog').showModal==='function');
+check('오디오 지원',()=>!!(window.AudioContext||window.webkitAudioContext));
+check('제작 상태',()=>g.stage>=-1&&g.stage<=2);
+check('상점 식별번호',()=>new Set(g.save.shop.items.map(x=>x.id)).size===g.save.shop.items.length&&g.save.shop.items.every(x=>x.id<g.save.shop.next));
+panel.querySelector('pre').textContent=out.join('\n')+'\n화면 '+innerWidth+'×'+innerHeight+' · 저장 기록 변경 없음';};
+})();
