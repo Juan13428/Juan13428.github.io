@@ -344,5 +344,119 @@ const DISCOVERIES = [
     "detail": "고온에서 열을 저장하는 결정이 형성된다.",
     "hint": "용병 파견으로 소재를 확보하고 연구하세요.",
     "source": "ember"
+  },
+  {
+    "id": "material:frostResin",
+    "type": "물질",
+    "name": "서리 수지",
+    "detail": "서리 결정의 냉기를 수지 내부에 고정해 마력 손실을 줄인다.",
+    "hint": "복합 소재 연구",
+    "source": "resin"
+  },
+  {
+    "id": "property:frostResin",
+    "type": "물성",
+    "name": "서리 수지의 물성",
+    "detail": "서리 결정의 냉기를 수지 내부에 고정해 마력 손실을 줄인다.",
+    "hint": "복합 소재 연구",
+    "source": "frostResin"
+  },
+  {
+    "id": "tech:frostResin",
+    "type": "기술",
+    "name": "저온 마력 접합법",
+    "detail": "서리 결정의 냉기를 수지 내부에 고정해 마력 손실을 줄인다.",
+    "hint": "복합 소재 연구",
+    "source": "frostResin"
+  },
+  {
+    "id": "gear:assembly:frostResin",
+    "type": "무구",
+    "name": "서리 공명검",
+    "detail": "복합 소재 조립으로 발견",
+    "hint": "복합 소재와 적합한 칼날을 결합해 보자."
+  },
+  {
+    "id": "recipe:assembly:frostResin",
+    "type": "제작법",
+    "name": "서리 공명검 조립법",
+    "detail": "복합 소재 조립으로 발견",
+    "hint": "복합 소재와 적합한 칼날을 결합해 보자."
+  },
+  {
+    "id": "material:emberAlloy",
+    "type": "물질",
+    "name": "화염 합금",
+    "detail": "철의 구조 안에 화염석의 열 저장 성질을 고정한다.",
+    "hint": "복합 소재 연구",
+    "source": "iron"
+  },
+  {
+    "id": "property:emberAlloy",
+    "type": "물성",
+    "name": "화염 합금의 물성",
+    "detail": "철의 구조 안에 화염석의 열 저장 성질을 고정한다.",
+    "hint": "복합 소재 연구",
+    "source": "emberAlloy"
+  },
+  {
+    "id": "tech:emberAlloy",
+    "type": "기술",
+    "name": "축열 합금 단조법",
+    "detail": "철의 구조 안에 화염석의 열 저장 성질을 고정한다.",
+    "hint": "복합 소재 연구",
+    "source": "emberAlloy"
+  },
+  {
+    "id": "gear:assembly:emberAlloy",
+    "type": "무구",
+    "name": "축열 화염검",
+    "detail": "복합 소재 조립으로 발견",
+    "hint": "복합 소재와 적합한 칼날을 결합해 보자."
+  },
+  {
+    "id": "recipe:assembly:emberAlloy",
+    "type": "제작법",
+    "name": "축열 화염검 조립법",
+    "detail": "복합 소재 조립으로 발견",
+    "hint": "복합 소재와 적합한 칼날을 결합해 보자."
+  },
+  {
+    "id": "material:elasticFiber",
+    "type": "물질",
+    "name": "탄성 용린 섬유",
+    "detail": "가죽의 비늘 결 사이에 탄성층을 형성해 충격을 분산한다.",
+    "hint": "복합 소재 연구",
+    "source": "dragon"
+  },
+  {
+    "id": "property:elasticFiber",
+    "type": "물성",
+    "name": "탄성 용린 섬유의 물성",
+    "detail": "가죽의 비늘 결 사이에 탄성층을 형성해 충격을 분산한다.",
+    "hint": "복합 소재 연구",
+    "source": "elasticFiber"
+  },
+  {
+    "id": "tech:elasticFiber",
+    "type": "기술",
+    "name": "용린 복합 섬유 가공법",
+    "detail": "가죽의 비늘 결 사이에 탄성층을 형성해 충격을 분산한다.",
+    "hint": "복합 소재 연구",
+    "source": "elasticFiber"
+  },
+  {
+    "id": "gear:assembly:elasticFiber",
+    "type": "무구",
+    "name": "탄성 용린 섬유검",
+    "detail": "복합 소재 조립으로 발견",
+    "hint": "복합 소재와 적합한 칼날을 결합해 보자."
+  },
+  {
+    "id": "recipe:assembly:elasticFiber",
+    "type": "제작법",
+    "name": "탄성 용린 섬유검 조립법",
+    "detail": "복합 소재 조립으로 발견",
+    "hint": "복합 소재와 적합한 칼날을 결합해 보자."
   }
 ];

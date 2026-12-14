@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const KEY='mythic-v1', BACKUP='mythic-forge-before-import', VERSION='V0.7.5';
+const KEY='mythic-v1', BACKUP='mythic-forge-before-import', VERSION='V0.8';
 const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x), num=x=>Number.isFinite(x)&&x>=0, int=x=>Number.isSafeInteger(x)&&x>=0, str=x=>typeof x==='string', arr=(x,f)=>Array.isArray(x)&&x.every(f), map=(x,f)=>obj(x)&&Object.values(x).every(f);
 const stats=x=>obj(x)&&['hard','tough','magic'].every(k=>num(x[k])&&x[k]<=100);
 const material=x=>str(x)&&Object.hasOwn(DATA.materials,x);
@@ -19,7 +19,7 @@ function validate(s){
 function clean(s){s=JSON.parse(JSON.stringify(s));delete s.generation;s.discoveries=Object.fromEntries(Object.entries(s.discoveries||{}).filter(([,v])=>!v.demo));return s;}
 const status=document.getElementById('saveStatus'), input=document.getElementById('saveInput');
 function idle(){if(g.stage>=0||g.result){status.textContent='진행 중인 제작과 완성품 처리를 먼저 마쳐 주세요.';return false;}return true;}
-function apply(s){if(!idle())return;validate(s);if(!confirm('현재 진행 기록을 교체할까요? 기존 기록은 이 기기에 백업됩니다.'))return;localStorage.setItem(BACKUP,JSON.stringify(clean(g.save)));localStorage.setItem(KEY,JSON.stringify(clean(s)));location.reload();}
+function apply(s){if(!idle())return;if(obj(s)&&obj(s.lab)&&obj(s.researchStock)){for(const k of ['frostResin','emberAlloy','elasticFiber']){if(!Object.hasOwn(s.lab,k))s.lab[k]={records:[],unlocked:false};if(!Object.hasOwn(s.researchStock,k))s.researchStock[k]=0;}}validate(s);if(!confirm('현재 진행 기록을 교체할까요? 기존 기록은 이 기기에 백업됩니다.'))return;localStorage.setItem(BACKUP,JSON.stringify(clean(g.save)));localStorage.setItem(KEY,JSON.stringify(clean(s)));location.reload();}
 document.getElementById('saveExport').onclick=()=>{if(!idle())return;try{const s=validate(clean(g.save)),blob=new Blob([JSON.stringify({format:'mythic-forge-save',schema:1,version:VERSION,exportedAt:new Date().toISOString(),save:s},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Mythic_Forge_Save_'+new Date().toISOString().slice(0,10)+'_'+VERSION+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);status.textContent='저장 파일을 내보냈습니다.';}catch(e){status.textContent=e.message;}};
 document.getElementById('saveImport').onclick=()=>{if(idle())input.click();};
 input.onchange=async()=>{try{const f=input.files[0];if(!f)return;if(f.size>10000000)throw Error('저장 파일은 10MB 이하여야 합니다.');const d=JSON.parse(await f.text());if(d.format!=='mythic-forge-save'||d.schema!==1)throw Error('지원하지 않는 저장 파일입니다.');apply(d.save);}catch(e){status.textContent='불러오기 실패: '+e.message;}finally{input.value='';}};

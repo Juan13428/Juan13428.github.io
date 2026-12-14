@@ -61,10 +61,67 @@ const ASSEMBLY = {
         "stats": {
           "tough": 12
         }
+      },
+      "frostResin": {
+        "name": "서리 수지",
+        "cost": 5,
+        "stock": "frostResin",
+        "stats": {
+          "magic": 22,
+          "tough": 6
+        },
+        "facility": "crystal",
+        "tech": "frostResin"
+      },
+      "emberAlloy": {
+        "name": "화염 합금",
+        "cost": 5,
+        "stock": "emberAlloy",
+        "stats": {
+          "hard": 20,
+          "magic": 10
+        },
+        "facility": "crystal",
+        "tech": "emberAlloy"
+      },
+      "elasticFiber": {
+        "name": "탄성 용린 섬유",
+        "cost": 5,
+        "stock": "elasticFiber",
+        "stats": {
+          "tough": 24,
+          "magic": 5
+        },
+        "facility": "crystal",
+        "tech": "elasticFiber"
       }
     }
   },
   "recipes": [
+    {
+      "id": "elasticFiber",
+      "name": "탄성 용린 섬유검",
+      "material": "mithril",
+      "core": "elasticFiber",
+      "tech": "elasticFiber",
+      "hint": "복합 소재의 물성을 연구하고 적합한 칼날에 결합해 보자."
+    },
+    {
+      "id": "emberAlloy",
+      "name": "축열 화염검",
+      "material": "iron",
+      "core": "emberAlloy",
+      "tech": "emberAlloy",
+      "hint": "복합 소재의 물성을 연구하고 적합한 칼날에 결합해 보자."
+    },
+    {
+      "id": "frostResin",
+      "name": "서리 공명검",
+      "material": "mithril",
+      "core": "frostResin",
+      "tech": "frostResin",
+      "hint": "복합 소재의 물성을 연구하고 적합한 칼날에 결합해 보자."
+    },
     {
       "id": "resonant",
       "name": "공명 수지검",

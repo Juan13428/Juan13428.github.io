@@ -5,6 +5,7 @@ class FacilitySystem {
 }
 const facilities=new FacilitySystem(g,FACILITIES);
 const advancedParts={guard:{refined:{name:'정제 철 코등이',cost:4,stock:'iron',stats:{hard:12},facility:'bench',tech:'iron'}},grip:{enchanted:{name:'마력 목재 손잡이',cost:4,stock:'wood',stats:{magic:10,tough:6},facility:'bench',tech:'wood'}},core:{frost:{name:'안정화 서리 결정',cost:5,stock:'frost',stats:{magic:18,tough:4},facility:'crystal',tech:'frost'},ember:{name:'열 저장 화염석',cost:5,stock:'ember',stats:{magic:14,hard:8},facility:'crystal',tech:'ember'}}};
+for(const [key,p] of Object.entries(ASSEMBLY.parts.core))if(p.facility)advancedParts.core[key]=p;
 for(const [slot,parts] of Object.entries(advancedParts))Object.assign(ASSEMBLY.parts[slot],parts);
 function partAvailable(p){return !p.facility||(facilities.has(p.facility)&&g.save.lab[p.tech]?.unlocked)}
 const facilityQuote=assembly.quote;assembly.quote=function(i,s){for(const [slot,key] of Object.entries(s)){const p=this.data.parts[slot]?.[key];if(p&&!partAvailable(p))return {error:'설비 설치 및 소재 연구가 필요합니다.'};}return facilityQuote.call(this,i,s)};
