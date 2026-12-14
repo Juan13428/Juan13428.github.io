@@ -1,0 +1,1 @@
+#npcCommissions{border:1px solid #a88b59;padding:12px;margin:12px 0;background:#262b23}#npcCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}#npcCards article{padding:12px;border:1px solid #74664c;background:#1b211d}#npcCards h4{margin:0;color:#e6c58b}#npcCards select,#npcCards button{width:100%;min-height:44px;margin-top:6px}

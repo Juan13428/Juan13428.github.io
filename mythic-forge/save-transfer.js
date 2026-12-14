@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const KEY='mythic-v1', BACKUP='mythic-forge-before-import', VERSION='V0.8';
+const KEY='mythic-v1', BACKUP='mythic-forge-before-import', VERSION='V0.9';
 const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x), num=x=>Number.isFinite(x)&&x>=0, int=x=>Number.isSafeInteger(x)&&x>=0, str=x=>typeof x==='string', arr=(x,f)=>Array.isArray(x)&&x.every(f), map=(x,f)=>obj(x)&&Object.values(x).every(f);
 const stats=x=>obj(x)&&['hard','tough','magic'].every(k=>num(x[k])&&x[k]<=100);
 const material=x=>str(x)&&Object.hasOwn(DATA.materials,x);
@@ -14,6 +14,7 @@ function validate(s){
  if(!obj(s.shop)||!int(s.shop.next)||s.shop.next<1||!arr(s.shop.items,x=>item(x)&&int(x.id)&&int(x.price)&&x.price>=1&&x.price<=9999&&typeof x.display==='boolean'&&['장검','가죽 방어구'].includes(x.kind))||!arr(s.shop.sales,x=>obj(x)&&str(x.name)&&str(x.buyer)&&num(x.price)))throw Error('상점 기록 오류');
  if(s.expedition!==null&&(!obj(s.expedition)||!EXPEDITIONS.some(r=>r.id===s.expedition.id)||!num(s.expedition.end)))throw Error('파견 기록 오류');
  if(!arr(s.facilities,k=>FACILITIES.some(f=>f.id===k)))throw Error('설비 기록 오류');
+ if(s.commissions!==undefined&&(!obj(s.commissions)||!arr(s.commissions.accepted,k=>NPC_ORDERS.some(d=>d.id===k))||!arr(s.commissions.completed,k=>NPC_ORDERS.some(d=>d.id===k))||new Set(s.commissions.accepted).size!==s.commissions.accepted.length||new Set(s.commissions.completed).size!==s.commissions.completed.length||s.commissions.accepted.some(k=>s.commissions.completed.includes(k))))throw Error('특수 의뢰 기록 오류');
  return s;
 }
 function clean(s){s=JSON.parse(JSON.stringify(s));delete s.generation;s.discoveries=Object.fromEntries(Object.entries(s.discoveries||{}).filter(([,v])=>!v.demo));return s;}
