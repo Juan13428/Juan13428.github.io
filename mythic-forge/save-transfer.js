@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const KEY='mythic-v1', BACKUP='mythic-forge-before-import', VERSION='V0.9.3';
+const KEY='mythic-v1', BACKUP='mythic-forge-before-import', VERSION='V0.9.4';
 const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x), num=x=>Number.isFinite(x)&&x>=0, int=x=>Number.isSafeInteger(x)&&x>=0, str=x=>typeof x==='string', arr=(x,f)=>Array.isArray(x)&&x.every(f), map=(x,f)=>obj(x)&&Object.values(x).every(f);
 const stats=x=>obj(x)&&['hard','tough','magic'].every(k=>num(x[k])&&x[k]<=100);
 const material=x=>str(x)&&Object.hasOwn(DATA.materials,x);
