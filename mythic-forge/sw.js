@@ -1,4 +1,4 @@
-const CACHE='mythic-forge-V0.9.4';
+const CACHE='mythic-forge-V0.9.5';
 const ROOT=new URL('./',self.location.href);
 const ASSETS=['./','index.html','style.css','manifest.webmanifest','icon-192.png','icon-512.png','data.js','engine.js','upgrade.js','ui.js','research-data.js','research.js','discovery-data.js','discovery.js','assembly-data.js','assembly.js','pixel-art.js','expedition-data.js','expedition.js','shop-data.js','shop.js','facilities-data.js','facilities.js','save-transfer.js','game-shell.js','game-shell.css','facility-art.js','facility-art.css','event-dialog.js','event-dialog.css','mobile-ui.js','mobile-ui.css','commissions-data.js','commissions.js','commissions.css','journey.js','journey.css','economy.js','economy.css','npc-art.js','npc-art.css','audio.js','audio.css'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));

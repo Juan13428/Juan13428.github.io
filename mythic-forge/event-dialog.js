@@ -1,9 +1,9 @@
 (()=>{'use strict';
 const d=document.createElement('dialog');d.id='eventDialog';d.setAttribute('aria-labelledby','eventTitle');d.innerHTML='<div class="event-emblem" aria-hidden="true">✦</div><small id="eventType"></small><h2 id="eventTitle"></h2><p id="eventText"></p><div id="eventDetails"></div><form method="dialog"><button class="primary" autofocus>확인</button></form>';document.body.append(d);
 const queue=[];let active=false;
-function next(){if(active||!queue.length)return;const e=queue.shift();active=true;d.dataset.kind=e.kind;d.querySelector('#eventType').textContent=e.label;d.querySelector('#eventTitle').textContent=e.title;d.querySelector('#eventText').textContent=e.text||'';const details=d.querySelector('#eventDetails');details.replaceChildren();for(const row of e.rows||[]){const p=document.createElement('p');p.textContent=row;details.append(p);}d.showModal();}
+function next(){if(active||!queue.length||document.querySelector('dialog[open]'))return;const e=queue.shift();active=true;d.dataset.kind=e.kind;d.querySelector('#eventType').textContent=e.label;d.querySelector('#eventTitle').textContent=e.title;d.querySelector('#eventText').textContent=e.text||'';const details=d.querySelector('#eventDetails');details.replaceChildren();for(const row of e.rows||[]){const p=document.createElement('p');p.textContent=row;details.append(p);}d.showModal();}
 function show(e){queue.push(e);next();}
-d.addEventListener('close',()=>{active=false;next();});
+d.addEventListener('close',()=>{active=false;next();});document.addEventListener('close',()=>queueMicrotask(next),true);
 const found=()=>new Set(Object.entries(g.save.discoveries||{}).filter(([,v])=>!v.demo).map(([k])=>k));
 function discoveries(before){return [...found()].filter(k=>!before.has(k)).map(k=>{const e=codex.entries.get(k);return e?e.type+' · '+e.name:k;});}
 function stats(r){return Object.entries(r.stats||{}).map(([k,v])=>(names[k]||k)+' '+v);}
