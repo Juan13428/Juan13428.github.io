@@ -7,7 +7,7 @@ const parts=x=>obj(x)&&Object.keys(ASSEMBLY.parts).every(k=>str(x[k])&&Object.ha
 const item=x=>obj(x)&&str(x.name)&&material(x.material)&&stats(x.stats)&&num(x.pay)&&(!x.parts||parts(x.parts));
 function validate(s){
  if(!obj(s)||!int(s.gold)||!int(s.xp)||!arr(s.known,str)||!arr(s.log,str))throw Error('기본 저장 정보 오류');
- if(!map(s.lab,x=>obj(x)&&typeof x.unlocked==='boolean'&&arr(x.records,r=>obj(r)&&arr(r.values,Number.isFinite)&&typeof r.ok==='boolean'&&arr(r.feedback,str)&&(!r.method||str(r.method))&&(!r.reward||str(r.reward))))throw Error('연구 기록 오류');
+ if(!map(s.lab,x=>obj(x)&&typeof x.unlocked==='boolean'&&arr(x.records,r=>obj(r)&&arr(r.values,Number.isFinite)&&typeof r.ok==='boolean'&&arr(r.feedback,str)&&(!r.method||str(r.method))&&(!r.reward||str(r.reward)))))throw Error('연구 기록 오류');
  if(!Object.keys(RESEARCH).every(k=>Object.hasOwn(s.lab,k)&&Object.hasOwn(s.researchStock||{},k))||!map(s.researchStock,int)||!arr(s.discoveredMaterials,k=>str(k)&&Object.hasOwn(RESEARCH,k)))throw Error('연구 재료 오류');
  if(!map(s.discoveries,x=>obj(x)&&str(x.source)))throw Error('도감 오류');
  if(!arr(s.blades,x=>obj(x)&&material(x.material)&&stats(x.stats)&&num(x.q))||!arr(s.assembled,item))throw Error('조립 기록 오류');
