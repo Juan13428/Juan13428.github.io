@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
+const globals={clamp:(v,a=0,b=100)=>Math.max(a,Math.min(b,v))};vm.createContext(globals);vm.runInContext(fs.readFileSync('src/games/tanning.js','utf8')+';Object.assign(globalThis,{g:GAME,tanWear,tanRub,tanCells,tanStats,tanScore});',globals);
+const g=globals.g,s=g.reset(),c=s.cells[0];let initial=c.dirt;
+globals.tanWear(c,initial+20);assert.equal(c.dirt,0);assert.equal(c.safe,80);assert(!c.exposed);
+globals.tanWear(c,80);assert(c.exposed);assert.equal(c.damage,25);globals.tanWear(c,10);assert.equal(c.damage,15);
+assert.equal(globals.tanScore({dirty:12,safe:20,damage:0,depth:0},12,2),100);
+assert(globals.tanScore({dirty:12.5,safe:20,damage:0,depth:0},12,2)<100);
+assert(globals.tanScore({dirty:5,safe:20,damage:.05,depth:0},12,2)<100);
+const cells=globals.tanCells(28,100,25),before=globals.tanStats(cells).dirty;
+assert(!globals.tanRub(cells,{x:100,y:60},{x:100,y:60},12,2.4));assert.equal(globals.tanStats(cells).dirty,before);
+globals.tanRub(cells,{x:70,y:70},{x:240,y:70},12,2.4);assert(globals.tanStats(cells).dirty<before);assert.equal(globals.tanStats(cells).damage,0);
+console.log('Tanning: ordered layer consumption, distance-only rubbing, allowed contamination and damage penalty passed.');

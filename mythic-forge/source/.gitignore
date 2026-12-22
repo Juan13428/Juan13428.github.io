@@ -1,0 +1,5 @@
+# 빌드 결과는 publish.mjs가 공개 폴더로 복사한다.
+game/dist/
+game/dist-single/
+minigames/dist/*
+!minigames/dist/assets/

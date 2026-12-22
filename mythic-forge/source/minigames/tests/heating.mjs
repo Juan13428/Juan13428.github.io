@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const globals={HEAT_PEDAL:{x:234,y:83,w:65,h:52},active:true,elapsed:0,clamp:(v,a=0,b=100)=>Math.max(a,Math.min(b,v)),round:v=>Math.round(v*10)/10,say:()=>{},meter:()=>{},simpleMeter:()=>{},status:()=>{},finish:(score,metrics)=>{globals.result={score,metrics};globals.active=false},setButton:()=>({}),sceneButton:()=>({}),area45:()=>({})};
+vm.createContext(globals);
+vm.runInContext(fs.readFileSync('src/games/heating.js','utf8')+';globalThis.game=GAME;globalThis.state=GAME.reset();GAME.controls();',globals);
+const g=globals.game,s=globals.state;
+g.heat();assert.equal(s.temp,64);assert.equal(s.heatClicks,1);
+g.tick(.5);assert.equal(s.temp,57);assert.equal(s.heatClicks,1);
+g.configure('gain',20);g.heat();assert.equal(s.temp,77);assert.equal(s.heatClicks,2);
+g.configure('gain',60);g.heat();assert.equal(s.temp,100);assert.equal(s.lastGain,23);
+g.tick(.1);assert(s.over>0);assert.equal(s.heatClicks,3);
+g.configure('coolRate',10);let before=s.temp;g.tick(.5);assert.equal(s.temp,before-5);
+g.configure('low',90);assert.equal(g.low,90);assert.equal(g.high,91);assert.equal(s.good,0);assert.equal(s.over,0);
+g.configure('high',75);assert.equal(g.high,75);assert.equal(g.low,74);
+g.configure('low',50);g.configure('high',80);g.configure('coolRate',0);g.configure('holdSeconds',2);
+s.temp=60;g.tick(1);assert.equal(s.temp,60);assert.equal(s.good,1);assert(globals.active);
+g.tick(1);assert.equal(globals.active,false);assert.equal(globals.result.score,100);assert.equal(globals.result.metrics.targetRange,'50–80');assert.equal(globals.result.metrics.holdSeconds,2);
+g.heat();assert.equal(s.heatClicks,3);
+// A low threshold of zero includes the floor after cooling reaches zero.
+globals.active=true;globals.state=g.reset();g.configure('low',0);g.configure('high',10);g.configure('coolRate',40);g.configure('holdSeconds',10);globals.state.temp=10;g.tick(1);assert.equal(globals.state.temp,0);assert.equal(globals.state.good,1);
+console.log('Heating: click, adjustable decay, bound constraint, reset, configurable hold, floor, result snapshot passed.');

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#543323"><title>환상공방 · 무구 제작</title><meta name="claude:search" content="대장간에서 무구를 만들어 파는 게임 환상공방(Mythic Forge)의 V0.4 프로토타입. 청강검을 가열, 단조, 담금질, 연마 미니게임으로 직접 만들고, 점수에 따라 별 1~5개 품질을 받아 판매대에서 판다. 벚꽃이 핀 동양풍 공방 화면."><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="viewport"><main id="game" aria-label="환상공방 무구 제작">
+<div class="scene"></div><div class="shade"></div>
+<header class="topbar"><div class="nav"><button class="nav-icon" id="home" title="공방 메뉴" aria-label="공방 메뉴">⚒</button><button class="tab active" data-tab="forge"><span class="anvil">⚒</span><span>무구 제작<small id="progress">8/16</small></span></button><button class="nav-icon" data-tab="book" title="제작법 도감" aria-label="제작법 도감">▤</button><button class="nav-icon" data-tab="inventory" title="보관함" aria-label="보관함">▣</button></div><button class="coin-chip" data-tab="shop" aria-label="판매대"><span class="coin" aria-hidden="true">錢</span><span><b id="coins">0</b>전</span><span class="shop-label">판매대<i id="stockCount" hidden></i></span></button><button class="mastery" data-tab="craft-level" aria-label="제작 레벨"><span class="medal"><small>Lv.</small><b id="level">1</b></span><span class="mastery-copy">제작 레벨<span class="exp"><i id="expBar"></i></span></span></button><button class="back" id="back" aria-label="공방 메뉴">↩</button></header>
+<section class="catalog" aria-label="무구 도감"><div class="cards" id="cards"></div><button class="filter" id="filter"><span class="round-icon">↔</span> 제작법 필터 <span id="filterText"></span></button></section>
+<section id="detail" class="detail" aria-label="선택 무구 정보"></section>
+<aside class="material-rail" aria-label="제작 재료 선택" id="rail"></aside>
+<button class="forge-action" id="forgeAction"><span class="action-symbol">⚒</span><span id="actionLabel">무구 제작</span></button>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modal" class="modal" hidden><div class="scrim"></div><section id="dialog" class="dialog" role="dialog" aria-modal="true" aria-label="제작 설정"></section></div>
+</main></div>
+<div id="craftFlow" class="craft-flow" hidden role="dialog" aria-modal="true" aria-labelledby="flowTitle"><header><strong id="flowTitle"></strong><ol id="flowSteps"></ol></header><div id="flowBody"></div><footer id="flowFoot"></footer></div>
+<script src="mastery.js"></script>
+<script src="craft-level.js"></script>
+<script src="craft-routes.js"></script>
+<script src="craft-flow.js"></script>
+<script src="game.js"></script>
+</body></html>

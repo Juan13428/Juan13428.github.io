@@ -1,0 +1,50 @@
+// node build.mjs → dist/ (폴더형, 웹 업로드용)와 dist-single/ (파일 하나짜리)를 만든다. 외부 라이브러리 없음.
+import fs from 'node:fs';
+import path from 'node:path';
+const root=import.meta.dirname, at=(...p)=>path.join(root,...p);
+const read=(...p)=>fs.readFileSync(at('src',...p),'utf8');
+const write=(p,s)=>{fs.mkdirSync(path.dirname(at(p)),{recursive:true});fs.writeFileSync(at(p),s)};
+const VERSION='0.4';
+
+const routes=JSON.parse(read('data','craft-routes.json')), catalog=JSON.parse(read('minigames','catalog.json'));
+const find=(list,id,what)=>list.find(x=>x.id===id)||(()=>{throw new Error(what+' 없음: '+id)})();
+const names={};
+for(const [id,route] of Object.entries(routes.routes))for(const s of route.steps){
+  const p=catalog.processes[s.processId];
+  if(!p)throw new Error('공정 없음: '+s.processId);
+  const m=find(catalog.materials,s.materialId,'재료'), shape=find(catalog.shapes,s.shapeId,'형태');
+  if(m.group!==p.group||shape.process!==s.processId)throw new Error(`무구 ${id}: ${s.processId}에 맞지 않는 재료나 형태`);
+  if(!(s.weight>0))throw new Error('가중치는 0보다 커야 함: '+s.processId);
+  for(const [k,v] of Object.entries(s.params)){const f=p.fields.find(f=>f.key===k);if(!f||v<f.min||v>f.max)throw new Error(`${s.processId}.${k} 값 확인`)}
+  names[s.processId]=s.name;
+}
+
+// 1) 공정별 독립 페이지
+const css=read('minigames','style.css')+read('process','play.css');
+const pages=Object.fromEntries(Object.entries(names).map(([file,name])=>[file,read('process','shell.html')
+  .replaceAll('__TITLE__',name).replaceAll('__FILE__',file).replace('__STYLE__',()=>css)
+  .replace('__CORE__',()=>read('minigames','core.js')).replace('__CATALOG__',()=>JSON.stringify(catalog))
+  .replace('__DATA__',()=>read('minigames','data.js')).replace('__BRIDGE__',()=>read('process','bridge.js'))
+  .replace('__SCENE45__',()=>read('minigames','scene45.js')).replace('__CELEBRATION__',()=>read('minigames','celebration.js'))
+  .replace('__TUNING__',()=>read('minigames','tuning.js')).replace('__GAME__',()=>read('minigames','games',file+'.js'))]));
+
+// 2) 폴더형
+fs.rmSync(at('dist'),{recursive:true,force:true});
+const scripts={'craft-routes.js':'window.MF_CRAFT_ROUTES='+JSON.stringify(routes)+';\n'};
+for(const f of ['mastery.js','craft-level.js','craft-flow.js','game.js'])scripts[f]=read('workshop',f);
+for(const [f,s] of Object.entries(scripts))write('dist/'+f,s);
+for(const [f,s] of Object.entries(pages))write(`dist/process/${f}.html`,s);
+write('dist/style.css',read('workshop','style.css'));write('dist/index.html',read('workshop','index.html'));
+fs.mkdirSync(at('dist/assets'),{recursive:true});
+const images=['atlas','workshop'];
+for(const f of images)fs.copyFileSync(at('src/assets',f+'.webp'),at('dist/assets',f+'.webp'));
+
+// 3) 파일 하나짜리: 그림과 공정 페이지를 모두 안에 넣는다.
+const inline=s=>s.replaceAll('</script','<\\/script');
+let style=read('workshop','style.css');
+for(const f of images)style=style.replaceAll(`assets/${f}.webp`,'data:image/webp;base64,'+fs.readFileSync(at('src/assets',f+'.webp')).toString('base64'));
+let html=read('workshop','index.html').replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+style+'</style>');
+for(const [f,s] of Object.entries(scripts))html=html.replace(`<script src="${f}"></script>`,()=>(f==='craft-flow.js'?'<script>window.MF_PROCESS_PAGES='+inline(JSON.stringify(pages))+'</script>\n':'')+'<script>'+inline(s)+'</script>');
+if(/(src|href)="(?!data:)[^"]+\.(js|css)"/.test(html.replace(/<script>[\s\S]*?<\/script>/g,'')))throw new Error('안에 넣지 못한 파일이 남음');
+write(`dist-single/Mythic_Forge_Workshop_V${VERSION}.html`,html);
+console.log('완료: 공정 '+Object.keys(pages).join(', '));

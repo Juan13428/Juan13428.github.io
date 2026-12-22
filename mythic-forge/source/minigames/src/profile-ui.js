@@ -1,0 +1,25 @@
+// All game pages use the same authoring context. One profile per process × material × shape.
+const ForgeProfiles=(()=>{
+ let g, current, busy=false, originalName, lastRun=null, events=[];
+ const el=id=>document.getElementById(id), params=()=>Object.fromEntries(ForgeData.spec(g.id).fields.map(f=>[f.key,g[f.key]]));
+ const sel=(node,items,value)=>{node.replaceChildren(...items.map(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=x.name;return o}));node.value=value;};
+ const msg=(t,error=false)=>{el('profileStatus').textContent=t;el('profileStatus').classList.toggle('error',error)};
+ function enforce(){const locked=active||busy;for(const id of ['pMaterial','pShape','pSave','pReload','pDelete','pExport'])el(id).disabled=locked;el('start').disabled=locked;}
+ function attach(next){current=next;g.profileGeometry=ForgeData.copy(next.shape.geometry);g.profileMaterial=next.material;g.profileSlots=next.shape.slots;g.material=next.material.id;g.materialName=next.material.name+' · '+next.shape.name;Object.assign(g,next.params);g.applyGeometry?.(g.profileGeometry);if(!active){finished=false;state=g.reset();el('result').hidden=true;resetSuccessFx();el('start').textContent='시작';g.ui();status('준비',g.materialName)}g.tuneSync?.();el('profileLabel').textContent=next.material.name+' / '+next.shape.name;el('profileRevision').textContent=next.revision?'저장본 r'+next.revision:'기본값 상속';}
+ function loadSelection(){try{const next=ForgeData.resolve(g.id,el('pMaterial').value,el('pShape').value);attach(next);msg(next.revision?'저장된 프리셋을 불러왔어요.':'공정 기본값 + 재료/형태 설정');}catch(e){msg(e.message,true)}}
+ function options(m,s){const def=ForgeData.spec(g.id);const mats=ForgeData.list('materials').filter(x=>x.group===def.group),shapes=ForgeData.list('shapes').filter(x=>x.process===g.id);sel(el('pMaterial'),mats,mats.some(x=>x.id===m)?m:def.defaultMaterial);sel(el('pShape'),shapes,shapes.some(x=>x.id===s)?s:def.defaultShape);}
+ async function action(fn){if(active||busy)return;busy=true;enforce();try{await fn()}catch(e){msg(e.message||String(e),true)}finally{busy=false;enforce()}}
+ function setup(gameRef){g=gameRef;originalName=g.materialName;const def=ForgeData.spec(g.id),p=el('profilePanel');p.innerHTML='<div class="profile-header"><strong>재료 · 형태 프리셋</strong><span id="profileRevision">기본값</span></div><div class="profile-fields"><label>재료<select id="pMaterial"></select></label><label>작업물 형태<select id="pShape"></select></label></div><div id="profileLabel" class="profile-caption"></div><div class="profile-buttons"><button class="gold" id="pSave">수치 저장</button><button class="soft" id="pReload">불러오기</button><button class="soft" id="pDelete">저장값 제거</button></div><p id="profileStatus" role="status" aria-live="polite">DB 연결 중…</p><div class="profile-footer"><a href="data-editor.html">데이터 편집기</a><button class="text-button" id="pExport">설정 JSON</button></div>';
+ const q=new URLSearchParams(location.search);options(q.get('material'),q.get('shape'));loadSelection();
+ el('pMaterial').onchange=el('pShape').onchange=loadSelection;
+ el('pSave').onclick=()=>action(async()=>{const saved=await ForgeData.saveProfile(current,params());current.revision=saved.revision;el('profileRevision').textContent='저장본 r'+saved.revision;msg('저장 완료 · 다시 접속해도 유지됩니다.');});
+ el('pReload').onclick=()=>action(async()=>{await ForgeData.refresh();options(el('pMaterial').value,el('pShape').value);loadSelection()});
+ el('pDelete').onclick=()=>action(async()=>{await ForgeData.removeProfile(current.profileId);loadSelection();msg('저장한 조합 설정을 제거했어요.')});
+ el('pExport').onclick=()=>ForgeData.download({processId:g.id,materialId:current.material.id,shapeId:current.shape.id,params:params(),geometry:current.shape.geometry,slots:current.shape.slots},'MF_'+g.id+'_'+current.material.id+'_'+current.shape.id+'_V1.7.json');
+ busy=true;enforce();ForgeData.refresh().then(()=>{options(el('pMaterial').value,el('pShape').value);loadSelection()}).catch(e=>msg('DB 연결 실패: '+e.message+' · 테스트만 가능',true)).finally(()=>{busy=false;enforce()});
+ }
+ function start(){if(!current)return null;events=[];lastRun={processId:g.id,variantId:ForgeData.spec(g.id).variantId,materialId:current.material.id,shapeId:current.shape.id,profileId:current.profileId,revision:current.revision,initialParams:params(),geometry:ForgeData.copy(g.profileGeometry),resourceSlots:ForgeData.copy(g.profileSlots),seed:Math.floor(Math.random()*2147483647),startedAt:new Date().toISOString()};enforce();return ForgeData.copy(lastRun)}
+ function changed(k){if(active)events.push({key:k,elapsedMs:Math.round(Math.max(0,(performance.now()-started))),params:params()});else if(current){el('profileRevision').textContent='편집 중';msg('현재 조합에 저장하려면 수치 저장을 눌러주세요.');}}
+ function complete(result){enforce();if(!lastRun)return;ForgeData.saveRun({...lastRun,...result,finalParams:params(),changes:events.slice()}).then(()=>msg('테스트 기록 저장 완료')).catch(e=>msg('테스트 기록 저장 실패: '+e.message,true));lastRun=null}
+ return{setup,start,changed,complete,enforce,get current(){return current}};
+})();

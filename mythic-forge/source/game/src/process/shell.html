@@ -1,0 +1,25 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__TITLE__</title><style>__STYLE__</style></head><body class="play" data-process="__FILE__" data-phase="wait">
+<div class="play-layout">
+<section class="frame">
+<div class="stagebar"><strong id="stage"></strong><span id="stageDetail"></span><span class="clockbox"><small id="clockLabel"></small><b id="clock"></b></span></div>
+<div class="scene-wrap" id="sceneWrap"><canvas id="scene" width="320" height="180" aria-label="제작 작업대"></canvas><div id="controls" class="scene-controls"></div>
+<div id="successOverlay" class="success-overlay" hidden role="status" aria-live="polite"><div class="success-banner"><div class="success-mark" aria-hidden="true">✓</div><div class="success-copy"><strong id="successTitle"></strong><small id="successDetail"></small></div><strong class="success-score" id="successScore"></strong></div></div>
+<div class="start-card"><h1>__TITLE__</h1><p id="intro"></p><p id="tip" class="tip"></p><button class="gold" id="start">시작</button></div></div>
+<div class="play-hud"><div class="hud-meters"><div id="mainMeter"></div><div id="subMeter" class="submeter"></div></div><div id="special"></div><div class="play-bottom"><div class="feedback" id="feedback" role="status" aria-live="polite"></div><button class="soft" id="cancel" disabled>이 공정 다시</button></div></div>
+</section>
+<aside class="side">
+<div><h2>조작 방법</h2><p id="guide" class="hint"></p></div>
+<div id="result" class="result" hidden><div class="result-head"><strong id="resultTitle"></strong><span class="score" id="resultScore"></span></div><div id="metrics"></div></div>
+<label class="success-sound"><input type="checkbox" id="successSound" checked> 성공 효과음</label>
+<details class="tuning"><summary>수치 조절 (테스트용)</summary><p id="profileNote" class="hint"></p><div id="gameSettings"></div></details>
+<button id="copyResult" hidden></button>
+</aside></div>
+<script>__CORE__
+const FORGE_CATALOG=__CATALOG__;
+__DATA__
+__BRIDGE__
+__SCENE45__
+__CELEBRATION__
+__TUNING__
+__GAME__
+mount(GAME);PlayBridge.ready();</script></body></html>
