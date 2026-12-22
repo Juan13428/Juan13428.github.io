@@ -1,0 +1,74 @@
+[
+  {
+    "sessionId": "MG-01",
+    "processId": "heating",
+    "name": "가열",
+    "url": "heating.html",
+    "version": "1.7",
+    "status": "PROTOTYPE"
+  },
+  {
+    "sessionId": "MG-02",
+    "processId": "forging",
+    "name": "단조",
+    "url": "forging.html",
+    "version": "1.7",
+    "status": "PROTOTYPE"
+  },
+  {
+    "sessionId": "MG-03",
+    "processId": "casting",
+    "name": "주조",
+    "url": "casting.html",
+    "version": "1.7",
+    "status": "PROTOTYPE"
+  },
+  {
+    "sessionId": "MG-04",
+    "processId": "sawing",
+    "name": "톱질",
+    "url": "sawing.html",
+    "version": "1.7",
+    "status": "PROTOTYPE"
+  },
+  {
+    "sessionId": "MG-05",
+    "processId": "tanning",
+    "name": "무두질",
+    "url": "tanning.html",
+    "version": "1.7",
+    "status": "PROTOTYPE"
+  },
+  {
+    "sessionId": "MG-06",
+    "processId": "sharpening",
+    "name": "연마",
+    "url": "sharpening.html",
+    "version": "1.7",
+    "status": "PROTOTYPE"
+  },
+  {
+    "sessionId": "MG-08",
+    "processId": "grinding",
+    "name": "그라인더",
+    "url": "grinding.html",
+    "version": "1.7",
+    "status": "PROTOTYPE"
+  },
+  {
+    "sessionId": "MG-09",
+    "processId": "quenching",
+    "name": "담금질",
+    "url": "quenching.html",
+    "version": "1.7",
+    "status": "PROTOTYPE"
+  },
+  {
+    "sessionId": "MG-10",
+    "processId": "gemcutting",
+    "name": "보석 세공",
+    "url": "gemcutting.html",
+    "version": "1.7",
+    "status": "PROTOTYPE"
+  }
+]

@@ -1,0 +1,22 @@
+/* 공방 안에서 쓰는 공정 화면. V1.7 스타일 위에 배치만 다시 잡는다. */
+html,body.play{height:100%}
+body.play{min-height:0;overflow:auto;background:#261b17}
+.play-layout{--hud:172px;height:100%;padding:12px 18px;display:grid;grid-template-columns:minmax(0,auto) 300px;justify-content:center;gap:16px;align-items:start}
+body[data-process=forging] .play-layout{--hud:238px}
+body[data-process=sharpening] .play-layout{--hud:208px}
+.play .frame{width:min(calc(100vw - 352px),calc((100vh - 66px - var(--hud))*16/9));min-width:420px}
+.play .stagebar{padding:8px 14px;justify-content:flex-start;height:42px}.play .stagebar strong{white-space:nowrap}
+.clockbox{margin-left:auto;display:flex;align-items:baseline;gap:7px;white-space:nowrap}.clockbox b{font-size:20px;color:var(--gold);font-variant-numeric:tabular-nums}
+.play .play-hud{gap:9px;padding:10px 14px}
+.play .side{max-height:calc(100vh - 24px);overflow:auto;padding:16px;gap:14px}
+.play .side h2{font-size:17px;margin:0 0 6px;color:#f3d9ad}
+.play .side .hint{font-size:15px;color:#d9c5a8}
+.play .result .metric-row{padding:2px 0}
+.tuning summary{cursor:pointer;color:#e6bd7e;font-size:14px;padding:6px 0}.tuning[open] summary{margin-bottom:4px}
+.tuning .tune-grid-v4{grid-template-columns:1fr}
+.start-card{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px;background:#1c1310cc}
+[data-phase=ready] .start-card{display:flex}
+.start-card h1{margin:0;font-size:34px;color:#f9dca6}.start-card p{margin:0;max-width:520px;font-size:17px;line-height:1.5;color:#f3e2c4;word-break:keep-all}
+.start-card .tip{color:#bfe0b2;font-size:16px}
+.start-card .gold{margin-top:8px;min-width:170px;font-size:20px}
+@media(max-width:860px){.play-layout{height:auto;grid-template-columns:minmax(0,1fr);padding:8px}.play .frame{width:100%;min-width:0}.play .side{max-height:none}.start-card{gap:6px;padding:8px}.start-card h1{font-size:22px}.start-card p,.start-card .tip{font-size:13px}.start-card .gold{font-size:16px;margin-top:2px;padding:8px 14px}}

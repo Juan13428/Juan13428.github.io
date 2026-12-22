@@ -1,0 +1,16 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#33251e"><title>환상공방 · __TITLE__</title><style>__STYLE__</style></head><body>
+<main class="wrap v4game"><header class="top"><a class="brand" href="index.html"><span class="seal">鍛</span><span>환상공방<small>제작 미니게임 실험실</small></span></a><nav class="nav"><a class="soft" href="__FILE__.html" download="__DLNAME__">HTML 저장</a><a class="soft" href="index.html">공정 목록</a></nav></header>
+<div class="head"><div><div class="id">__ID__ · V1.7</div><h1>__TITLE__</h1><p id="intro"></p></div><div class="time"><small id="clockLabel">남은 시간</small><strong id="clock">—</strong></div></div>
+<div class="gamegrid"><section class="frame"><div class="stagebar"><strong id="stage">준비</strong><span id="stageDetail"></span></div><div class="scene-wrap" id="sceneWrap"><canvas id="scene" width="320" height="180" aria-label="제작 작업대"></canvas><div id="controls" class="scene-controls"></div><div id="successOverlay" class="success-overlay" hidden role="status" aria-live="polite"><div class="success-banner"><div class="success-mark" aria-hidden="true">✓</div><div class="success-copy"><strong id="successTitle"></strong><small id="successDetail"></small></div><strong class="success-score" id="successScore"></strong></div></div></div>
+<div class="play-hud"><div class="hud-meters"><div id="mainMeter"></div><div id="subMeter" class="submeter"></div></div><div id="special"></div><p class="hint" id="guide"></p><div class="play-bottom"><div class="feedback" id="feedback" role="status" aria-live="polite">시작을 눌러 공정을 테스트해.</div><div class="actions"><button class="soft" id="cancel" disabled>취소</button><button class="gold" id="start">시작</button></div></div></div></section>
+<aside class="side"><div class="settings-heading"><h2>테스트 설정</h2><span class="version-info">V1.7</span></div><div id="profilePanel" class="profile-panel"></div><div id="gameSettings"></div><label class="success-sound"><input type="checkbox" id="successSound" checked> 성공 효과음 재생</label><div id="result" class="result" hidden><div class="result-head"><strong id="resultTitle">공정 완료</strong><span class="score" id="resultScore"></span></div><div id="metrics"></div><button class="soft" id="copyResult">판정 데이터 복사</button></div></aside></div>
+<footer class="note"><span>독립 테스트 · 실제 게임 경제 및 숙련도 변경 없음</span><span>작업물 직접 조작 · 키보드 / 터치 지원</span></footer></main>
+<script>__CORE__
+const FORGE_CATALOG=__CATALOG__;
+__DATA__
+__PROFILE_UI__
+__SCENE45__
+__CELEBRATION__
+__TUNING__
+__GAME__
+mount(GAME);</script></body></html>

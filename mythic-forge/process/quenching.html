@@ -1,0 +1,643 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>담금질</title><style>:root{color-scheme:dark;--bg:#211713;--panel:#33251e;--panel2:#402d23;--line:#654937;--paper:#f3e2c4;--muted:#bcaa91;--gold:#ecc16d;--green:#94c29b;--red:#e08765;font-family:"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:16px;color:var(--paper);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#543728 0,#261b17 45%,#211713 80%)}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.46;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #ffd98a;outline-offset:3px}a{color:inherit;text-decoration:none}[hidden]{display:none!important}
+.wrap{max-width:1250px;margin:auto;padding:22px 28px 28px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.04em}.seal{width:38px;height:38px;display:grid;place-items:center;background:#a65b34;border:2px solid #e4a064;box-shadow:inset 0 0 0 3px #81452a;border-radius:6px;color:#fff1cf;font-size:22px}.brand span small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0}.nav{display:flex;gap:8px;align-items:center}.soft,.gold,.dark{border:1px solid #79583f;border-radius:7px;padding:11px 16px;color:#f6e5cf;min-height:44px;background:#433026;font-weight:750;box-shadow:inset 0 1px #ffffff12,0 3px 0 #211813}.gold{background:linear-gradient(#f6d18a,#db9848);border-color:#f8d390;color:#3f261b;box-shadow:0 3px 0 #9a602f,inset 0 1px #fff1c4}.gold:hover:not(:disabled){filter:brightness(1.10)}.soft:hover:not(:disabled),.dark:hover:not(:disabled){background:#563c2c}.soft:active:not(:disabled),.gold:active:not(:disabled),.dark:active:not(:disabled){transform:translateY(2px);box-shadow:none}.head{display:flex;align-items:end;justify-content:space-between;gap:18px;padding:23px 0 18px}.head h1{margin:0;font-size:32px;line-height:1.24;letter-spacing:-.03em}.head p{margin:7px 0 0;color:var(--muted);font-size:15px}.id{color:var(--gold);font-size:13px;font-weight:800;letter-spacing:.08em;margin-bottom:6px}.time{text-align:right;white-space:nowrap}.time small{color:var(--muted);display:block;font-size:13px}.time strong{font-variant-numeric:tabular-nums;font-size:30px;color:var(--gold)}.gamegrid{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(300px,1fr);gap:18px;align-items:stretch}.frame{border:1px solid #7b5538;border-radius:11px;overflow:hidden;background:#302019;box-shadow:0 9px 24px #1009067d}.stagebar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#3c2920;border-bottom:1px solid #755136;font-size:14px}.stagebar strong{color:#efcb8b}.stagebar span{color:var(--muted)}canvas{display:block;width:100%;aspect-ratio:16/9;background:#241a17;image-rendering:pixelated}.stagefooter{padding:13px 16px;background:#30221a;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;color:var(--muted)}.stagefooter b{color:var(--paper)}.side{border:1px solid #71513d;border-radius:11px;background:linear-gradient(152deg,#473329,#302119);padding:18px;display:flex;flex-direction:column;gap:16px;min-height:0}.label{font-weight:750;font-size:15px;color:#e4cda8;display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.label strong{color:var(--gold);font-variant-numeric:tabular-nums;font-size:20px;white-space:nowrap}.meter{position:relative;height:22px;border:2px solid #9b7450;background:#231b17;border-radius:5px;overflow:visible;box-shadow:inset 0 2px 5px #0008}.meter .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#c7713d,#e8be69);border-radius:2px;transition:width .05s linear}.meter .target{position:absolute;top:0;bottom:0;background:#90b98890;border-left:2px solid #a8d3a0;border-right:2px solid #a8d3a0}.needle{position:absolute;top:-5px;bottom:-5px;width:4px;background:#fff6d1;box-shadow:0 0 0 1px #422e20,0 1px 6px #000;transform:translateX(-50%)}.range-caption{display:flex;justify-content:space-between;margin-top:7px;font-size:13px;color:var(--muted)}.submeter .meter{height:13px;border-color:#71523d}.submeter .fill{background:linear-gradient(90deg,#769d77,#b6d19a)}.hint{font-size:14px;color:var(--muted);line-height:1.6;margin:0}.feedback{min-height:52px;padding:11px 12px;background:#251c17;border:1px solid #614734;color:#e3cfad;border-radius:7px;font-size:15px;line-height:1.45}.controls{display:flex;gap:9px;flex-wrap:wrap}.controls button{flex:1;min-width:110px}.controls .hold{touch-action:none;user-select:none;-webkit-user-select:none}.controls .hold.held{filter:brightness(1.2);transform:translateY(2px);box-shadow:inset 0 2px 7px #7f502d}.actions{margin-top:auto;display:flex;gap:9px;padding-top:8px;border-top:1px solid #604534}.actions button{flex:1}.result{border:1px solid #9e7a4c;border-radius:9px;background:linear-gradient(140deg,#4f3825,#2c211b);padding:15px;display:grid;gap:11px}.result-head{display:flex;align-items:center;justify-content:space-between}.score{color:#f9d28b;font-size:38px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}.score small{font-size:15px;font-weight:500;color:var(--muted)}.metric-row{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#ddcab1;padding:4px 0}.metric-row b{color:var(--paper)}.cell-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.cell{height:45px;border-radius:6px;border:1px solid #b57b4e;font-size:14px;font-weight:bold;background:#795137;color:#ffe7b3;min-width:0}.cell.clean{background:#648363;border-color:#a4cc8b;color:#fff3dc}.cell.damaged{background:#934e40;border-color:#d78a74}.cell.partial{background:#b88348;color:#211713}.note{padding-top:12px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.legend{display:inline-flex;align-items:center;gap:7px}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;background:#90b988}
+@media(max-width:950px){.wrap{padding:16px 18px}.head h1{font-size:28px}.gamegrid{grid-template-columns:1fr 340px;gap:12px}.side{padding:14px;gap:12px}.stagefooter{font-size:13px}}@media(max-width:760px){.wrap{padding:12px 12px 22px}.top{padding-bottom:10px}.brand{gap:7px;letter-spacing:0;font-size:14px}.seal{width:31px;height:31px;font-size:18px}.brand span small{font-size:11px}.nav .soft{padding:7px 10px;min-height:40px;font-size:13px}.head{padding:15px 0 12px}.head h1{font-size:25px}.head p{font-size:14px}.time strong{font-size:24px}.gamegrid{grid-template-columns:1fr}.stagebar,.stagefooter{padding:8px 11px}.side{gap:13px}.note{font-size:12px}.controls button{min-height:52px}.cell{height:46px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.heat-settings{border:1px solid #765237;border-radius:8px;background:#39291f;padding:12px 13px;display:grid;gap:7px}.heat-settings label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:750;color:#edcfaa}.heat-settings output{font-size:21px;color:#ffd78a;font-variant-numeric:tabular-nums}.heat-settings input[type=range]{width:100%;margin:3px 0;accent-color:#e6b872;cursor:pointer;height:23px;touch-action:pan-y}.gain-scale{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}.gain-reset{justify-self:end;color:#d8b88d;background:none;border:0;padding:4px 0;font-size:13px;text-decoration:underline;text-underline-offset:3px}.gain-reset:hover{color:#fff0c8}#gameSettings[hidden]{display:none}
+
+.frame{align-self:start}
+/* Compact live balancing controls; numeric fields and sliders share the same value. */
+.heat-settings-v3{gap:10px;padding:11px 12px}.tune-header{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #644631;padding-bottom:6px}.tune-header strong{font-size:15px;color:#f2d4a7}.tune-header .gain-reset{font-size:13px;padding:3px 0}.tune-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 14px}.tune-field{min-width:0;display:grid;gap:3px;grid-template-columns:minmax(0,1fr) auto;align-items:center}.tune-field label{display:block;font-size:13px;line-height:1.35;color:#e1c49e;white-space:normal}.tune-field .tune-readout{grid-column:2;grid-row:1;font-size:13px;color:#ffda8c;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.tune-field.wide{grid-column:1/-1}.tune-row{grid-column:1/-1;display:flex;align-items:center;gap:6px}.heat-settings-v3 input[type=range]{min-width:0;flex:1;height:22px;margin:0}.tune-row input[type=number]{min-width:0;width:55px;height:29px;border:1px solid #8c694a;border-radius:4px;background:#241a16;color:#ffedcf;text-align:center;font:inherit;font-size:13px;font-variant-numeric:tabular-nums;padding:3px}.tune-row input[type=number]:focus-visible,.tune-row input[type=range]:focus-visible{outline:2px solid #f9c875;outline-offset:2px}.tune-note{font-size:12px;color:#c3ac8d;line-height:1.45}.forge-meter{height:28px;background:#251b16}.forge-meter .target{background:#8fbf819c;border-color:#bfdb9e}.forge-meter .center-line{position:absolute;width:1px;height:100%;left:50%;background:#dff4cc9c}.forge-meter .forge-pin{width:5px;top:-6px;bottom:-6px;border-radius:1px;background:#fff4d0;box-shadow:0 0 0 1px #77502d,0 0 7px #ffdf9d9e}.forge-meter .forge-pin:before{content:'';position:absolute;left:-4px;top:-6px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid #ffe1a0}.forge-tempo{font-size:15px!important}.point-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.point-tile{padding:9px 7px;display:grid;gap:4px;text-align:center;background:#2f221b;border:1px solid #67503c;border-radius:6px;color:#b8a38a}.point-label{font-size:13px;font-weight:650}.point-tile strong{font-size:14px;color:inherit;font-variant-numeric:tabular-nums}.point-tile.target-now{border:1px solid #f1bf70;color:#ffdd9c;background:#5b4128;box-shadow:inset 0 0 0 1px #d2a56344}.point-tile.hit-good{color:#bbe3a6;border-color:#8faf75;background:#344034}.point-tile.hit-miss{color:#efbe94;border-color:#b88c62;background:#4b3427}@media(max-width:380px){.tune-grid{gap:8px}.tune-row input[type=number]{width:47px}}
+/* The separate tuning area stays beside the play surface, not between gameplay buttons. */
+.gamegrid:has(#tuningSlot:not([hidden])){align-items:start;align-content:start;grid-template-rows:auto auto}.gamegrid:has(#tuningSlot:not([hidden]))>.frame{grid-column:1;grid-row:1}.gamegrid:has(#tuningSlot:not([hidden]))>.side{grid-column:2;grid-row:1/3;align-self:start}.gamegrid:has(#tuningSlot:not([hidden]))>#tuningSlot{grid-column:1;grid-row:2;min-width:0}.gamegrid:has(#tuningSlot:not([hidden])) .tune-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px}.gamegrid:has(#tuningSlot:not([hidden])) .tune-field.wide{grid-column:auto}.gamegrid:has(#tuningSlot:not([hidden])) .heat-settings-v3{box-shadow:0 5px 16px #140e0a5e;border-color:#71513d;background:linear-gradient(152deg,#473329,#302119)}.side>.controls:empty,.side>#special:empty{display:none}.heat-settings-v3 .tune-field label{font-size:14px}.tune-note{font-size:13px}.point-label{font-size:14px}@media(max-width:760px){.gamegrid:has(#tuningSlot:not([hidden])){grid-template-rows:auto auto auto}.gamegrid:has(#tuningSlot:not([hidden]))>.frame{grid-column:1;grid-row:1}.gamegrid:has(#tuningSlot:not([hidden]))>.side{grid-column:1;grid-row:2}.gamegrid:has(#tuningSlot:not([hidden]))>#tuningSlot{grid-column:1;grid-row:3}.gamegrid:has(#tuningSlot:not([hidden])) .tune-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gamegrid:has(#tuningSlot:not([hidden])) .tune-field.wide{grid-column:1/-1}}
+/* V0.4 direct-object play surface: axis-aligned top view, all gameplay on the left. */
+.v4game{padding-top:14px}.v4game .top{padding-bottom:12px}.v4game .head{padding:15px 0 12px}.v4game .head h1{font-size:28px}.v4game .head p{margin-top:4px}.v4game .gamegrid{grid-template-columns:minmax(0,1.72fr) minmax(310px,1fr);align-items:start}.v4game .frame{align-self:start}.scene-wrap{position:relative;overflow:hidden;isolation:isolate;background:#251c18}.scene-controls{position:absolute;inset:0;pointer-events:none;z-index:3}.scene-hotspot{position:absolute;min-width:0;padding:0;pointer-events:auto;cursor:pointer;background:transparent;border:1px solid #f7d38b98;border-radius:5px;color:#fff4dc;touch-action:manipulation;box-shadow:inset 0 0 0 1px #31241789;transition:border-color .12s,background .12s;user-select:none;-webkit-user-select:none}.scene-hotspot:hover,.scene-hotspot:focus-visible,.scene-hotspot.held{background:#ffdc7224;border-color:#ffdc82;box-shadow:0 0 10px #e3ba5577,inset 0 0 0 1px #e6be75}.scene-hotspot:active{background:#ffdc7236}.scene-hotspot:disabled{pointer-events:none;opacity:0}.scene-hotspot .hotspot-label{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);max-width:calc(100% + 24px);white-space:nowrap;background:#3a271eea;border:1px solid #c79b5f;border-radius:4px;padding:3px 5px;font-size:clamp(10px,1vw,14px);font-weight:750;line-height:1.15;color:#ffe0a7;text-shadow:0 1px #261a12;pointer-events:none}.scene-hotspot.point{border:1px dashed #f8d28b88;border-radius:50%;box-shadow:none;cursor:crosshair}.scene-hotspot.cell-hit{border:1px solid #f8d28b80;border-radius:2px;box-shadow:none;cursor:crosshair}.scene-hotspot.cell-hit.clean{border-color:#92c68988}.scene-hotspot.cell-hit.damaged{border-color:#c86956}.scene-hotspot.direction{border:1px dashed #967758;box-shadow:none}.scene-hotspot.direction.expected{border:2px solid #ffe0a1;background:#efc26d14}.scene-hotspot.finish-action{background:linear-gradient(#f4d092,#d69a52);border:1px solid #ffe4ad;box-shadow:0 2px 0 #71482b;color:#38261a;font-size:13px;font-weight:750}.scene-hotspot.finish-action .hotspot-label{background:transparent;border:0;color:#38261a;text-shadow:none;bottom:50%;transform:translate(-50%,50%);padding:1px}.scene-hotspot.hold{touch-action:none}.play-hud{display:grid;gap:11px;padding:13px 15px;background:#382921;border-top:1px solid #73513a}.hud-meters{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}.hud-meters .label{margin-bottom:5px;font-size:14px}.hud-meters .meter{height:20px}.hud-meters .submeter .meter{height:15px}.hud-meters .forge-meter{height:24px}.hud-meters .range-caption{margin-top:5px;font-size:12px}.play-hud #special:empty{display:none}.play-hud .hint{font-size:13px;margin:0;color:#d2ba9b}.play-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}.play-bottom .feedback{flex:1;min-height:38px;padding:8px 10px;font-size:14px}.play-bottom .actions{margin:0;padding:0;border:0;flex:0 0 auto;gap:7px}.play-bottom .actions button{min-width:72px;padding:8px 12px;min-height:38px}.play-hud .point-track{gap:6px}.play-hud .point-tile{display:flex;justify-content:space-between;align-items:center;padding:6px 9px}.settings-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #78543d;padding-bottom:10px}.settings-heading h2{font-size:20px;margin:0;color:#f3d9ad}.version-info{font-size:12px;color:#ac967e}.tune-panel{display:grid;gap:12px}.tune-head{display:flex;justify-content:space-between;align-items:center;color:#d7c09f;font-size:14px}.tune-head .gain-reset{font-size:13px}.tune-grid-v4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 13px}.tune-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 3px;align-items:center;padding:9px 8px;border:1px solid #76533c;border-radius:7px;background:#35261e}.tune-item label{font-weight:650;font-size:14px;line-height:1.3;color:#e1c59f}.tune-item label small{display:block;color:#cfaa6d;font-size:11px}.tune-item output{font-size:14px;text-align:right;font-weight:800;color:#ffd48b;font-variant-numeric:tabular-nums}.tune-item .tune-row{grid-column:1/-1}.tune-item input[type=range]{width:0;min-width:0;flex:1;accent-color:#e1b56b;cursor:pointer;touch-action:pan-y}.tune-item input[type=number]{width:55px;color:#ffe8ca;font-size:14px}.tune-note-v4{margin:0;color:#c5ad8e;font-size:13px;line-height:1.5}.v4game .result{margin-top:3px}.v4game .side{gap:13px}.v4game .note{font-size:13px}
+@media(max-width:920px){.v4game .gamegrid{grid-template-columns:minmax(0,1fr) 315px}.tune-grid-v4{gap:9px 8px}.tune-item{padding:7px 6px}.tune-item label{font-size:13px}.tune-item .tune-row input[type=number]{width:46px}.tune-item output{font-size:13px}}
+@media(max-width:760px){.v4game .gamegrid{grid-template-columns:1fr}.v4game .head{padding:11px 0}.hud-meters{grid-template-columns:1.5fr 1fr;gap:10px}.play-hud{padding:10px;gap:9px}.scene-hotspot .hotspot-label{font-size:10px}.play-hud .point-tile{display:grid;gap:2px;padding:5px}.play-hud .point-label{font-size:12px}.play-bottom{flex-wrap:wrap}.play-bottom .feedback{min-width:100%;font-size:13px}.play-bottom .actions{width:100%;flex:1 0 100%}.v4game .side{padding:12px}.tune-grid-v4{gap:10px}.tune-item input[type=number]{width:55px}}
+.play-bottom .actions button{white-space:nowrap;min-width:84px}
+/* Pouring molds stay individually clickable and the canvas-rendered crucible follows the pointer. */
+.scene-hotspot.mold-hit{border:1px solid #a99b7c66;background:transparent;box-shadow:none;border-radius:4px;cursor:crosshair;touch-action:none}
+.scene-hotspot.mold-hit.mold-selected{border-color:#f0c682b0}.scene-hotspot.mold-hit.mold-good{border-color:#a9d5a5a6}.scene-hotspot.mold-hit.mold-bad{border-color:#eaa37cbb}
+.scene-hotspot.mold-hit:hover,.scene-hotspot.mold-hit:focus-visible,.scene-hotspot.mold-hit.held{border-color:#ffdc94;background:#f8c66a12;box-shadow:0 0 8px #e6bd5f55}
+.cast-track{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}.cast-card{display:grid;gap:3px;background:#30251d;border:1px solid #705039;border-radius:5px;padding:6px 8px;color:#d9c4a5}.cast-card .cast-name{font-size:13px;font-weight:700}.cast-card strong{font-size:14px;color:#f4dbb0;font-variant-numeric:tabular-nums}.cast-card small{font-size:12px;color:#c4ac8b}.cast-card.good{border-color:#8ec38c;background:#354534}.cast-card.good strong{color:#c4e7af}.cast-card.bad{border-color:#b57459;background:#4d3427}.cast-card.bad strong{color:#ffc4a4}.cast-card.selected{outline:1px solid #dfb76b;outline-offset:-2px}
+/* Sawing: the canvas is a direct pointer surface; drag must not scroll the page. */
+.scene-wrap.playing.saw-surface{cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}.scene-wrap.playing.saw-surface.saw-cutting{cursor:wait}.scene-wrap.playing.saw-surface.saw-discard{cursor:grab}.scene-wrap.playing.saw-surface.saw-dragging{cursor:grabbing}.scene-wrap.saw-surface .scene-hotspot.finish-action .hotspot-label{font-size:clamp(10px,1vw,13px)}
+.forge-mode-select{display:grid;gap:6px;padding:10px;border:1px solid #94704a;border-radius:7px;background:#443024;color:#f2dbb2}.forge-mode-select label{font-weight:750;font-size:14px}.forge-mode-select select{font:inherit;color:#fff0ce;background:#241b16;border:1px solid #9c7b53;border-radius:5px;padding:10px;max-width:100%;min-width:0}.forge-mode-select small{font-size:12px;color:#c8ae89;line-height:1.4}.forge-note-track{grid-template-columns:repeat(var(--note-count,9),minmax(0,1fr))}.forge-note-track .point-label{white-space:nowrap;font-size:clamp(10px,.9vw,13px)}.forge-note-track .point-tile{display:grid;gap:3px;text-align:center}.scene-hotspot.point.target-now{border:2px solid #b4e6a0;box-shadow:0 0 9px #c1e59b66}.scene-hotspot.point:not(.target-now){opacity:.45}
+.scene-wrap.playing.rub-surface{cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
+
+@media(max-width:760px){.forge-note-track{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Two independent edge marks. Only the green target area has a colored fill. */
+.scene-wrap.playing.polish-surface{cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
+.polish-hud{grid-template-columns:1fr!important}.polish-meter{height:27px;margin-top:17px;background:#231b17}
+.polish-meter .target{background:#87b981be;border-color:#b9dfa3}
+.polish-tick{position:absolute;display:block;width:0;height:0;top:-9px;z-index:2;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid #f8e5bb;filter:drop-shadow(0 1px 1px #211713)}
+.polish-tick:after{content:'';position:absolute;top:-1px;left:-1px;width:2px;height:8px;background:#fff2cd}
+.polish-caption{gap:6px;align-items:center}.polish-caption b{color:#f8e4bf;font-variant-numeric:tabular-nums}.polish-caption span:nth-child(2){color:#bde3ac;text-align:center}.polish-faces{grid-template-columns:repeat(2,minmax(0,1fr))}.polish-faces .point-tile{padding:5px 8px;gap:2px}.polish-surface .scene-hotspot.finish-action .hotspot-label{font-size:clamp(11px,1vw,14px)}
+
+/* The success overlay leaves the finished workpiece visible and never intercepts input. */
+.success-overlay{position:absolute;inset:0;z-index:5;pointer-events:none;display:flex;justify-content:center;align-items:flex-start;padding:clamp(10px,2.2vw,27px) 12px;overflow:hidden}
+.success-banner{max-width:94%;min-width:min(64%,420px);display:flex;justify-content:space-between;align-items:center;gap:clamp(7px,1.3vw,16px);padding:clamp(8px,1.4vw,16px) clamp(10px,2vw,24px);border:1px solid var(--success-light);border-radius:8px;background:linear-gradient(105deg,#2d241dec,#51402cec,#29231fea);box-shadow:0 0 22px color-mix(in srgb,var(--success-color) 45%,transparent),0 5px 12px #17110fb0,inset 0 0 14px #f3d89b19;animation:success-banner-in 2.6s ease both}
+.success-mark{flex:0 0 auto;display:grid;place-items:center;color:#34261a;background:var(--success-light);border:2px solid var(--success-color);border-radius:50%;width:clamp(28px,4vw,47px);height:clamp(28px,4vw,47px);font-size:clamp(17px,2.5vw,28px);font-weight:900;box-shadow:0 0 12px var(--success-color)}
+.success-copy{min-width:0;flex:1;display:grid;gap:2px}.success-copy strong{font-weight:900;font-size:clamp(16px,2.5vw,30px);color:var(--success-light);letter-spacing:-.045em}.success-copy small{font-size:clamp(11px,1.2vw,14px);color:#e7d9c0;white-space:normal}
+.success-score{font-size:clamp(18px,2.9vw,38px);color:var(--success-light);font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.success-sound{display:flex;align-items:center;gap:7px;color:#decaac;font-size:13px}.success-sound input{accent-color:#e5bc76}
+.scene-wrap.success-active:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:4;border:2px solid #ffe2ad;box-shadow:inset 0 0 34px #f4bd6d70;animation:success-rim 2.6s ease both}.scene-wrap.success-perfect:after{border-color:#fff2c0;box-shadow:inset 0 0 48px #f5c15688}
+@keyframes success-banner-in{0%{opacity:0;transform:translateY(-12px) scale(.88)}10%{opacity:1;transform:translateY(0) scale(1.04)}18%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px) scale(.98)}}
+@keyframes success-rim{0%{opacity:0}12%{opacity:.92}70%{opacity:.28}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.success-overlay .success-banner,.scene-wrap.success-active:after{animation:none}}
+
+/* Grinding wheel surface, five independent zones, and direct quench interaction. */
+.scene-wrap.playing.grind-surface{cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
+.scene-wrap.playing.grind-surface.grind-holding{cursor:grabbing}
+.grind-track{grid-template-columns:repeat(5,minmax(0,1fr))}.grind-track .point-tile{display:grid;grid-template-columns:1fr auto;padding:6px 7px;gap:4px}
+.grind-track .point-tile .mini-meter{grid-column:1/-1;height:5px;position:relative;background:#241d17;border-radius:3px;overflow:hidden}
+.grind-track .mini-meter i{position:absolute;top:0;bottom:0;background:#b79a6e;left:0}
+.grind-track .mini-meter .zone-band{background:#8abc8199;z-index:1}
+.grind-track .mini-meter .zone-pin{height:100%;width:2px;background:#fff0d0;z-index:2}
+.grind-track .point-tile.target-now{outline:1px solid #ffdf9a;outline-offset:1px}
+.scene-hotspot.quench-bath{touch-action:none;border-color:#b3e4e38c;box-shadow:inset 0 0 0 1px #284450;cursor:pointer}
+.scene-hotspot.quench-bath.held{border-color:#baf2f3;background:#b0e5ef16;box-shadow:0 0 12px #80dce666}
+.quench-meter .fill{background:linear-gradient(90deg,#4f9fae,#d5a358,#e46e44)}
+@media(max-width:490px){.grind-track{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.grind-track .point-label{font-size:11px}.grind-track .point-tile strong{font-size:12px}}
+
+/* Direct-drag quenching and randomized forging targets. */
+.scene-wrap.playing.quench-surface{touch-action:none;user-select:none;-webkit-user-select:none}
+.scene-hotspot.quench-workpiece{cursor:grab;touch-action:none;border:0;background:transparent;box-shadow:none}
+.scene-hotspot.quench-workpiece:hover{background:#fff2c00a;box-shadow:0 0 10px #f4d49b55}
+.scene-wrap.quench-dragging,.scene-wrap.quench-dragging .quench-workpiece{cursor:grabbing!important}
+.scene-hotspot.forge-strike{border:0;background:transparent;box-shadow:none;border-radius:50%;cursor:crosshair;touch-action:manipulation}
+.scene-hotspot.forge-strike:hover{border:1px solid #ffdc82;box-shadow:0 0 10px #e3ba5566;background:transparent}
+.scene-hotspot.forge-strike.in-range:hover{border-color:#bdf1a2;box-shadow:0 0 10px #c1e59b88}
+.forge-form-track{grid-template-columns:repeat(4,minmax(0,1fr))}
+.forge-form-track .point-tile{gap:4px;padding:5px 7px}
+.forge-form-track .point-label{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:490px){.forge-form-track .point-tile{padding:4px 3px;font-size:12px}}
+
+/* Gem cutting: precise direct manipulation. */
+.scene-wrap.playing.gem-surface{touch-action:none;user-select:none;-webkit-user-select:none}
+.scene-hotspot.gem-start{border:0;border-radius:50%;background:transparent;box-shadow:none;cursor:grab;touch-action:none}
+.scene-hotspot.gem-start:hover{border:1px solid #ffde99;background:#fff6d815;box-shadow:0 0 10px #f4d49b55}
+.scene-wrap.gem-dragging,.scene-wrap.gem-dragging .gem-start{cursor:grabbing!important}
+.gem-facet-track{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gem-facet-track .point-tile{gap:4px}
+@media(max-width:490px){.gem-facet-track .point-tile{padding:5px 3px;font-size:12px}}
+
+/* V1.7 persistent authoring profile. */
+.profile-panel{display:grid;gap:9px;padding:11px;border:1px solid #806443;border-radius:9px;background:#2c241c}
+.profile-header,.profile-footer{display:flex;justify-content:space-between;align-items:center;gap:8px}.profile-header strong{color:#f4d8ac}.profile-header span,.profile-caption{font-size:12px;color:#d2b78f}.profile-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.profile-fields label{display:grid;gap:5px;font-size:13px;color:#d7c09e}.profile-fields select,.editor select,.editor input,.editor textarea{min-width:0;width:100%;background:#251c17;color:#f4dfbc;border:1px solid #876549;border-radius:6px;padding:8px;font:inherit}
+.profile-buttons{display:grid;grid-template-columns:1fr 1fr;gap:6px}.profile-buttons button{padding:7px 8px;min-height:36px;font-size:13px}.profile-buttons button:first-child{grid-column:1/-1}.profile-panel p{margin:0;color:#c6bf9e;font-size:12px;line-height:1.45;min-height:18px}.profile-panel p.error{color:#ff9f83}.profile-footer a,.text-button{color:#e6bd7e;text-decoration:underline;text-underline-offset:3px;font-size:13px}.text-button{border:0;background:none;padding:4px}
+/* 공방 안에서 쓰는 공정 화면. V1.7 스타일 위에 배치만 다시 잡는다. */
+html,body.play{height:100%}
+body.play{min-height:0;overflow:auto;background:#261b17}
+.play-layout{--hud:172px;height:100%;padding:12px 18px;display:grid;grid-template-columns:minmax(0,auto) 300px;justify-content:center;gap:16px;align-items:start}
+body[data-process=forging] .play-layout{--hud:238px}
+body[data-process=sharpening] .play-layout{--hud:208px}
+.play .frame{width:min(calc(100vw - 352px),calc((100vh - 66px - var(--hud))*16/9));min-width:420px}
+.play .stagebar{padding:8px 14px;justify-content:flex-start;height:42px}.play .stagebar strong{white-space:nowrap}
+.clockbox{margin-left:auto;display:flex;align-items:baseline;gap:7px;white-space:nowrap}.clockbox b{font-size:20px;color:var(--gold);font-variant-numeric:tabular-nums}
+.play .play-hud{gap:9px;padding:10px 14px}
+.play .side{max-height:calc(100vh - 24px);overflow:auto;padding:16px;gap:14px}
+.play .side h2{font-size:17px;margin:0 0 6px;color:#f3d9ad}
+.play .side .hint{font-size:15px;color:#d9c5a8}
+.play .result .metric-row{padding:2px 0}
+.tuning summary{cursor:pointer;color:#e6bd7e;font-size:14px;padding:6px 0}.tuning[open] summary{margin-bottom:4px}
+.tuning .tune-grid-v4{grid-template-columns:1fr}
+.start-card{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px;background:#1c1310cc}
+[data-phase=ready] .start-card{display:flex}
+.start-card h1{margin:0;font-size:34px;color:#f9dca6}.start-card p{margin:0;max-width:520px;font-size:17px;line-height:1.5;color:#f3e2c4;word-break:keep-all}
+.start-card .tip{color:#bfe0b2;font-size:16px}
+.start-card .gold{margin-top:8px;min-width:170px;font-size:20px}
+@media(max-width:860px){.play-layout{height:auto;grid-template-columns:minmax(0,1fr);padding:8px}.play .frame{width:100%;min-width:0}.play .side{max-height:none}.start-card{gap:6px;padding:8px}.start-card h1{font-size:22px}.start-card p,.start-card .tip{font-size:13px}.start-card .gold{font-size:16px;margin-top:2px;padding:8px 14px}}
+</style></head><body class="play" data-process="quenching" data-phase="wait">
+<div class="play-layout">
+<section class="frame">
+<div class="stagebar"><strong id="stage"></strong><span id="stageDetail"></span><span class="clockbox"><small id="clockLabel"></small><b id="clock"></b></span></div>
+<div class="scene-wrap" id="sceneWrap"><canvas id="scene" width="320" height="180" aria-label="제작 작업대"></canvas><div id="controls" class="scene-controls"></div>
+<div id="successOverlay" class="success-overlay" hidden role="status" aria-live="polite"><div class="success-banner"><div class="success-mark" aria-hidden="true">✓</div><div class="success-copy"><strong id="successTitle"></strong><small id="successDetail"></small></div><strong class="success-score" id="successScore"></strong></div></div>
+<div class="start-card"><h1>담금질</h1><p id="intro"></p><p id="tip" class="tip"></p><button class="gold" id="start">시작</button></div></div>
+<div class="play-hud"><div class="hud-meters"><div id="mainMeter"></div><div id="subMeter" class="submeter"></div></div><div id="special"></div><div class="play-bottom"><div class="feedback" id="feedback" role="status" aria-live="polite"></div><button class="soft" id="cancel" disabled>이 공정 다시</button></div></div>
+</section>
+<aside class="side">
+<div><h2>조작 방법</h2><p id="guide" class="hint"></p></div>
+<div id="result" class="result" hidden><div class="result-head"><strong id="resultTitle"></strong><span class="score" id="resultScore"></span></div><div id="metrics"></div></div>
+<label class="success-sound"><input type="checkbox" id="successSound" checked> 성공 효과음</label>
+<details class="tuning"><summary>수치 조절 (테스트용)</summary><p id="profileNote" class="hint"></p><div id="gameSettings"></div></details>
+<button id="copyResult" hidden></button>
+</aside></div>
+<script>'use strict';
+const $=s=>document.querySelector(s), clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)), round=v=>Math.round(v*10)/10, mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const quality=(v,t,tolerance=45)=>clamp(100-Math.abs(v-t)/tolerance*100);
+const ctx=$('#scene').getContext('2d');ctx.imageSmoothingEnabled=false;
+const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));};
+const poly=(pts,c)=>{ctx.fillStyle=c;ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(Math.round(x),Math.round(y)):ctx.moveTo(x,y));ctx.closePath();ctx.fill()};
+function beam(x,y,w,h){rect(x,y,w,h,'#342119');rect(x+2,y+2,w-4,h-4,'#593722');rect(x+2,y+2,w-4,2,'#886044')}
+function sceneBase(t,theme='fire'){
+ rect(0,0,320,180,'#382820');rect(0,0,320,113,'#463329');
+ for(let y=9;y<110;y+=15)for(let x=(y%30===9?-9:7);x<320;x+=35){rect(x,y,33,13,'#523d30');rect(x+1,y+1,31,2,'#5f4635');}
+ beam(0,0,320,10);beam(12,0,12,125);beam(218,0,10,120);beam(294,0,12,125);
+ rect(32,24,75,61,'#241d1b');rect(36,28,67,53,theme==='fire'?'#a15b31':'#395a59');rect(40,32,59,45,theme==='fire'?'#b87543':'#426b65');
+ rect(67,28,4,53,'#59402c');rect(36,53,67,3,'#59402c');
+ if(theme==='fire'){for(let i=0;i<9;i++){let x=41+i*7,y=67-(Math.sin(t*4+i)*5+9);rect(x,y,4,8,'#f7bd65')}}
+ rect(0,117,320,63,'#34251e');for(let y=126;y<177;y+=17){rect(0,y,320,1,'#51382a');}
+ beam(24,131,271,13);beam(34,144,12,36);beam(271,144,12,36);rect(24,128,271,5,'#9c6b40');
+}
+function sparks(cx,cy,t,count=8){for(let i=0;i<count;i++){const a=i*2.4+t*4, r=(i*9+t*65)%34;rect(cx+Math.cos(a)*r,cy-8-r*(.3+Math.sin(a)*.3),i%3===0?2:1,2,i%2?'#ffe1a0':'#ed8e46');}}
+function hotBar(x,y,w,h,heat=0){rect(x-2,y-2,w+4,h+4,'#201c1c');let hot=heat>75?'#fee096':heat>55?'#f7a34b':heat>35?'#cc6440':'#7a6b67';rect(x,y,w,h,hot);rect(x+2,y+1,w-4,Math.max(2,h/4),heat>55?'#ffe6a1':'#b4aaa2');rect(x+2,y+h-3,w-4,2,heat>55?'#bc563a':'#4b4542')}
+function blade(x,y,w,h,progress=0){poly([[x,y],[x+w-12,y],[x+w,y+h/2],[x+w-12,y+h],[x,y+h]],'#241e1b');poly([[x+2,y+2],[x+w-13,y+2],[x+w-3,y+h/2],[x+w-13,y+h-2],[x+2,y+h-2]],'#aeb9bf');rect(x+2,y+2,w-17,Math.max(2,h/4),'#e0e5df');rect(x+2,y+h/2,w-15,Math.max(2,h/3),'#71818b');rect(x+2,y+2,(w-16)*clamp(progress)/100,2,'#fff0bc');rect(x-9,y-4,8,h+8,'#795026');rect(x-30,y+4,21,h-8,'#584134');rect(x-28,y+6,17,2,'#b88d58')}
+function anvil(x,y,w=114){poly([[x,y],[x+w,y],[x+w-12,y+11],[x+w-32,y+14],[x+w-37,y+26],[x+w-18,y+29],[x+w-18,y+36],[x+21,y+36],[x+21,y+29],[x+39,y+26],[x+34,y+14],[x+12,y+11]],'#394047');rect(x+2,y+1,w-4,3,'#838b87');rect(x+35,y+16,w-72,5,'#58616a');rect(x+21,y+30,w-39,4,'#545a59')}
+function hammer(x,y,angle=0){ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.rotate(angle);rect(-5,-1,10,43,'#392519');rect(-3,1,6,39,'#a87647');rect(-17,-9,34,19,'#303238');rect(-15,-7,30,15,'#666d70');rect(-13,-6,27,3,'#a2a9a7');rect(-17,-9,5,19,'#4d5559');ctx.restore()}
+function meter(el,label,value,lo,hi,caption,needle=true){const v=clamp(value);$(el).innerHTML='<div class="label"><span>'+label+'</span><strong>'+Math.round(v)+'%</strong></div><div class="meter"><i class="fill" style="width:'+v+'%"></i>'+(lo!=null?'<i class="target" style="left:'+lo+'%;width:'+(hi-lo)+'%"></i>':'')+(needle?'<i class="needle" style="left:'+v+'%"></i>':'')+'</div><div class="range-caption"><span>'+caption+'</span><span>100%</span></div>'}
+function simpleMeter(el,label,value,text){meter(el,label,value,null,null,text,false)}
+let active=false,finished=false,started=0,last=0,elapsed=0,input=null,result=null,state=null,game=null,down=false,frameId=0,wasKey=false,runSerial=0;
+function status(text,detail){$('#stage').textContent=text;$('#stageDetail').textContent=detail||'';$('#sceneStatus')&&($('#sceneStatus').textContent=text)}
+function say(t){$('#feedback').textContent=t}
+function setButton(id,text,disabled=false,kind='gold'){const b=document.createElement('button');b.id=id;b.className=kind;b.textContent=text;b.disabled=disabled;$('#controls').append(b);return b}
+// The accessible hit areas are attached directly over the rendered workpiece.
+function placeSceneButton(b,r){if(!b||!r)return;b.style.left=r.x/320*100+'%';b.style.top=r.y/180*100+'%';b.style.width=r.w/320*100+'%';b.style.height=r.h/180*100+'%';}
+function updateSceneButton(b,text,tag){if(!b)return;b.setAttribute('aria-label',text);b.title=text;let mark=b.querySelector('.hotspot-label');if(mark&&tag!=null)mark.textContent=tag;}
+function sceneButton(id,text,r,tag='',kind='object'){const b=document.createElement('button');b.id=id;b.className='scene-hotspot '+kind;b.type='button';b.setAttribute('aria-label',text);b.title=text;if(tag){const label=document.createElement('span');label.className='hotspot-label';label.textContent=tag;b.append(label);}placeSceneButton(b,r);$('#controls').append(b);return b;}
+function holdButton(b,press,release){const end=(ev,cancel=false)=>{if(!down)return;down=false;b.classList.remove('held');release?.(cancel)};b.classList.add('hold');b.addEventListener('pointerdown',e=>{if(!active||down)return;e.preventDefault();down=true;b.classList.add('held');try{b.setPointerCapture(e.pointerId)}catch{}press?.()});b.addEventListener('pointerup',e=>end(e,false));b.addEventListener('pointercancel',e=>end(e,true));b.addEventListener('lostpointercapture',e=>end(e,true));game.holdEnd=()=>end(null,true);game.keyHold=(key,on)=>{if(key!=='Space')return false;if(on){if(down||!active)return true;down=true;b.classList.add('held');press?.()}else end(null,false);return true};}
+function makeInput(i){return{runId:i?.runId||game.id+'-'+Date.now()+'-'+(++runSerial),processId:game.id,recipeId:i?.recipeId||'demo',materialIds:Array.isArray(i?.materialIds)?[...i.materialIds]:[game.material],toolId:i?.toolId||game.tool,targetConditions:i?.targetConditions||{},difficulty:i?.difficulty||1}}
+function begin(i){if(active)return false;if(i&&i.processId!==game.id)return false;resetSuccessFx();input=makeInput(i);result=null;state=game.reset(input);active=true;finished=false;down=false;wasKey=false;started=performance.now();last=started;elapsed=0;$('#result').hidden=true;$('#sceneWrap').classList.add('playing');$('#start').disabled=true;$('#start').textContent='진행 중';$('#cancel').disabled=false;$('#controls').replaceChildren();$('#special').replaceChildren();game.keyHold=null;game.holdEnd=null;game.controls();if(typeof ForgeProfiles!=='undefined')input.profile=ForgeProfiles.start();unlockSuccessAudio(game);say(game.ready);game.ui();return true}
+function finish(score,metrics={},cancelled=false){if(!active||finished)return false;active=false;finished=true;$('#sceneWrap').classList.remove('playing');game.holdEnd?.();down=false;wasKey=false;game.ui();result={runId:input.runId,processId:game.id,status:cancelled?'cancelled':'completed',rawScore:cancelled?null:Math.round(clamp(score)),metrics,elapsedMs:Math.round(elapsed*1000),profile:input.profile||null};$('#controls').querySelectorAll('button').forEach(b=>b.disabled=true);$('#special').querySelectorAll('button').forEach(b=>b.disabled=true);$('#cancel').disabled=true;$('#start').disabled=false;$('#start').textContent='다시 하기';$('#result').hidden=false;$('#resultTitle').textContent=cancelled?'공정 취소':'공정 완료';$('#resultScore').textContent=cancelled?'—':result.rawScore+'점';$('#metrics').replaceChildren();Object.entries(metrics).forEach(([k,v])=>{let row=document.createElement('div');row.className='metric-row';let a=document.createElement('span'),b=document.createElement('b');a.textContent=game.labels?.[k]||k;b.textContent=v;row.append(a,b);$('#metrics').append(row)});status(cancelled?'취소됨':'판정 완료',cancelled?'보상 없음':'0–100점 공정 판정');say(cancelled?'취소했어. 결과가 지급되지 않아.':game.done||'공정 판정이 완료됐어. 다시 테스트할 수 있어.');if(!cancelled)beginSuccessFx(game,state,result);if(typeof ForgeProfiles!=='undefined')ForgeProfiles.complete(result);window.dispatchEvent(new CustomEvent('mythicforge:processresult',{detail:structuredClone(result)}));return true}
+function cancel(){return finish(0,{},true)}
+function loop(t){if(active){const real=(t-started)/1000;elapsed=game.manualFinish?real:Math.min(game.limit,real);const dt=Math.min(.12,Math.max(0,(t-last)/1000));last=t;game.tick?.(dt,elapsed);if(active&&!game.manualFinish&&elapsed>=game.limit){game.timeout?.();if(active)finish(0,{reason:'timeout'})}if(active)game.ui();}$('#clock').textContent=game.manualFinish?(active||finished?elapsed.toFixed(1)+'초':'제한 없음'):((active||finished)?Math.max(0,game.limit-elapsed).toFixed(1)+'초':game.limit+'초');game.draw(t/1000,state);drawSuccessFx(t,state);frameId=requestAnimationFrame(loop)}
+function mount(g){game=g;state=g.reset(makeInput());$('#intro').textContent=g.intro;$('#guide').textContent=g.guide;$('#start').onclick=()=>begin();$('#cancel').onclick=cancel;g.settings?.();if(typeof ForgeProfiles!=='undefined')ForgeProfiles.setup(g);g.ui();status('준비',g.materialName);$('#clockLabel').textContent=g.manualFinish?'작업 시간':'남은 시간';$('#clock').textContent=g.manualFinish?'제한 없음':g.limit+'초';$('#copyResult').onclick=async()=>{if(!result)return;try{await navigator.clipboard.writeText(JSON.stringify(result,null,2));say('판정 데이터를 복사했어.')}catch{say(JSON.stringify(result))}};document.addEventListener('keydown',e=>{if(!active)return;if(e.code==='Escape'){e.preventDefault();cancel();return}if(e.target?.matches?.('input,textarea,select'))return;if(['Space','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyA','KeyD','KeyW','KeyS'].includes(e.code)){if(e.repeat){e.preventDefault();return}if(game.keyHold?.(e.code,true)||game.key?.(e.code)){e.preventDefault()}}});document.addEventListener('keyup',e=>{if(active&&game.keyHold?.(e.code,false))e.preventDefault()});window.addEventListener('blur',()=>game.holdEnd?.());frameId=requestAnimationFrame(loop);window.MythicForgeMiniGame=Object.freeze({processId:g.id,start:begin,cancel,getResult:()=>result?structuredClone(result):null});}
+
+const FORGE_CATALOG={"schemaVersion":1,"processes":{"heating":{"id":"heating","name":"가열","group":"metal","defaultMaterial":"steel","defaultShape":"billet","variantId":"standard","fields":[{"key":"gain","label":"1회 온도 상승량","min":1,"max":60,"step":1,"unit":"","next":false,"default":40},{"key":"coolRate","label":"초당 온도 감소량","min":0,"max":40,"step":1,"unit":"","next":false,"default":14},{"key":"low","label":"적정 온도 하한","min":0,"max":99,"step":1,"unit":"","next":false,"default":62},{"key":"high","label":"적정 온도 상한","min":1,"max":100,"step":1,"unit":"","next":false,"default":78},{"key":"holdSeconds","label":"적정 유지 시간","min":0.5,"max":15,"step":0.5,"unit":"초","next":false,"default":4},{"key":"limit","label":"제한 시간","min":5,"max":120,"step":1,"unit":"초","next":false,"default":22}],"slots":["workpiece","furnace","pedal","fire_fx"]},"forging":{"id":"forging","name":"단조","group":"metal","defaultMaterial":"steel","defaultShape":"sword_form","variantId":"standard","fields":[{"key":"pinSpeed","label":"왕복 핀 편도 시간","min":0.3,"max":4,"step":0.05,"unit":"초","next":false,"default":0.85},{"key":"halfWidth","label":"왕복 판정 반폭","min":2,"max":30,"step":1,"unit":"%","next":false,"default":8},{"key":"hitCooldown","label":"최소 타격 간격","min":0.08,"max":0.5,"step":0.01,"unit":"초","next":false,"default":0.15},{"key":"hitCount","label":"목표 타수","min":3,"max":16,"step":1,"unit":"타","next":true,"default":8},{"key":"targetRadius","label":"타격점 반경","min":6,"max":16,"step":1,"unit":"칸","next":false,"default":10},{"key":"limit","label":"제한 시간","min":5,"max":120,"step":1,"unit":"초","next":false,"default":25}],"slots":["billet_outline","goal_outline","anvil","hammer","impact_fx"]},"casting":{"id":"casting","name":"주조","group":"metal","defaultMaterial":"bronze","defaultShape":"standard_molds","variantId":"standard","fields":[{"key":"moldCount","label":"동시 주형 개수","min":1,"max":4,"step":1,"unit":"개","next":true,"default":3},{"key":"pourRate","label":"초당 용탕 주입량","min":5,"max":120,"step":1,"unit":"량","next":false,"default":32},{"key":"capacityScale","label":"주형 용량 배율","min":0.5,"max":2,"step":0.1,"unit":"배","next":true,"default":1},{"key":"targetCenter","label":"목표 충전율 기준","min":20,"max":95,"step":1,"unit":"%","next":false,"default":85},{"key":"targetHalf","label":"판정 범위 반폭","min":1,"max":20,"step":1,"unit":"%p","next":false,"default":5},{"key":"targetVariation","label":"주형별 목표 차이","min":0,"max":2,"step":0.1,"unit":"배","next":false,"default":1},{"key":"limit","label":"제한 시간","min":5,"max":120,"step":1,"unit":"초","next":false,"default":28}],"slots":["mold_body","cavity_mask","side_profile","crucible","pour_fx"]},"sawing":{"id":"sawing","name":"톱질","group":"wood","defaultMaterial":"wood","defaultShape":"double_cut","variantId":"standard","fields":[{"key":"targetBend","label":"목표 형태","min":0,"max":2,"step":1,"unit":"","next":true,"default":2},{"key":"tolerance","label":"절단 판정 반폭","min":1,"max":12,"step":1,"unit":"칸","next":false,"default":4},{"key":"snapDistance","label":"두 번째 점 경계 스냅 거리","min":1,"max":12,"step":1,"unit":"칸","next":false,"default":5},{"key":"falloff","label":"영역 밖 감점 거리","min":5,"max":50,"step":1,"unit":"칸","next":false,"default":20},{"key":"shapeWeight","label":"남긴 형태 점수 비중","min":10,"max":80,"step":5,"unit":"%","next":false,"default":40},{"key":"strokeSpeed","label":"톱질 연출 속도","min":0.25,"max":3,"step":0.05,"unit":"배","next":false,"default":1}],"slots":["stock_outline","target_paths","wood_tile","saw","chips_fx"]},"tanning":{"id":"tanning","name":"무두질","group":"leather","defaultMaterial":"leather","defaultShape":"hide","variantId":"standard","fields":[{"key":"dirtDurability","label":"오염층 내구도","min":5,"max":90,"step":1,"unit":"","next":true,"default":28},{"key":"safeDurability","label":"적정층 내구도","min":10,"max":240,"step":1,"unit":"","next":true,"default":100},{"key":"damageDurability","label":"손상층 내구도","min":5,"max":90,"step":1,"unit":"","next":true,"default":25},{"key":"allowance","label":"100점 오염 허용률","min":0,"max":35,"step":1,"unit":"%","next":false,"default":12},{"key":"radius","label":"문지르기 반경","min":4,"max":30,"step":1,"unit":"px","next":false,"default":12},{"key":"rubPower","label":"거리당 마찰량","min":0.5,"max":7,"step":0.1,"unit":"","next":false,"default":2.4},{"key":"damagePenalty","label":"손상 감점 강도","min":0.5,"max":5,"step":0.1,"unit":"배","next":false,"default":2},{"key":"limit","label":"제한 시간","min":5,"max":120,"step":1,"unit":"초","next":false,"default":60}],"slots":["outline_mask","dirt_layer","safe_layer","damage_layer","scraper"]},"sharpening":{"id":"sharpening","name":"연마","group":"metal","defaultMaterial":"steel","defaultShape":"sword_edge","variantId":"standard","fields":[{"key":"centerRate","label":"눈금 중심 이동 속도","min":0,"max":0.5,"step":0.005,"unit":"칸","next":false,"default":0.095},{"key":"gapRate","label":"눈금 간격 감소 속도","min":0.01,"max":0.5,"step":0.005,"unit":"칸","next":false,"default":0.15},{"key":"initialWidth","label":"초기 눈금 간격","min":40,"max":98,"step":2,"unit":"칸","next":true,"default":80},{"key":"targetCenter","label":"판정 영역 중심","min":30,"max":70,"step":1,"unit":"","next":true,"default":50},{"key":"targetHalfWidth","label":"판정 영역 반폭","min":3,"max":18,"step":1,"unit":"칸","next":true,"default":8},{"key":"falloff","label":"판정 영역 밖 감점 거리","min":10,"max":75,"step":1,"unit":"칸","next":false,"default":35}],"slots":["face_A","face_B","left_mask","right_mask","whetstone","scratch_fx"]},"grinding":{"id":"grinding","name":"그라인더","group":"metal","defaultMaterial":"steel","defaultShape":"five_zones","variantId":"zone_heat","fields":[{"key":"wearRate","label":"초당 가공량","min":5,"max":85,"step":1,"unit":"칸","next":false,"default":38},{"key":"heatRate","label":"초당 열 상승량","min":0,"max":70,"step":1,"unit":"칸","next":false,"default":24},{"key":"coolRate","label":"초당 냉각량","min":0,"max":80,"step":1,"unit":"칸","next":false,"default":32},{"key":"heatLimit","label":"과열 기준","min":35,"max":95,"step":1,"unit":"칸","next":false,"default":80},{"key":"targetLow","label":"적정 가공 하한","min":40,"max":85,"step":1,"unit":"칸","next":false,"default":70},{"key":"targetHigh","label":"적정 가공 상한","min":45,"max":98,"step":1,"unit":"칸","next":false,"default":84},{"key":"falloff","label":"오차 감점 거리","min":10,"max":70,"step":1,"unit":"칸","next":false,"default":40},{"key":"damagePenalty","label":"과열 감점 / 초","min":0,"max":60,"step":1,"unit":"점","next":false,"default":20}],"slots":["surface","zone_masks","wheel","spark_fx"]},"quenching":{"id":"quenching","name":"담금질","group":"metal","defaultMaterial":"steel","defaultShape":"sword_quench","variantId":"standard","fields":[{"key":"startHeat","label":"시작 온도 지수","min":60,"max":100,"step":1,"unit":"칸","next":true,"default":92},{"key":"coolRate","label":"초당 냉각량","min":5,"max":65,"step":1,"unit":"칸","next":false,"default":30},{"key":"targetLow","label":"적정 냉각 하한","min":5,"max":60,"step":1,"unit":"칸","next":true,"default":28},{"key":"targetHigh","label":"적정 냉각 상한","min":10,"max":75,"step":1,"unit":"칸","next":true,"default":40},{"key":"falloff","label":"영역 밖 감점 거리","min":10,"max":75,"step":1,"unit":"칸","next":false,"default":35}],"slots":["workpiece","bath_rim","water_mask","water_fx","steam_fx"]},"gemcutting":{"id":"gemcutting","name":"보석 세공","group":"gem","defaultMaterial":"jade","defaultShape":"round_gem","variantId":"standard","fields":[{"key":"faceCount","label":"세공 면 수","min":4,"max":8,"step":1,"unit":"면","next":true,"default":6},{"key":"cutDepth","label":"목표 절삭 깊이","min":15,"max":33,"step":1,"unit":"칸","next":true,"default":24},{"key":"angleTol","label":"각도 허용 오차","min":3,"max":25,"step":1,"unit":"°","next":false,"default":12},{"key":"depthTol","label":"깊이 허용 오차","min":1,"max":10,"step":1,"unit":"칸","next":false,"default":4},{"key":"angleFalloff","label":"각도 추가 감점 폭","min":15,"max":70,"step":1,"unit":"°","next":false,"default":40},{"key":"depthFalloff","label":"깊이 추가 감점 폭","min":8,"max":40,"step":1,"unit":"칸","next":false,"default":22}],"slots":["raw_outline","facet_pattern","gem_palette","glint_fx"]}},"materials":[{"id":"steel","name":"청강","group":"metal","color":"#a2aaa3","overrides":{}},{"id":"mithril","name":"미스릴","group":"metal","color":"#86c9d6","overrides":{"heating":{"gain":32,"coolRate":11,"low":68,"high":82},"forging":{"hitCount":10,"pinSpeed":0.75},"sharpening":{"centerRate":0.12,"gapRate":0.18},"quenching":{"coolRate":24,"targetLow":30,"targetHigh":43},"grinding":{"wearRate":30}}},{"id":"bronze","name":"청동","group":"metal","color":"#d49c53","overrides":{"casting":{"pourRate":32}}},{"id":"wood","name":"일반 목재","group":"wood","color":"#ba8a58","overrides":{}},{"id":"ironwood","name":"철목","group":"wood","color":"#776950","overrides":{"sawing":{"tolerance":3,"strokeSpeed":0.85}}},{"id":"leather","name":"일반 가죽","group":"leather","color":"#d5ab74","overrides":{}},{"id":"thin_leather","name":"얇은 가죽","group":"leather","color":"#e2c497","overrides":{"tanning":{"dirtDurability":18,"safeDurability":65,"damageDurability":15}}},{"id":"thick_leather","name":"두꺼운 가죽","group":"leather","color":"#b78558","overrides":{"tanning":{"dirtDurability":42,"safeDurability":155,"damageDurability":38}}},{"id":"dragon_leather","name":"드래곤 가죽 (실험)","group":"leather","color":"#98a67d","overrides":{"tanning":{"dirtDurability":42,"safeDurability":155,"damageDurability":38,"allowance":10,"rubPower":2.1}}},{"id":"jade","name":"비취","group":"gem","color":"#8ae5c5","overrides":{}},{"id":"amethyst","name":"자수정","group":"gem","color":"#b6a0ec","overrides":{"gemcutting":{"faceCount":8,"angleTol":9,"depthTol":3}}}],"shapes":[{"id":"billet","process":"heating","name":"표준 주괴","geometry":{"width":62,"height":22},"params":{},"slots":{"workpiece":"procedural:workpiece","furnace":"procedural:furnace","pedal":"procedural:pedal","fire_fx":"procedural:fire_fx"}},{"id":"wide_billet","process":"heating","name":"넓은 주괴","geometry":{"width":78,"height":30},"params":{},"slots":{"workpiece":"procedural:workpiece","furnace":"procedural:furnace","pedal":"procedural:pedal","fire_fx":"procedural:fire_fx"}},{"id":"sword_form","process":"forging","name":"검 성형","geometry":{"billet":[[-52,-15],[-46,-21],[-28,-21],[-22,-21],[41,-21],[49,-15],[53,0],[49,15],[41,21],[-22,21],[-28,21],[-46,21],[-52,15]],"goal":[[-77,-5],[-72,-5],[-56,-5],[-54,-15],[46,-15],[65,-11],[82,0],[65,11],[46,15],[-54,15],[-56,5],[-72,5],[-77,5]]},"params":{},"slots":{"billet_outline":"procedural:billet_outline","goal_outline":"procedural:goal_outline","anvil":"procedural:anvil","hammer":"procedural:hammer","impact_fx":"procedural:impact_fx"}},{"id":"dagger_form","process":"forging","name":"단검 성형","geometry":{"billet":[[-39,-15],[-34.5,-21],[-21,-21],[-16.5,-21],[30.75,-21],[36.75,-15],[39.75,0],[36.75,15],[30.75,21],[-16.5,21],[-21,21],[-34.5,21],[-39,15]],"goal":[[-53.9,-6],[-50.4,-6],[-39.199999999999996,-6],[-37.8,-18],[32.199999999999996,-18],[45.5,-13.2],[57.4,0],[45.5,13.2],[32.199999999999996,18],[-37.8,18],[-39.199999999999996,6],[-50.4,6],[-53.9,6]]},"params":{},"slots":{"billet_outline":"procedural:billet_outline","goal_outline":"procedural:goal_outline","anvil":"procedural:anvil","hammer":"procedural:hammer","impact_fx":"procedural:impact_fx"}},{"id":"standard_molds","process":"casting","name":"표준 주형 세트","geometry":{"molds":[{"id":"dagger","name":"단검","capacity":75,"offset":-5,"path":[[0,-1],[0.37,-0.45],[0.34,0.13],[0.68,0.13],[0.68,0.31],[0.2,0.31],[0.2,0.9],[-0.2,0.9],[-0.2,0.31],[-0.68,0.31],[-0.68,0.13],[-0.34,0.13],[-0.37,-0.45]]},{"id":"sword","name":"검","capacity":120,"offset":0,"path":[[0,-1],[0.3,-0.68],[0.3,0.3],[0.85,0.3],[0.85,0.45],[0.21,0.45],[0.21,0.91],[-0.21,0.91],[-0.21,0.45],[-0.85,0.45],[-0.85,0.3],[-0.3,0.3],[-0.3,-0.68]]},{"id":"axe","name":"도끼","capacity":100,"offset":5,"path":[[-0.16,-0.9],[0.12,-0.9],[0.16,-0.71],[0.65,-0.82],[0.92,-0.52],[0.85,-0.02],[0.18,0.05],[0.18,0.9],[-0.18,0.9],[-0.18,0.06],[-0.72,0.08],[-0.92,-0.1],[-0.92,-0.55],[-0.66,-0.75],[-0.16,-0.63]]},{"id":"guard","name":"원형 가드","capacity":90,"offset":-2,"path":[[0.92,0],[0.8499691699103838,0.2717052369792137],[0.6505382386916237,0.5020458146424487],[0.35206875777588265,0.6559544680830135],[5.633375276077825e-17,0.71],[-0.3520687577758826,0.6559544680830135],[-0.6505382386916236,0.5020458146424488],[-0.8499691699103838,0.27170523697921384],[-0.92,8.694992273946207e-17],[-0.849969169910384,-0.27170523697921367],[-0.6505382386916239,-0.5020458146424487],[-0.35206875777588315,-0.6559544680830134],[-1.6900125828233474e-16,-0.71],[0.3520687577758828,-0.6559544680830135],[0.6505382386916236,-0.5020458146424488],[0.8499691699103836,-0.27170523697921417]],"hole":true}]},"params":{},"slots":{"mold_body":"procedural:mold_body","cavity_mask":"procedural:cavity_mask","side_profile":"procedural:side_profile","crucible":"procedural:crucible","pour_fx":"procedural:pour_fx"}},{"id":"ring_molds","process":"casting","name":"가드·장식 주형 세트","geometry":{"molds":[{"id":"guard","name":"원형 가드","capacity":90,"offset":-2,"path":[[0.92,0],[0.8499691699103838,0.2717052369792137],[0.6505382386916237,0.5020458146424487],[0.35206875777588265,0.6559544680830135],[5.633375276077825e-17,0.71],[-0.3520687577758826,0.6559544680830135],[-0.6505382386916236,0.5020458146424488],[-0.8499691699103838,0.27170523697921384],[-0.92,8.694992273946207e-17],[-0.849969169910384,-0.27170523697921367],[-0.6505382386916239,-0.5020458146424487],[-0.35206875777588315,-0.6559544680830134],[-1.6900125828233474e-16,-0.71],[0.3520687577758828,-0.6559544680830135],[0.6505382386916236,-0.5020458146424488],[0.8499691699103836,-0.27170523697921417]],"hole":true},{"id":"dagger_small","name":"소형 단검","capacity":55,"offset":-5,"path":[[0,-1],[0.37,-0.45],[0.34,0.13],[0.68,0.13],[0.68,0.31],[0.2,0.31],[0.2,0.9],[-0.2,0.9],[-0.2,0.31],[-0.68,0.31],[-0.68,0.13],[-0.34,0.13],[-0.37,-0.45]]},{"id":"sword","name":"검","capacity":120,"offset":0,"path":[[0,-1],[0.3,-0.68],[0.3,0.3],[0.85,0.3],[0.85,0.45],[0.21,0.45],[0.21,0.91],[-0.21,0.91],[-0.21,0.45],[-0.85,0.45],[-0.85,0.3],[-0.3,0.3],[-0.3,-0.68]]},{"id":"axe","name":"도끼","capacity":100,"offset":5,"path":[[-0.16,-0.9],[0.12,-0.9],[0.16,-0.71],[0.65,-0.82],[0.92,-0.52],[0.85,-0.02],[0.18,0.05],[0.18,0.9],[-0.18,0.9],[-0.18,0.06],[-0.72,0.08],[-0.92,-0.1],[-0.92,-0.55],[-0.66,-0.75],[-0.16,-0.63]]}]},"params":{},"slots":{"mold_body":"procedural:mold_body","cavity_mask":"procedural:cavity_mask","side_profile":"procedural:side_profile","crucible":"procedural:crucible","pour_fx":"procedural:pour_fx"}},{"id":"straight_cut","process":"sawing","name":"직선 재단","geometry":{"paths":[[[-15,-48],[24,48]]],"path":[[-15,-48],[24,48]],"keep":[[-15,-48],[24,48],[-82,48],[-82,-48]]},"params":{"targetBend":0},"slots":{"stock_outline":"procedural:stock_outline","target_paths":"procedural:target_paths","wood_tile":"procedural:wood_tile","saw":"procedural:saw","chips_fx":"procedural:chips_fx"}},{"id":"bent_cut","process":"sawing","name":"꺾인선 재단","geometry":{"paths":[[[17,-48],[-8,0],[25,48]]],"path":[[17,-48],[-8,0],[25,48]],"keep":[[17,-48],[-8,0],[25,48],[-82,48],[-82,-48]]},"params":{"targetBend":1},"slots":{"stock_outline":"procedural:stock_outline","target_paths":"procedural:target_paths","wood_tile":"procedural:wood_tile","saw":"procedural:saw","chips_fx":"procedural:chips_fx"}},{"id":"double_cut","process":"sawing","name":"양면 재단","geometry":{"paths":[[[-34,-48],[-18,0],[-40,48]],[[34,-48],[18,0],[40,48]]],"path":[[-34,-48],[-18,0],[-40,48]],"keep":[[-34,-48],[-18,0],[-40,48],[40,48],[18,0],[34,-48]]},"params":{"targetBend":2},"slots":{"stock_outline":"procedural:stock_outline","target_paths":"procedural:target_paths","wood_tile":"procedural:wood_tile","saw":"procedural:saw","chips_fx":"procedural:chips_fx"}},{"id":"hide","process":"tanning","name":"기본 가죽","geometry":{"outline":[[72,25],[99,34],[117,23],[147,31],[173,22],[202,34],[230,24],[253,42],[242,66],[253,87],[229,124],[205,118],[177,137],[150,127],[121,137],[98,118],[72,126],[58,95],[68,73],[56,48]]},"params":{},"slots":{"outline_mask":"procedural:outline_mask","dirt_layer":"procedural:dirt_layer","safe_layer":"procedural:safe_layer","damage_layer":"procedural:damage_layer","scraper":"procedural:scraper"}},{"id":"small_hide","process":"tanning","name":"소형 가죽","geometry":{"outline":[[89.6,36],[111.19999999999999,43.199999999999996],[125.6,34.4],[149.6,40.8],[170.4,33.599999999999994],[193.6,43.199999999999996],[216,35.199999999999996],[234.4,49.599999999999994],[225.60000000000002,68.8],[234.4,85.6],[215.2,115.2],[196,110.4],[173.6,125.6],[152,117.6],[128.8,125.6],[110.4,110.4],[89.6,116.80000000000001],[78.39999999999999,92],[86.39999999999999,74.4],[76.8,54.4]]},"params":{},"slots":{"outline_mask":"procedural:outline_mask","dirt_layer":"procedural:dirt_layer","safe_layer":"procedural:safe_layer","damage_layer":"procedural:damage_layer","scraper":"procedural:scraper"}},{"id":"sword_edge","process":"sharpening","name":"검날","geometry":{"scaleX":1,"scaleY":1},"params":{},"slots":{"face_A":"procedural:face_A","face_B":"procedural:face_B","left_mask":"procedural:left_mask","right_mask":"procedural:right_mask","whetstone":"procedural:whetstone","scratch_fx":"procedural:scratch_fx"}},{"id":"dagger_edge","process":"sharpening","name":"단검날","geometry":{"scaleX":0.72,"scaleY":1.15},"params":{},"slots":{"face_A":"procedural:face_A","face_B":"procedural:face_B","left_mask":"procedural:left_mask","right_mask":"procedural:right_mask","whetstone":"procedural:whetstone","scratch_fx":"procedural:scratch_fx"}},{"id":"five_zones","process":"grinding","name":"5구간 거친 표면","geometry":{"initialValues":[18,8,27,13,22]},"params":{},"slots":{"surface":"procedural:surface","zone_masks":"procedural:zone_masks","wheel":"procedural:wheel","spark_fx":"procedural:spark_fx"}},{"id":"three_zones","process":"grinding","name":"3구간 거친 표면","geometry":{"initialValues":[12,24,16]},"params":{},"slots":{"surface":"procedural:surface","zone_masks":"procedural:zone_masks","wheel":"procedural:wheel","spark_fx":"procedural:spark_fx"}},{"id":"sword_quench","process":"quenching","name":"검날","geometry":{"scaleX":1,"scaleY":0.88},"params":{},"slots":{"workpiece":"procedural:workpiece","bath_rim":"procedural:bath_rim","water_mask":"procedural:water_mask","water_fx":"procedural:water_fx","steam_fx":"procedural:steam_fx"}},{"id":"dagger_quench","process":"quenching","name":"단검날","geometry":{"scaleX":0.8,"scaleY":0.65},"params":{},"slots":{"workpiece":"procedural:workpiece","bath_rim":"procedural:bath_rim","water_mask":"procedural:water_mask","water_fx":"procedural:water_fx","steam_fx":"procedural:steam_fx"}},{"id":"round_gem","process":"gemcutting","name":"기본 원석","geometry":{"roughness":1,"rotation":0},"params":{},"slots":{"raw_outline":"procedural:raw_outline","facet_pattern":"procedural:facet_pattern","gem_palette":"procedural:gem_palette","glint_fx":"procedural:glint_fx"}},{"id":"rough_gem","process":"gemcutting","name":"거친 원석","geometry":{"roughness":1.28,"rotation":10},"params":{"faceCount":8},"slots":{"raw_outline":"procedural:raw_outline","facet_pattern":"procedural:facet_pattern","gem_palette":"procedural:gem_palette","glint_fx":"procedural:glint_fx"}}]};
+// Shared local authoring database + deterministic profile resolution. No player economy writes.
+const ForgeData=(()=>{
+ const catalog=typeof FORGE_CATALOG==='object'?FORGE_CATALOG:null;
+ const copy=v=>JSON.parse(JSON.stringify(v)), idOK=v=>typeof v==='string'&&/^[a-z][a-z0-9_-]{0,63}$/.test(v), colorOK=v=>/^#[0-9a-fA-F]{6}$/.test(v||'');
+ let db=null, opening=null, custom={materials:[],shapes:[],profiles:[],runs:[]};
+ const stores=Object.keys(custom), events=new EventTarget();
+ const spec=p=>catalog.processes[p];
+ const key=(p,m,s)=>[p,m,s].join('|');
+ const list=(type)=>type==='materials'||type==='shapes'?[...catalog[type],...custom[type].filter(x=>!catalog[type].some(b=>b.id===x.id))]:custom[type];
+ const find=(type,id)=>list(type).find(x=>x.id===id);
+ const must=(ok,msg)=>{if(!ok)throw new Error(msg)};
+ const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
+ const number=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
+ const polygon=(v,x,y,min=3,max=80)=>Array.isArray(v)&&v.length>=min&&v.length<=max&&v.every(p=>Array.isArray(p)&&p.length===2&&number(p[0],-x,x)&&number(p[1],-y,y));
+ const area=p=>Math.abs(p.reduce((a,q,i)=>{const n=p[(i+1)%p.length];return a+q[0]*n[1]-q[1]*n[0]},0))/2;
+ function validateParams(p,params,complete=false){
+  const s=spec(p);must(s&&object(params),'등록되지 않은 공정 또는 수치 형식');
+  for(const [k,v] of Object.entries(params)){const f=s.fields.find(x=>x.key===k);must(f,'알 수 없는 변수: '+k);must(number(v,f.min,f.max),f.label+'의 범위: '+f.min+' ~ '+f.max);must(Math.abs(v/f.step-Math.round(v/f.step))<1e-5,f.label+'의 변경 단위: '+f.step);}
+  if(complete){must(s.fields.every(f=>Object.hasOwn(params,f.key)),'누락된 필수 변수');
+   if(p==='heating'){must(params.low<params.high,'적정 온도 하한 < 상한');must(params.holdSeconds<=params.limit,'유지 시간은 제한 시간 이하');}
+   if(p==='tanning')must(params.safeDurability>Math.max(params.dirtDurability,params.damageDurability),'적정층 내구도는 오염층·손상층보다 높아야 함');
+   if(p==='quenching')must(params.targetLow<params.targetHigh&&params.targetHigh<params.startHeat,'냉각 하한 < 상한 < 시작 온도');
+   if(p==='grinding')must(params.targetLow<params.targetHigh,'가공 하한 < 상한');
+   if(p==='forging')must((params.hitCount-1)*params.hitCooldown<params.limit,'목표 타수가 제한 시간에 맞지 않음');
+  }return params;
+ }
+ function validateMaterial(m){must(object(m)&&idOK(m.id)&&typeof m.name==='string'&&m.name.trim()&&m.name.length<=60,'재료 ID 또는 이름이 올바르지 않음');must(['metal','wood','leather','gem'].includes(m.group),'재료 분류 확인');must(colorOK(m.color),'색상은 #RRGGBB');must(object(m.overrides),'공정별 수치 객체 필요');for(const [p,v] of Object.entries(m.overrides)){must(spec(p)?.group===m.group,'재료와 공정이 호환되지 않음: '+p);validateParams(p,v);validateParams(p,{...defaults(p),...v},true)}return m}
+ function validateShape(s){
+  must(object(s)&&idOK(s.id)&&spec(s.process)&&typeof s.name==='string'&&s.name.trim()&&s.name.length<=60,'형태 ID/공정/이름 확인');
+  validateParams(s.process,s.params||{});validateParams(s.process,{...defaults(s.process),...(s.params||{})},true);
+  must(object(s.slots)&&spec(s.process).slots.every(k=>typeof s.slots[k]==='string'&&s.slots[k].length<=200),'필수 리소스 슬롯을 채워야 함');
+  const g=s.geometry;must(object(g),'형태 기하 데이터 필요');
+  switch(s.process){
+   case 'heating':must(number(g.width,20,95)&&number(g.height,8,48),'주괴 너비 20~95, 높이 8~48');break;
+   case 'forging':must(polygon(g.billet,90,32)&&polygon(g.goal,90,32)&&g.billet.length===g.goal.length&&area(g.billet)>300&&area(g.goal)>300,'시작·목표 폴리곤의 대응점 수와 작업 범위 확인');break;
+   case 'casting':must(Array.isArray(g.molds)&&g.molds.length===4,'주형 4칸의 템플릿 필요 (도전에는 1~4개 사용)');must(new Set(g.molds.map(m=>m.id)).size===4,'주형 ID 중복');for(const m of g.molds){must(idOK(m.id)&&typeof m.name==='string'&&/^[^<>]{1,25}$/.test(m.name)&&number(m.capacity,1,500)&&number(m.offset,-30,30)&&polygon(m.path,1,1)&&area(m.path)>.05,'주형 이름·용량·윤곽 범위 확인');}break;
+   case 'sawing':must(Array.isArray(g.paths)&&g.paths.length>=1&&g.paths.length<=4&&g.paths.every(p=>polygon(p,82,48,2,3))&&polygon(g.keep,82,48)&&area(g.keep)>100,'재단 목표선 및 잔여 영역 확인');for(const path of g.paths){must(path[0][0]===-82||path[0][0]===82||Math.abs(path[0][1])===48,'시작점은 목재 테두리');const q=path.at(-1);must(Math.abs(q[0])===82||Math.abs(q[1])===48,'끝점은 목재 테두리')}break;
+   case 'tanning':must(polygon(g.outline,255,140)&&g.outline.every(([x,y])=>x>=55&&y>=22)&&area(g.outline)>500,'가죽 윤곽은 작업판 내부에 배치');break;
+   case 'sharpening':case 'quenching':must(number(g.scaleX,.5,1.3)&&number(g.scaleY,.45,s.process==='quenching'?.9:1.6),'작업물 크기 비율 확인');break;
+   case 'grinding':must(Array.isArray(g.initialValues)&&g.initialValues.length>=2&&g.initialValues.length<=8&&g.initialValues.every(v=>number(v,0,100)),'초기 가공량 2~8구간, 값 0~100');break;
+   case 'gemcutting':must(number(g.roughness,.5,1.5)&&number(g.rotation,-45,45),'거칠기 .5~1.5, 회전 -45~45');break;
+  }return s;
+ }
+ const defaults=p=>Object.fromEntries(spec(p).fields.map(f=>[f.key,f.default]));
+ function resolve(p,m,s,override,source=null){
+  const data=source||{materials:list('materials'),shapes:list('shapes'),profiles:custom.profiles};
+  const material=data.materials.find(x=>x.id===m),shape=data.shapes.find(x=>x.id===s);must(material&&shape&&spec(p)?.group===material.group&&shape.process===p,'재료·형태·공정 조합이 호환되지 않음');
+  const values={...defaults(p),...(material.overrides[p]||{}),...(shape.params||{})};
+  const base=copy(values),saved=data.profiles.find(x=>x.id===key(p,m,s));
+  Object.assign(values,override??saved?.overrides??{});validateParams(p,values,true);
+  return{processId:p,variantId:spec(p).variantId,material:copy(material),shape:copy(shape),params:values,base,profileId:key(p,m,s),revision:saved?.revision||0};
+ }
+ function open(){if(opening)return opening;opening=new Promise((resolve,reject)=>{if(typeof indexedDB==='undefined'){reject(new Error('브라우저 DB를 사용할 수 없습니다.'));return}const q=indexedDB.open('mythic-forge-designer-v1',1);q.onupgradeneeded=()=>{for(const s of stores)if(!q.result.objectStoreNames.contains(s))q.result.createObjectStore(s,{keyPath:'id'})};q.onsuccess=()=>{db=q.result;resolve(db)};q.onerror=()=>reject(q.error);q.onblocked=()=>reject(new Error('다른 탭에서 DB가 열려 있습니다.'))});return opening;}
+ function tx(names,mode,cb){return open().then(()=>new Promise((ok,no)=>{const t=db.transaction(names,mode);let value;t.oncomplete=()=>ok(value);t.onerror=()=>no(t.error||new Error('저장 실패'));t.onabort=()=>no(t.error||new Error('저장 취소'));try{value=cb(t)}catch(e){t.abort();no(e)}}))}
+ const req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+ async function refresh(){await open();const t=db.transaction(stores,'readonly');custom=Object.fromEntries(await Promise.all(stores.map(async s=>[s,await req(t.objectStore(s).getAll())])));return custom}
+ async function put(type,v){await tx([type],'readwrite',t=>t.objectStore(type).put(copy(v)));await refresh();events.dispatchEvent(new Event('changed'));return v}
+ async function saveMaterial(m){validateMaterial(m);must(!catalog.materials.some(x=>x.id===m.id),'기본 재료 ID는 변경할 수 없습니다. 복제 ID를 사용하세요.');return put('materials',m)}
+ async function saveShape(s){validateShape(s);must(!catalog.shapes.some(x=>x.id===s.id),'기본 형태 ID는 변경할 수 없습니다. 복제 ID를 사용하세요.');return put('shapes',s)}
+ async function saveProfile(ctx,params){await refresh();const r=resolve(ctx.processId,ctx.material.id,ctx.shape.id,{});validateParams(ctx.processId,params,true);const overrides=Object.fromEntries(Object.entries(params).filter(([k,v])=>v!==r.base[k]));const old=custom.profiles.find(x=>x.id===r.profileId);return put('profiles',{id:r.profileId,processId:r.processId,materialId:r.material.id,shapeId:r.shape.id,overrides,revision:(old?.revision||0)+1,updatedAt:new Date().toISOString()})}
+ async function removeProfile(id){await tx(['profiles'],'readwrite',t=>t.objectStore('profiles').delete(id));await refresh()}
+ async function saveRun(run){return put('runs',{...run,id:run.runId,createdAt:new Date().toISOString()})}
+ function exportData(){return{schemaVersion:catalog.schemaVersion,format:'mythic-forge-designer',...copy(custom)}}
+ function validateImport(b){must(object(b)&&b.format==='mythic-forge-designer'&&b.schemaVersion===catalog.schemaVersion,'지원하지 않는 데이터 파일');for(const s of stores){must(Array.isArray(b[s])&&b[s].length<=4000,'데이터 목록 확인: '+s);must(new Set(b[s].map(v=>v.id)).size===b[s].length,'중복 ID: '+s);}b.materials.forEach(m=>{validateMaterial(m);must(!catalog.materials.some(x=>x.id===m.id),'기본 재료 덮어쓰기 불가')});b.shapes.forEach(s=>{validateShape(s);must(!catalog.shapes.some(x=>x.id===s.id),'기본 형태 덮어쓰기 불가')});const source={materials:[...catalog.materials,...b.materials],shapes:[...catalog.shapes,...b.shapes],profiles:b.profiles};for(const p of b.profiles){must(p.id===key(p.processId,p.materialId,p.shapeId)&&object(p.overrides)&&Number.isInteger(p.revision)&&p.revision>=1,'프리셋 키 또는 버전 확인');resolve(p.processId,p.materialId,p.shapeId,p.overrides,source)}for(const r of b.runs)must(typeof r.id==='string'&&spec(r.processId)&&['completed','cancelled'].includes(r.status),'테스트 기록 확인');return b}
+ async function importData(data){validateImport(data);await tx(stores,'readwrite',t=>{for(const s of stores){const st=t.objectStore(s);st.clear();for(const v of data[s])st.put(copy(v))}});await refresh()}
+ function download(value,name){const u=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+ return{catalog,spec,list,find,key,defaults,resolve,validateParams,validateMaterial,validateShape,validateImport,refresh,saveMaterial,saveShape,saveProfile,removeProfile,saveRun,exportData,importData,download,copy,events};
+})();
+
+// 공방 화면과 V1.7 공정 사이의 연결부.
+// 공정은 점수만 돌려주고 재고·돈·숙련도는 건드리지 않는다. file://에서도 동작하도록 postMessage만 쓴다.
+const PlayBridge=(()=>{
+ let g=null,step=null,token=null,current=null;
+ const TIPS={
+  heating:g=>'지금 설정에서는 온도가 '+Math.max(0,g.low-g.gain)+'~'+Math.max(0,g.high-g.gain)+'일 때 밟으면 초록 구간으로 들어가.',
+  forging:()=>'핀이 가운데 초록 구간을 지날 때 빛나는 점을 클릭해.',
+  quenching:g=>'한 번 클릭해 집고, 물 위에서 꾹 눌러. 온도가 '+g.targetLow+'~'+g.targetHigh+'이 되면 손을 떼.',
+  sharpening:()=>'누른 채 위아래로 문지르고, 한쪽으로 치우치면 우클릭으로 면을 바꿔.'
+ };
+ const send=(type,data={})=>{if(parent!==window)parent.postMessage({source:'mythicforge-process',type,token,...data},'*');};
+ const params=()=>Object.fromEntries(ForgeData.spec(g.id).fields.map(f=>[f.key,g[f.key]]));
+ const changes=()=>Object.fromEntries(Object.entries(params()).filter(([k,v])=>v!==current.base[k]));
+ const phase=v=>{document.body.dataset.phase=v;};
+ function note(){const tuned=Object.keys(changes()).length;$('#profileNote').textContent=tuned?'바꾼 값 '+tuned+'개가 다음 제작에도 유지돼.':'기본값을 쓰고 있어.';const tip=TIPS[g.id];$('#tip').textContent=tip?tip(g):'';}
+ function attach(next){
+  current=next;g.profileGeometry=ForgeData.copy(next.shape.geometry);g.profileMaterial=next.material;g.profileSlots=next.shape.slots;
+  g.material=next.material.id;g.materialName=next.material.name+' · '+next.shape.name;
+  Object.assign(g,next.params);g.applyGeometry?.(g.profileGeometry);state=g.reset();g.tuneSync?.();g.ui();status('준비',g.materialName);note();
+ }
+ function profile(material,shape,fixed={},tuning={}){
+  const make=o=>ForgeData.resolve(g.id,material,shape,o);
+  let next;try{next=make({...fixed,...tuning});}catch{next=make(fixed);}
+  Object.assign(next.base,fixed);return next;
+ }
+ function init(data){
+  if(active)return;
+  step=data.step;token=data.token;
+  attach(profile(step.materialId,step.shapeId,step.params,data.tuning));
+  $('#start').onclick=()=>{if(begin({processId:g.id,runId:token,recipeId:data.recipeKey,materialIds:[step.materialId]})){phase('playing');send('started');}};
+  $('#start').textContent='시작';phase('ready');say(g.manualFinish?'시간 제한이 없는 공정이야.':'시작을 누르면 시간이 흘러가.');$('#start').focus();
+ }
+ addEventListener('message',e=>{if(e.source===parent&&e.data?.source==='mythicforge-workshop'&&e.data.type==='init')init(e.data);});
+ addEventListener('mythicforge:processresult',e=>{
+  const r=e.detail;if(!token)return;
+  if(r.status==='completed'){phase('done');send('result',{result:r,tuned:Object.keys(changes()).length>0});}
+  else{phase('ready');$('#result').hidden=true;$('#start').textContent='다시 시작';say('판정 없이 멈췄어. 처음부터 다시 할 수 있어.');$('#start').focus();}
+ });
+ return{
+  setup(ref){g=ref;const d=ForgeData.spec(g.id);attach(profile(d.defaultMaterial,d.defaultShape));},
+  start:()=>({materialId:current.material.id,shapeId:current.shape.id,params:params()}),
+  changed(){if(!step)return;note();send('tuning',{processId:g.id,params:changes()});},
+  complete(){},ready(){send('ready',{processId:g.id});},get current(){return current;}
+ };
+})();
+// core.js와 tuning.js가 찾는 이름. 실험실의 저장 DB 대신 이 연결부를 쓰게 한다.
+const ForgeProfiles=PlayBridge;
+
+// Vertical orthographic top view, equal scale on both axes. Height never moves an object on screen.
+const CAMERA45={elevation:Math.PI/2,azimuth:0,originX:160,originY:80,scale:1.15};
+const P=(x,y,z=0)=>[CAMERA45.originX+x*CAMERA45.scale,CAMERA45.originY+y*CAMERA45.scale];
+function area45(x,y,w,d,zLow=0,zHigh=zLow,pad=1){const a=P(x,y),b=P(x+w,y+d);const l=Math.max(0,a[0]-pad),t=Math.max(0,a[1]-pad),r=Math.min(320,b[0]+pad),bottom=Math.min(180,b[1]+pad);return{x:l,y:t,w:r-l,h:bottom-t};}
+function pointArea45(x,y,z,r=10){const p=P(x,y);return{x:p[0]-r,y:p[1]-r,w:r*2,h:r*2};}
+const face=(pts,color)=>poly(pts.map(p=>P(...p)),color);
+const surface=(x,y,w,d,z,c)=>face([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]],c);
+function line45(a,b,c,w=1){const p=P(...a),q=P(...b);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(Math.round(p[0]),Math.round(p[1]));ctx.lineTo(Math.round(q[0]),Math.round(q[1]));ctx.stroke();}
+function box45(x,y,z,w,d,h,colors){const a=P(x,y),b=P(x+w,y+d);rect(a[0]+2,a[1]+2,b[0]-a[0],b[1]-a[1],'#1e191957');rect(a[0],a[1],b[0]-a[0],b[1]-a[1],colors[2]);rect(a[0]+1,a[1]+1,b[0]-a[0]-2,b[1]-a[1]-2,colors[0]);rect(a[0]+1,a[1]+1,b[0]-a[0]-2,1,colors[1]);}
+const WOOD=['#ad7b4e','#d2a46d','#5c3b2a'],DARKWOOD=['#72513a','#987148','#453126'],IRON=['#788783','#b2bdb3','#303a3c'],STEEL=['#b7c8c5','#e0e7dc','#536365'],STONE=['#79766c','#a09b8c','#42433c'];
+function shadow45(x,y,w,d,z=0){surface(x+2,y+2,w+3,d+3,0,'#241b194d');}
+function round45(x,y,z,rx,ry,c,n=20){const pts=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;pts.push([x+Math.cos(a)*rx,y+Math.sin(a)*ry,z]);}face(pts,c);}
+function circleScreen(x,y,r,c,stroke=null,width=1){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(c){ctx.fillStyle=c;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
+function table45(){
+ box45(-94,-58,0,188,113,0,DARKWOOD);box45(-91,-55,0,182,107,0,WOOD);
+ for(let y=-46;y<=47;y+=15){line45([-89,y,0],[89,y,0],'#86603b');for(let x=-86+(y%2)*10;x<77;x+=41)line45([x,y+2,0],[x+12,y+2,0],'#bd8956');}
+ for(const p of [[-87,-51],[87,-51],[-87,48],[87,48]]){const q=P(...p);rect(q[0]-1,q[1]-1,3,3,'#554032');}
+}
+function room45(t,theme='metal'){
+ rect(0,0,320,180,'#342820');
+ for(let x=0;x<320;x+=32){rect(x+1,0,30,180,x%64?'#4a372b':'#483429');for(let y=(x%64?18:0);y<180;y+=43){rect(x+1,y,30,1,'#30251f');rect(x+2,y+1,29,1,'#5d4230');}}
+ rect(0,0,320,8,'#32231c');rect(0,7,320,2,'#785236');
+ rect(5,11,30,29,'#281e1a');rect(7,12,26,25,'#6a482e');rect(8,13,24,23,'#96673f');rect(10,15,20,2,'#be8a50');rect(19,16,2,20,'#65432d');
+ if(theme==='metal'){circleScreen(296,26,12,'#6c523a','#34271e',2);circleScreen(296,26,9,'#282421');for(let i=0;i<8;i++){const a=i*2.4;circleScreen(296+Math.sin(a)*6,26+Math.cos(a)*6,2.4,'#5b5147');}}else{rect(276,13,33,26,'#694b30');rect(278,15,29,22,'#986b42');rect(283,18,16,2,'#c99b62');}
+ table45();
+}
+function float45(x,y,z,t,text,color='#ffdb8b'){const q=P(x,y,z);castText(q[0],q[1],text,color,10);}
+function sparks45(x,y,z,t,n=10){const p=P(x,y,z);for(let i=0;i<n;i++){const a=i*2.4+t*3,r=(i*5+t*42)%19;rect(p[0]+Math.cos(a)*r,p[1]+Math.sin(a)*r,2,1,i%2?'#ffe9a6':'#f3a553');}}
+function materialTone(c,v){const n=parseInt(c.slice(1),16);return '#'+[16,8,0].map(k=>{const x=(n>>k)&255;return Math.round(v>=0?x+(255-x)*v:x*(1+v)).toString(16).padStart(2,'0')}).join('')}
+function heatPalette(h){const c=typeof game!=='undefined'?game?.profileMaterial?.color:null;if(h<=35&&c&&c!=='#a2aaa3')return [c,materialTone(c,-.28),materialTone(c,-.48)];return h>82?['#fff1b0','#ef9a48','#b6532f']:h>60?['#ffbd68','#cf6735','#913b2a']:h>35?['#c97750','#a0543a','#644237']:['#a2aaa3','#687474','#485054'];}
+function castText(x,y,text,color='#ead7b5',size=8){ctx.save();ctx.font='bold '+size+'px sans-serif';ctx.textAlign='center';ctx.lineWidth=2;ctx.strokeStyle='#271c16';ctx.strokeText(text,Math.round(x),Math.round(y));ctx.fillStyle=color;ctx.fillText(text,Math.round(x),Math.round(y));ctx.restore();}
+function castPath(points,z=0){ctx.beginPath();points.forEach((p,i)=>{const q=P(p[0],p[1],z);if(i===0)ctx.moveTo(Math.round(q[0]),Math.round(q[1]));else ctx.lineTo(Math.round(q[0]),Math.round(q[1]));});ctx.closePath();}
+function castFace(points,z,color){castPath(points,z);ctx.fillStyle=color;ctx.fill();}
+const HEAT_PEDAL={x:234,y:83,w:65,h:52};
+function furnace45(t,s){
+ room45(t,'metal');
+ // Heavy heating plate, charcoal viewed from directly above.
+ box45(-71,-43,0,117,87,0,STONE);box45(-65,-37,0,105,75,0,['#3d2b22','#7d5c42','#29221c']);
+ for(let i=0;i<27;i++){const x=-59+(i*23)%93,y=-31+(i*13)%64;box45(x,y,0,7+(i%3)*2,6+i%3,0,[s.temp>40&&i%3===0?'#af582c':'#4d3930','#69402c','#2d211b']);if(s.temp>45&&i%3===0)surface(x+2,y+1,3,3,0,s.temp>68?'#ffc45e':'#d9883d');}
+ // Round glow and solid metal billet.
+ const q=P(-14,0);circleScreen(q[0],q[1],34,s.temp>62?'#e78a332f':'#ac58301a');
+ const bw=game?.profileGeometry?.width||62,bh=game?.profileGeometry?.height||22;box45(-14-bw/2,-bh/2,0,bw,bh,0,heatPalette(s.temp));surface(-14-bw/2+3,-bh/2+3,bw-6,3,0,s.temp>55?'#ffe8aa':'#d3dbd0');
+ castText(q[0],q[1]+5,Math.round(s.temp)+'°','#fff0c0',11);
+ // Air pipe connects the bellows on the right to the plate.
+ const press=active&&elapsed-s.lastHeat<.18,bx=213,by=62;
+ ctx.strokeStyle='#272521';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(208,80);ctx.lineTo(224,80);ctx.lineTo(224,62);ctx.lineTo(245,62);ctx.stroke();ctx.strokeStyle='#a18561';ctx.lineWidth=3;ctx.stroke();
+ rect(245,42,47,32,'#3c2920');rect(247,44,43,28,'#9a633d');rect(250,46,39,24,'#5d4031');for(let i=0;i<6;i++)rect(253+i*6,47,2,22,'#c88f55');
+ const d=HEAT_PEDAL;rect(d.x+2,d.y+2,d.w-4,d.h-4,'#29221c');rect(d.x+5,d.y+5,d.w-10,d.h-10,'#885f3d');
+ rect(d.x+9,d.y+9,d.w-18,d.h-20,press?'#986b48':'#bd8d57');for(let i=0;i<5;i++)rect(d.x+12,d.y+12+i*5,d.w-24,1,'#704c31');
+ rect(d.x+12,d.y+6,d.w-24,4,'#4c5b61');rect(d.x+15,d.y+7,d.w-30,1,'#a2a99e');
+ // Foot silhouette depresses the hinged pedal briefly; movement remains top-down.
+ if(press){poly([[d.x+30,d.y+49],[d.x+20,d.y+37],[d.x+22,d.y+19],[d.x+28,d.y+13],[d.x+42,d.y+15],[d.x+46,d.y+23],[d.x+42,d.y+39],[d.x+40,d.y+49]],'#302b29');poly([[d.x+25,d.y+20],[d.x+30,d.y+16],[d.x+41,d.y+19],[d.x+43,d.y+23],[d.x+40,d.y+34],[d.x+25,d.y+34]],'#9c8a70');rect(d.x+24,d.y+35,18,3,'#ccb18a');}
+ if(active&&elapsed-s.lastHeat<.38){for(let i=0;i<5;i++){const x=213-(elapsed-s.lastHeat)*45-i*3;circleScreen(x,80,1.4,'#ffdd91');}sparks45(-14,0,0,t,10);castText(q[0],q[1]-20,'+'+s.lastGain,'#ffdd91',10);}
+ castText(269,151,'공기 주입 발판','#f2d4a5',9);
+}
+function topHammer(x,y,angle=0,press=false){ctx.save();ctx.translate(x,y);ctx.rotate(angle);rect(-3,0,7,31,'#513529');rect(-1,2,3,27,'#b27845');rect(-12,-8,24,13,'#30363b');rect(-10,-6,20,9,press?'#c4cbc5':'#909996');rect(-9,-5,18,2,'#dce0d1');rect(-12,-7,4,10,'#515b60');ctx.restore();}
+function castMold45(t,m,s){
+ const x=m.cx-m.w/2,y=m.y,w=m.w,d=m.d,band=castBand(game,m),p=castPct(m),good=castInBand(game,m),over=p>band.high,r=clamp(p/100,0,1);
+ box45(x,y,0,w,d,0,good?['#78866c','#bec99f','#424f3e']:over?['#94725e','#dba586','#624c3e']:STONE);
+ const half=Math.min(w*.36,27),points=m.path.map(([u,v])=>[m.cx+u*half,v*32]);
+ castFace(points,0,'#25221e');if(p>0){
+  // True top view: the entire cavity surface is present; depth is conveyed by brightness and side UI.
+  castFace(points,0,game?.profileMaterial?.id!=='bronze'&&game?.profileMaterial?.color?materialTone(game.profileMaterial.color,-.25):'#b0642b');ctx.save();castPath(points);ctx.clip();
+  const q=P(m.cx,0);rect(q[0]-half*2,q[1]-37,half*4,74,'rgba(255,184,78,'+(.25+r*.65)+')');for(let j=0;j<5;j++)rect(q[0]-half*2,q[1]-28+j*14+Math.sin(t*2+j),half*4,1,'#ffe4a2');ctx.restore();}
+ if(m.hole){round45(m.cx,0,0,Math.min(half*.30,7),8,'#302e29');round45(m.cx,0,0,Math.min(half*.24,6),6,'#7f7a69');}
+ const gp=P(x+w-4,y+7),gx=gp[0],gy=gp[1],gh=70;
+ rect(gx-1,gy-1,4,gh+2,'#2d261f');rect(gx,gy,2,gh,'#3b332a');rect(gx,gy+gh*(1-band.high/100),2,gh*(band.high-band.low)/100,'#94ca91');if(p>0)rect(gx,gy+gh*(1-r),2,gh*r,over?'#f39165':'#ffc269');
+ if(p>100){const q=P(m.cx,31);for(let i=0;i<4;i++)circleScreen(q[0]+(i-2)*4,q[1]+6+i%2*3,2,'#f7aa46');}
+ const q=P(m.cx,y),bottom=P(m.cx,y+d);castText(q[0],q[1]-5,m.name,'#f4dfbf',9);castText(q[0],bottom[1]+10,p+'%',good?'#c1e5af':over?'#fbb08d':'#ffdb9b',9);
+ castText(q[0],bottom[1]+19,band.low+'–'+band.high+'%','#dcc4a0',7);
+}
+function crucibleCursor45(s,t){
+ if(!active||!s.pointer){
+  const parked=P(-109,51,0);drawCrucible2D(parked[0]+7,parked[1]-13,0,false,t);return;
+ }
+ const p=s.pointer,dir=p.x>286?-1:1,bx=clamp(p.x+dir*15,15,305),by=clamp(p.y-14,12,167),pour=s.holding>=0;
+ drawCrucible2D(bx,by,dir,pour,t,p);
+}
+function drawCrucible2D(x,y,dir=1,pour=false,t=0,p=null){
+ const bowl=[[-13,-3],[-9,-10],[6,-11],[13,-6],[14,6],[8,12],[-7,12],[-13,5]];
+ const map=pts=>pts.map(([u,v])=>[x+u,y+v]);
+ rect(x+9,y-3,13,5,'#493127');rect(x+11,y-2,9,2,'#ac7e4d');
+ poly(map(bowl),'#312a25');poly(map([[-11,-2],[-7,-8],[6,-9],[11,-5],[11,6],[7,10],[-6,10],[-11,5]]),'#7f7b70');
+ poly(map([[-9,-4],[-5,-8],[6,-8],[10,-4],[6,2],[-6,2]]),'#3b3026');
+ poly(map([[-7,-4],[-4,-6],[5,-6],[8,-3],[5,1],[-5,1]]),'#f1ab48');rect(x-3,y-5,7,1,'#ffe19a');
+ if(p){
+   const tipX=p.x,tipY=p.y-5,side=dir>0?-1:1;poly([[x+side*8,y+1],[x+side*12,y+6],[tipX,tipY],[tipX+side*3,tipY-3]],'#817666');
+   if(pour){ctx.strokeStyle='#ffba56';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(Math.round(tipX),Math.round(tipY));ctx.lineTo(Math.round(p.x),Math.round(p.y+3));ctx.stroke();rect(p.x-1,p.y+3,3,1,'#fff0b0');if(Math.sin(t*15)>.15)rect(p.x+3,p.y+1,1,2,'#ffd88a');}
+ }
+}
+// Dedicated side-elevation cross section of the hovered mold. Actual liquid height is proportional.
+function castSideView45(t,m){
+ const b=castBand(game,m),p=castPct(m),r=clamp(p/100,0,1),good=castInBand(game,m),over=p>b.high;
+ rect(3,13,53,128,'#211b17');rect(4,14,51,126,'#49372a');rect(6,16,47,122,'#302720');
+ castText(29,25,m.name,'#ffe4b8',8);castText(29,35,'측면 액면','#bfa88a',7);
+ const x=12,y=46,w=29,h=67,fy=y+h*(1-r);
+ // Side wall and transparent cutaway: full flat liquid surface goes up, independent of mold outline.
+ rect(x-3,y-3,w+6,h+6,'#716b5d');rect(x-2,y-2,w+4,h+4,'#231f1d');rect(x,y,w,h,'#322c25');
+ const by=y+h*(1-b.high/100),bh=h*(b.high-b.low)/100;
+ rect(x,by,w,bh,'#63815d');
+ if(p>0){rect(x,fy,w,y+h-fy,over?'#dc8840':'#e9a44d');rect(x,fy,w,2,'#ffdb87');}
+ // Mark the actual surface and both edges of the target range over the fill.
+ ctx.save();ctx.strokeStyle='#d0e8ab';ctx.lineWidth=1;ctx.setLineDash([2,2]);for(const yy of [by,by+bh]){ctx.beginPath();ctx.moveTo(x,yy);ctx.lineTo(x+w,yy);ctx.stroke();}ctx.restore();
+ rect(x-2,fy-1,2,3,'#fff0ae');rect(x+w,fy-1,3,3,'#fff0ae');
+ if(p>100){rect(x-3,y-4,w+6,2,'#ffb35c');rect(x+w+2,y,2,5,'#ef8d39');}
+ castText(28,125,p+'%',good?'#c7eca7':over?'#ffb095':'#ffd68a',10);
+ castText(29,135,b.low+'–'+b.high+'%','#c9e2ae',7);
+}
+function casting45(t,s){room45(t,'metal');s.molds.forEach(m=>castMold45(t,m,s));crucibleCursor45(s,t);const idx=s.holding>=0?s.holding:s.overIndex;if(active&&idx>=0&&s.molds[idx])castSideView45(t,s.molds[idx]);}
+function sawing45(t,s){drawSawScene(t,s)}
+function tanning45(t,s){drawTanningScene(t,s)}
+function sharpening45(t,s){
+ room45(t,'wood');
+ const z=POLISH_ZONE;
+ // Stationary stone; the entire blade stays inside the working rectangle.
+ rect(z.x-4,z.y-4,z.w+8,z.h+8,'#463b31');rect(z.x-2,z.y-2,z.w+4,z.h+4,'#9b9e88');
+ rect(z.x,z.y,z.w,z.h,'#637b72');rect(z.x+2,z.y+2,z.w-4,z.h-4,'#7e9487');
+ for(let x=z.x+5;x<z.x+z.w-4;x+=12){rect(x,z.y+5,1,z.h-10,'#5d786c');for(let y=z.y+8+(x%3)*5;y<z.y+z.h-16;y+=28)rect(x+2,y,1,13,'#8ca295');}
+ castText(160,25,'숫돌 · 위아래로 문지르기','#e4cfac',9);
+ const x=s.pos.x,y=s.pos.y,flip=s.side==='right',sign=flip?1:-1,work=s.held&&active,tick=t-s.lastRub<.17;
+ const shape=[[-52,-5],[-36,-5],[-34,-12],[30,-12],[51,0],[30,12],[-34,12],[-36,5],[-52,5]];
+ const gx=game?.profileGeometry?.scaleX||1,gy=game?.profileGeometry?.scaleY||1;const points=ps=>ps.map(([u,v])=>[x+u*gx,y+v*gy]);
+ poly(shape.map(([u,v])=>[x+u*gx+2,y+v*gy+3]),'#2e403d');
+ poly(points(shape),'#2d3a3d');
+ poly(points([[-50,-3],[-34,-3],[-32,-10],[29,-10],[48,0],[29,10],[-32,10],[-34,3],[-50,3]]),game?.profileMaterial?.color||'#78909a');
+ poly(points([[-32,0],[48,0],[29,sign*10],[-32,sign*10]]),'#dce7df');
+ poly(points([[-32,0],[48,0],[29,-sign*10],[-32,-sign*10]]),'#91a4a9');
+ poly(points([[-32,sign*8],[29,sign*8],[48,0],[29,sign*10],[-32,sign*10]]),tick?'#fff4cc':'#e4eede');
+ rect(x-49,y-2,12,4,'#52616a');rect(x-47,y-2,8,1,'#a1b1b1');
+ if(work&&tick){for(let i=0;i<11;i++){const f=(i*7+t*65)%70,dy=3+(i*3+t*29)%8;rect(x-29+f,y+sign*(11+dy),i%3===0?2:1,1,i%2?'#e7dcc0':'#fff1ad');}}
+ castText(x,y-19,flip?'우측면':'좌측면',work?'#fff1be':'#e0eddf',9);
+ castText(114,155,active?'좌클릭 + 위아래 이동':'양면 연마','#edd5ad',9);
+}
+
+// Presentation-only completion effects. Existing scoring and result data remain unchanged.
+const SUCCESS_STYLES={
+ heating:{title:'가열',color:'#ffae59',light:'#ffe0a0',detail:'적정 온도 유지 완료',notes:[392,523,659],wave:'triangle'},
+ forging:{title:'단조',color:'#f6c468',light:'#fff0b5',detail:'망치질 공정 완료',notes:[523,784,1047],wave:'triangle'},
+ casting:{title:'주조',color:'#ffc36a',light:'#fff0b8',detail:'모든 주형 적정량 충전',notes:[330,523,784],wave:'sine'},
+ sawing:{title:'재단',color:'#cfad77',light:'#f9e4b5',detail:'목재 형태 완성',notes:[440,587,740],wave:'triangle'},
+ tanning:{title:'무두질',color:'#b4d49a',light:'#f7e6b6',detail:'가죽 표면 정리 완료',notes:[392,494,587],wave:'sine'},
+ sharpening:{title:'연마',color:'#a9dce9',light:'#f5ffff',detail:'두 눈금 모두 적정',notes:[659,988,1319],wave:'sine'},
+ grinding:{title:'그라인더',color:'#e4b38c',light:'#fff3c4',detail:'다섯 구간 정밀 가공 완료',notes:[440,659,880],wave:'triangle'},
+ quenching:{title:'담금질',color:'#8cd9e1',light:'#e6ffff',detail:'적정 냉각 구간 도달',notes:[392,587,784],wave:'sine'},
+ gemcutting:{title:'보석 세공',color:'#9de8c7',light:'#f2ffda',detail:'보석의 면 가공 완료',notes:[659,880,1175],wave:'sine'}
+};
+const SUCCESS_DURATION=2600;
+let successFx=null,successAudio=null;
+function processSuccess(g,s,r){
+ if(!r||r.status!=='completed')return false;
+ switch(g.id){
+  case 'heating':return s.good+1e-8>=g.holdSeconds;
+  case 'forging':return s.hits.length===s.notes.length&&r.rawScore>=80;
+  case 'casting':case 'grinding':case 'quenching':case 'gemcutting':return r.metrics.success==='성공';
+  case 'sawing':return r.rawScore>=60&&r.metrics.cuts>0&&r.metrics.discard>0&&r.metrics.shape>=50;
+  case 'tanning':return s.stats.damage===0&&r.rawScore>=80;
+  case 'sharpening':return s.reason==='perfect'&&r.rawScore===100;
+  default:return false;
+ }
+}
+function unlockSuccessAudio(g){try{if(!$('#successSound')?.checked)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;successAudio=successAudio||g.audio||new A();successAudio.resume().catch(()=>{});}catch{}}
+function playSuccessSound(style,perfect){try{
+ if(!$('#successSound')?.checked||!successAudio||successAudio.state!=='running')return;
+ const a=successAudio,at=a.currentTime+.015;
+ const notes=perfect?[...style.notes,style.notes.at(-1)*1.25]:style.notes;
+ notes.forEach((hz,i)=>{const t=at+i*.085,o=a.createOscillator(),g=a.createGain();o.type=style.wave;o.frequency.value=hz;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.047,t+.016);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.36);});
+ }catch{}}
+function resetSuccessFx(){successFx=null;const el=$('#successOverlay');if(el)el.hidden=true;$('#sceneWrap')?.classList.remove('success-active','success-perfect');}
+function beginSuccessFx(g,s,r,now=performance.now()){
+ resetSuccessFx();if(!processSuccess(g,s,r))return false;
+ const style=SUCCESS_STYLES[g.id],perfect=r.rawScore===100,reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ successFx={id:g.id,style,start:now,perfect,reduced,seeds:Array.from({length:44},(_,i)=>({angle:i*2.39996,speed:24+(i*37%80),delay:(i%7)*.042,size:1+i%3,drift:(i*13%17)-8}))};
+ const el=$('#successOverlay');el.style.setProperty('--success-color',perfect?'#ffe09a':style.color);el.style.setProperty('--success-light',perfect?'#fff2c9':style.light);
+ $('#successTitle').textContent=perfect?'완벽한 '+style.title+'!':style.title+' 성공!';
+ $('#successScore').textContent=r.rawScore+'점';$('#successDetail').textContent=style.detail;
+ el.hidden=false;$('#sceneWrap').classList.add('success-active');if(perfect)$('#sceneWrap').classList.add('success-perfect');
+ $('#resultTitle').textContent=style.title+' 성공';status(style.title+' 성공',r.rawScore+'점');say(style.detail+' · '+r.rawScore+'점');
+ playSuccessSound(style,perfect);return true;
+}
+function fxRing(x,y,r,scale,color,alpha=1){if(alpha<=0)return;ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(x,y,Math.max(1,r),Math.max(1,r*scale),0,0,Math.PI*2);ctx.stroke();ctx.restore();}
+function fxStar(x,y,r,color,alpha=1){if(alpha<=0||r<=0)return;ctx.save();ctx.globalAlpha=alpha;poly([[x,y-r],[x+r*.22,y-r*.22],[x+r,y],[x+r*.22,y+r*.22],[x,y+r],[x-r*.22,y+r*.22],[x-r,y],[x-r*.22,y-r*.22]],color);ctx.restore();}
+function fxGlow(x,y,r,color,alpha){if(alpha<=0)return;ctx.save();ctx.globalAlpha=alpha;const grad=ctx.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,color);grad.addColorStop(1,'transparent');ctx.fillStyle=grad;ctx.fillRect(x-r,y-r,r*2,r*2);ctx.restore();}
+function fxOutline(points,color,alpha,width=2){if(!points?.length||alpha<=0)return;ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.stroke();ctx.restore();}
+function fxBurst(f,x,y,age,mode){
+ const {color,light}=f.style;
+ for(let i=0;i<f.seeds.length;i++){
+  const p=f.seeds[i],t=age-p.delay;if(t<0||t>1.25)continue;
+  const a=1-t/1.25,travel=p.speed*(1-Math.exp(-t*2.6));let px=x+Math.cos(p.angle)*travel,py=y+Math.sin(p.angle)*travel*.62;
+  ctx.save();ctx.globalAlpha=a*.9;ctx.fillStyle=i%3===0?light:color;
+  if(mode==='embers'){px=x+Math.cos(p.angle)*travel*.66+p.drift*t;py=y-8-p.speed*t*.75;ctx.fillRect(Math.round(px),Math.round(py),p.size,p.size);}
+  else if(mode==='chips'){py+=34*t*t;ctx.translate(px,py);ctx.rotate(p.angle+t*6);ctx.fillRect(-p.size,-1,p.size+2,2);}
+  else if(mode==='sparks'){ctx.strokeStyle=i%3===0?light:color;ctx.lineWidth=i%4===0?2:1;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px-Math.cos(p.angle)*(4+p.size*2)*a,py-Math.sin(p.angle)*(4+p.size*2)*a);ctx.stroke();}
+  else if(mode==='water'){py+=32*t*t;ctx.beginPath();ctx.ellipse(px,py,Math.max(1,p.size*.65),p.size+1,0,0,Math.PI*2);ctx.fill();}
+  else if(mode==='dust'){py-=t*20;ctx.fillRect(Math.round(px),Math.round(py),p.size,p.size);}
+  else {ctx.restore();fxStar(px,py,p.size+1,light,a);continue;}
+  ctx.restore();
+ }
+}
+function effectForProcess(f,s,age){
+ const {color,light}=f.style,decay=Math.max(0,1-age/1.7),pulse=Math.sin(Math.min(1,age/.8)*Math.PI);
+ switch(f.id){
+  case 'heating':{
+   const [x,y]=P(-14,0);fxGlow(x,y,65,color,decay*.55);fxRing(x,y,15+age*51,.65,light,decay*.8);fxBurst(f,x,y,age,'embers');
+   for(let i=0;i<4;i++)fxStar(x-19+i*13,y-13-Math.sin(age*3+i)*6,3+3*pulse,light,decay);break;
+  }
+  case 'forging':{
+   const {x,y}=s.lastImpact||{x:160,y:84};fxGlow(x,y,50,light,decay*.65);
+   fxRing(x,y,5+age*92,.70,color,decay);fxRing(x,y,12+age*58,.70,light,decay*.75);fxBurst(f,x,y,age,'sparks');
+   fxStar(x,y,Math.max(1,14*(1-age*1.4)),light,decay);break;
+  }
+  case 'casting':{
+   s.molds.forEach((m,i)=>{const [x,y]=P(m.cx,0),t=age-i*.12;if(t<0)return;const a=Math.max(0,1-t/1.5);fxGlow(x,y,32,color,a*.58);fxRing(x,y,8+t*22,.95,light,a*.9);
+    const half=Math.min(m.w*.36,27);fxOutline(m.path.map(([u,v])=>P(m.cx+u*half,v*32)),light,a);
+    for(let j=0;j<3;j++)fxStar(x+(j-1)*11,y-11+j*12,Math.max(1,4+3*Math.sin(t*5+j)),light,a);});fxBurst(f,160,80,age,'sparks');break;
+  }
+  case 'sawing':{
+   s.pieces.filter(p=>!p.removed).forEach(p=>fxOutline(p.poly.map(q=>P(q[0],q[1])),light,decay*.94));fxRing(160,80,24+age*52,.72,light,decay*.6);fxBurst(f,160,80,age,'chips');break;
+  }
+  case 'tanning':{
+   fxOutline(TAN_OUTLINE,light,decay*.82);fxGlow(157,82,72,color,decay*.28);fxBurst(f,160,80,age,'dust');
+   for(let i=0;i<10;i++){const x=80+(i*37)%155,y=39+(i*29)%83,t=age-i*.063;if(t>=0&&t<.7)fxStar(x,y,7*Math.sin(t/.7*Math.PI),light,decay);}break;
+  }
+  case 'grinding':{
+   fxGlow(160,86,88,color,decay*.47);fxRing(160,86,20+age*76,.52,light,decay);fxBurst(f,160,86,age,'sparks');
+   for(let i=0;i<5;i++){const t=age-i*.10;if(t>=0&&t<.8)fxStar(78+i*41,74,6*Math.sin(t/.8*Math.PI),light,decay);}break;
+  }
+  case 'quenching':{
+   const {x,y}=s.pos||{x:85,y:86};fxGlow(x,y,44,light,decay*.42);fxRing(223,87,15+age*62,.72,color,decay);fxRing(223,87,8+age*42,.85,light,decay*.9);fxBurst(f,223,87,age,'water');fxStar(x,y-35,5+5*pulse,light,decay);break;
+  }
+  case 'gemcutting':{
+   fxGlow(160,84,65,color,decay*.55);fxRing(160,84,15+age*65,1,light,decay*.8);fxBurst(f,160,84,age,'stars');
+   for(let i=0;i<6;i++){const a=i*Math.PI/3+age*.3;fxStar(160+Math.cos(a)*35,84+Math.sin(a)*35,5+5*pulse,light,decay);}break;
+  }
+  case 'sharpening':{
+   const {x,y}=s.pos;fxGlow(x,y,70,color,decay*.5);fxRing(x,y,17+age*52,.58,light,decay*.7);fxBurst(f,x,y,age,'stars');
+   ctx.save();ctx.beginPath();[[-50,-3],[-34,-3],[-32,-10],[29,-10],[48,0],[29,10],[-32,10],[-34,3],[-50,3]].forEach(([u,v],i)=>i?ctx.lineTo(x+u,y+v):ctx.moveTo(x+u,y+v));ctx.closePath();ctx.clip();
+   const sweep=x-66+age*115;ctx.globalAlpha=decay;poly([[sweep-13,y-16],[sweep-3,y-16],[sweep+16,y+16],[sweep+6,y+16]],light);ctx.restore();fxStar(x+34,y-5,5+6*pulse,light,decay);break;
+  }
+ }
+ if(f.perfect&&age<1.3){for(let i=0;i<6;i++){const a=i*Math.PI/3+age*.7;fxStar(160+Math.cos(a)*(70+age*12),80+Math.sin(a)*(41+age*7),3+2*pulse,'#fff2b9',decay);}}
+}
+function drawSuccessFx(now,s){const f=successFx;if(!f)return;const age=Math.max(0,(now-f.start)/1000);if(age*1000>=SUCCESS_DURATION){resetSuccessFx();return;}if(f.reduced)return;ctx.save();effectForProcess(f,s,age);ctx.restore();}
+
+// Shared live balancing panel. Sliders apply immediately; precise input commits on change/Enter.
+// Defaults are captured at first mount; "next run" fields are documented per game.
+function setupTuning(g,fields,note='수치는 테스트용이며 실행 중에도 조절할 수 있어.'){
+ const p=$('#gameSettings');p.hidden=false;p.className='tune-panel';
+ const defaults=typeof ForgeData!=='undefined'?ForgeData.defaults(g.id):Object.fromEntries(fields.map(f=>[f.key,g[f.key]]));
+ if(typeof ForgeData!=='undefined')fields=fields.map(f=>({...f,...ForgeData.spec(g.id).fields.find(x=>x.key===f.key)}));
+ const format=(f,v)=>f.format?f.format(v):String(v)+(f.unit||'');
+ const ids=f=>['tune-'+f.key,'tune-'+f.key+'-num','tune-'+f.key+'-value'];
+ p.innerHTML='<div class="tune-head"><span>공정 밸런스</span><button type="button" class="gain-reset">기본값 복원</button></div><div class="tune-grid-v4">'+fields.map(f=>{const [range,num,out]=ids(f);return '<div class="tune-item"><label for="'+range+'">'+f.label+(f.next?' <small>다음 시도</small>':'')+'</label><output id="'+out+'" for="'+range+'">'+format(f,g[f.key])+'</output><div class="tune-row"><input type="range" id="'+range+'" min="'+f.min+'" max="'+f.max+'" step="'+f.step+'" value="'+g[f.key]+'" aria-label="'+f.label+'"><input type="number" id="'+num+'" min="'+f.min+'" max="'+f.max+'" step="'+f.step+'" value="'+g[f.key]+'" aria-label="'+f.label+' 수치"></div></div>';}).join('')+'</div><p class="tune-note-v4" id="tuneNote">'+note+'</p>';
+ const sync=()=>{for(const f of fields){const [range,num,out]=ids(f);$('#'+range).value=g[f.key];$('#'+num).value=g[f.key];$('#'+out).value=format(f,g[f.key]);}const n=$('#tuneNote');n.textContent=g.tuneNote?.()||note;if(!finished)g.ui();};
+ const apply=(f,value)=>{if(!Number.isFinite(value)){sync();return;}const before=Object.fromEntries(fields.map(f=>[f.key,g[f.key]]));g[f.key]=clamp(Number((Math.round(value/f.step)*f.step).toFixed(4)),f.min,f.max);g.onTune?.(f.key,before);sync();if(typeof ForgeProfiles!=='undefined')ForgeProfiles.changed(f.key);};
+ for(const f of fields){const [range,num]=ids(f),slider=$('#'+range),input=$('#'+num);slider.addEventListener('input',()=>apply(f,Number(slider.value)));input.addEventListener('change',()=>apply(f,input.valueAsNumber));input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();input.blur();}});}
+ p.querySelector('.gain-reset').onclick=()=>{const before=Object.fromEntries(fields.map(f=>[f.key,g[f.key]]));Object.assign(g,typeof ForgeProfiles!=='undefined'&&ForgeProfiles.current?ForgeProfiles.current.base:defaults);g.onTune?.('reset',before);sync();if(typeof ForgeProfiles!=='undefined')ForgeProfiles.changed('reset');};
+ g.tuneSync=sync;sync();
+}
+const tune=(key,label,min,max,step=1,unit='',next=false)=>({key,label,min,max,step,unit,next});
+const limitTune=()=>tune('limit','제한 시간',5,120,1,'초');
+function pairTune(g,key,lo,hi,gap=1){if(g[lo]+gap>g[hi]){if(key===lo)g[hi]=Number((g[lo]+gap).toFixed(4));else g[lo]=Number((g[hi]-gap).toFixed(4));}}
+function tunedRangeQuality(value,lo,hi,defaultWidth,tolerance){return quality(value,(lo+hi)/2,Math.max(1,tolerance*(hi-lo)/defaultWidth));}
+
+// Fictional normalized heat index and a direct drag/drop immersion challenge.
+const QUENCH_BATH={x:147,y:37,w:151,h:100},QUENCH_TRAY={x:85,y:86},QUENCH_EPS=1e-8;
+let QUENCH_HALF={x:12,y:42};
+function quenchBand(g){return{lo:g.targetLow,hi:g.targetHigh}}
+function quenchInBand(s){return s.temp>=s.band.lo-QUENCH_EPS&&s.temp<=s.band.hi+QUENCH_EPS}
+function quenchScore(s,g){if(!s.dipped)return 0;if(quenchInBand(s))return 100;const dist=Math.max(s.band.lo-s.temp,s.temp-s.band.hi,0);return Math.min(99,Math.round(clamp(100-dist*100/g.falloff)))}
+function quenchStep(s,g,dt){if(!s.immersed||dt<=0)return;const duration=Math.min(dt,s.temp/g.coolRate);s.duration+=duration;s.temp=Math.max(0,s.temp-g.coolRate*duration);}
+function quenchPosition(p){return{x:clamp(p.x,QUENCH_HALF.x+2,320-QUENCH_HALF.x-2),y:clamp(p.y,QUENCH_HALF.y+2,180-QUENCH_HALF.y-2)}}
+// The center must cross the inner rim; contact with the tank exterior is not immersion.
+function quenchInBath(p){const b=QUENCH_BATH;return p.x-QUENCH_HALF.x>=b.x+5&&p.x+QUENCH_HALF.x<=b.x+b.w-5&&p.y-QUENCH_HALF.y>=b.y+5&&p.y+QUENCH_HALF.y<=b.y+b.h-5}
+function quenchGrabRect(p){return{x:p.x-QUENCH_HALF.x-4,y:p.y-QUENCH_HALF.y-2,w:2*QUENCH_HALF.x+8,h:2*QUENCH_HALF.y+4}}
+const GAME={
+ id:'quenching',material:'heated-blank',materialName:'달군 무구',tool:'quench-bath',manualFinish:true,
+ startHeat:92,coolRate:30,targetLow:28,targetHigh:40,falloff:35,
+ intro:'작업물을 클릭해 집고, 냉각수 위에서 누른 채 담금질하자.',
+ guide:'작업물을 단발 클릭하면 커서에 붙어 이동해. 수면 위에서 좌클릭을 누르고 있는 동안 냉각, 손을 떼면 인양 및 판정. 초록 구간에서 놓아. Space를 눌렀다 떼어도 담금질할 수 있어.',
+ ready:'왼쪽 작업물을 한 번 클릭해 집어.',
+ labels:{initial:'시작 온도 지수',final:'최종 온도 지수',target:'적정 냉각 구간',duration:'침수 시간(초)',rate:'초당 냉각량',success:'공정 판정'},
+ applyGeometry(g){QUENCH_HALF={x:Math.ceil(12*g.scaleX),y:Math.ceil(48*g.scaleY)}},
+ reset(){return{carrying:false,liftedAt:-999,temp:this.startHeat,initial:this.startHeat,band:quenchBand(this),dipped:false,immersed:false,duration:0,lastAt:null,pos:{...QUENCH_TRAY},pointer:null,offset:{x:0,y:0},steam:[],steamCarry:0,steamSerial:0,enteredAt:-999,waterPos:null}},
+ settings(){setupTuning(this,[tune('startHeat','시작 온도 지수',60,100,1,'칸',true),tune('coolRate','초당 냉각량',5,65,1,'칸'),tune('targetLow','적정 냉각 하한',5,60,1,'칸',true),tune('targetHigh','적정 냉각 상한',10,75,1,'칸',true),tune('falloff','영역 밖 감점 거리',10,75,1,'칸')],'시작 온도와 판정 구간은 다음 시도에 적용. 냉각 속도는 실시간 변경할 수 있어. 수치는 게임용 온도 지수야.');},
+ onTune(k,before){if(active&&state.immersed&&before?.coolRate!==this.coolRate)this.advance(before.coolRate);this.targetHigh=Math.min(this.targetHigh,this.startHeat-1);this.targetLow=Math.min(this.targetLow,this.targetHigh-1);if(!active&&!finished)state=this.reset()},
+ advance(rate=this.coolRate){const s=state;if(!s.immersed)return;const now=performance.now()/1000,dt=Math.max(0,now-(s.lastAt??now));s.lastAt=now;quenchStep(s,{coolRate:rate},dt);},
+ pickup(){if(!active||state.carrying)return;state.carrying=true;this.positionGrab();say('작업물을 냉각조 위로 이동해.');},
+ dip(){if(!active||state.immersed||!state.carrying||!quenchInBath(state.pos))return false;const s=state;s.immersed=true;s.dipped=true;s.waterPos={...s.pos};s.lastAt=performance.now()/1000;s.enteredAt=s.lastAt;s.steamCarry=1;say('누르는 동안 냉각 · 적정 온도에서 손을 떼.');return true;},
+ lift(){if(!state.immersed)return;this.advance();state.immersed=false;state.lastAt=null;state.liftedAt=performance.now()/1000;state.pointer=null;this.complete();},
+ move(p){if(!active||!state.carrying||state.immersed)return;state.pos=quenchPosition(p);const b=QUENCH_BATH;if(p.x>=b.x+5&&p.x<=b.x+b.w-5&&p.y>=b.y+5&&p.y<=b.y+b.h-5)state.pos={x:clamp(p.x,b.x+5+QUENCH_HALF.x,b.x+b.w-5-QUENCH_HALF.x),y:clamp(p.y,b.y+5+QUENCH_HALF.y,b.y+b.h-5-QUENCH_HALF.y)};if(quenchInBath(state.pos))say('좌클릭 유지로 담금질');this.positionGrab();},
+ eventPoint(e){const r=$('#sceneWrap').getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*320,y:(e.clientY-r.top)/r.height*180}},
+ positionGrab(){const b=$('#quenchWorkpiece');if(b){placeSceneButton(b,quenchGrabRect(state.pos));b.disabled=state.carrying;}},
+ release(){const s=state;if(!s)return;s.pointer=null;if(s.immersed){this.advance();s.immersed=false;s.lastAt=null;}$('#sceneWrap')?.classList.remove('quench-dragging');},
+ controls(){
+  const w=$('#sceneWrap');this.pointerAbort?.abort();this.pointerAbort=new AbortController();const signal=this.pointerAbort.signal;
+  w.classList.add('quench-surface');w.setAttribute('aria-label','작업물을 클릭해 집고 냉각수 위에서 누르는 동안 담금질, 해제하여 인양.');
+  const b=sceneButton('quenchWorkpiece','작업물 집기',quenchGrabRect(state.pos),'','quench-workpiece');
+  b.addEventListener('click',e=>{if(!active||state.carrying)return;e.stopPropagation();this.pickup();},{signal});
+  w.addEventListener('pointermove',e=>{if(active&&state.carrying&&!state.immersed)this.move(this.eventPoint(e));},{signal});
+  w.addEventListener('pointerdown',e=>{if(!active||!state.carrying||state.pointer!==null||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();this.move(this.eventPoint(e));if(this.dip()){state.pointer=e.pointerId;try{w.setPointerCapture(e.pointerId)}catch{}w.classList.add('quench-dragging');}},{signal});
+  w.addEventListener('pointerup',e=>{if(state.pointer!==e.pointerId)return;this.lift();},{signal});
+  for(const event of ['pointercancel','lostpointercapture'])w.addEventListener(event,e=>{if(state.pointer===e.pointerId){if(state.immersed){cancel();}else this.release();}},{signal});
+  w.addEventListener('contextmenu',e=>{e.preventDefault();if(active&&state.carrying&&!state.immersed){state.carrying=false;state.pos={...QUENCH_TRAY};this.positionGrab();say('작업물을 다시 받침에 놓았어.')}},{signal});
+  this.holdEnd=()=>{if(active&&state.immersed){this.advance();state.immersed=false;state.lastAt=null;cancel();}else this.release();};
+  this.keyHold=(k,on)=>{if(k!=='Space')return false;if(on){if(!state.carrying)this.pickup();this.move({x:222,y:87});this.dip();}else if(state.immersed)this.lift();return true};
+ },
+ tick(dt){
+  const s=state;if(!s.immersed)return;this.advance();
+  // Cooling at zero waits for release; no automatic result.
+  // Frame-rate-independent steam spawning; keep particles as separate rising vapor puffs.
+  s.steamCarry+=dt*(7+s.temp*.26);let count=Math.floor(s.steamCarry);s.steamCarry-=count;
+  const b=QUENCH_BATH,p=s.waterPos||s.pos,now=performance.now()/1000;
+  while(count-->0){const i=s.steamSerial++,x=clamp(p.x+Math.sin(i*2.399)*13,b.x+7,b.x+b.w-7),y=clamp(p.y+Math.cos(i*1.53)*33,b.y+7,b.y+b.h-7);s.steam.push({x,y,at:now,life:.65+(i%5)*.13,drift:Math.sin(i*2.1)*14,r:3+i%4});}
+  if(s.steam.length>64)s.steam.splice(0,s.steam.length-64);
+ },
+ complete(){if(!active)return;const s=state,score=quenchScore(s,this);s.immersed=false;s.lastAt=null;finish(score,{initial:s.initial,final:round(s.temp),target:s.band.lo+'–'+s.band.hi,duration:round(s.duration),rate:this.coolRate,success:score===100?'성공':s.temp>s.band.hi?'냉각 부족':'과냉각'});},
+ ui(){
+  const s=state;meter('#mainMeter','현재 온도 지수',s.temp,s.band.lo,s.band.hi,'적정 '+s.band.lo+'–'+s.band.hi);$('#mainMeter').querySelector('.meter')?.classList.add('quench-meter');
+  simpleMeter('#subMeter','냉각 진행',clamp((s.initial-s.temp)/s.initial*100),round(s.duration)+'초 침수');
+  if(active)status(s.immersed?(quenchInBand(s)?'적정 온도 · 지금 놓기':s.temp<s.band.lo?'과냉각 · 손을 떼기':'담금질 중 · 냉각 중'):(s.carrying?(quenchInBath(s.pos)?'좌클릭 유지로 담금질':'냉각조로 이동'):'작업물을 한 번 클릭'),Math.round(s.temp)+' · 목표 '+s.band.lo+'–'+s.band.hi);
+ },
+ draw(t,s){drawQuenchScene(t,s)}
+};
+function quenchBlade(x,y,s,under=false){
+ ctx.save();ctx.translate(x,y);ctx.rotate(-Math.PI/2);const geo=typeof game!=='undefined'?game?.profileGeometry:null;ctx.scale(geo?.scaleY||.88,geo?.scaleX||1);
+ const [base,edge,shadow]=heatPalette(s.temp),outer=under?'#466775':'#292c2c';
+ poly([[-48,-5],[-35,-5],[-34,-11],[28,-11],[47,0],[28,11],[-34,11],[-35,5],[-48,5]],outer);
+ poly([[-32,-9],[28,-9],[44,0],[28,9],[-32,9]],under?'#6f9999':base);
+ poly([[-32,0],[44,0],[28,9],[-32,9]],under?'#527a83':edge);rect(-46,-3,14,6,shadow);rect(-31,-8,55,2,under?'#b0d6d2':'#ffe2ad');ctx.restore();
+}
+function drawSteam(t,s){
+ s.steam=s.steam.filter(p=>t-p.at<p.life);
+ for(const p of s.steam){const age=t-p.at;if(age<0||age>p.life)continue;const f=age/p.life,x=p.x+p.drift*f,y=p.y-25*f,r=p.r+f*10;
+  ctx.save();ctx.globalAlpha=Math.sin(f*Math.PI)*.54;circleScreen(x,y,r,'#e9eeec');circleScreen(x-r*.55,y+r*.14,r*.62,'#f2f1e8');circleScreen(x+r*.55,y-r*.18,r*.65,'#dbe9e4');ctx.restore();}
+}
+function drawQuenchScene(t,s){
+ room45(t,'metal');
+ rect(38,37,94,100,'#362d27');rect(41,40,88,94,'#76685b');rect(44,43,82,88,'#51443a');rect(47,46,76,82,'#6b5947');
+ castText(85,29,'작업물 받침','#e3c4a2',9);
+ const b=QUENCH_BATH;rect(b.x-4,b.y-4,b.w+8,b.h+8,'#302a28');rect(b.x-2,b.y-2,b.w+4,b.h+4,'#8d806a');rect(b.x,b.y,b.w,b.h,'#29454b');rect(b.x+5,b.y+5,b.w-10,b.h-10,'#456d70');
+ for(let i=0;i<10;i++){const y=b.y+9+i*8,x=b.x+9+Math.sin(t*1.8+i)*3;rect(x,y,b.w-20,1,i%2?'#537d7d':'#6c9694');}
+ for(const x of [b.x+2,b.x+b.w-3])for(let y=b.y+8;y<b.y+b.h-4;y+=22)rect(x,y,2,4,'#b39c70');
+ const tx=b.x+b.w/2,ty=b.y+b.h/2,{x,y}=s.pos;
+ castText(tx,29,'냉각조','#b8e4db',9);
+ if(s.immersed){
+  ctx.save();ctx.beginPath();ctx.rect(b.x+5,b.y+5,b.w-10,b.h-10);ctx.clip();
+  quenchBlade(x,y,s,true);ctx.globalAlpha=.16;rect(b.x+5,b.y+5,b.w-10,b.h-10,'#75c9db');ctx.globalAlpha=1;
+  for(let i=0;i<4;i++){const f=(t*1.6+i*.25)%1;ctx.save();ctx.globalAlpha=(1-f)*.75;ctx.strokeStyle='#b0e5e4';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(x,y,8+f*36,14+f*27,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
+  if(t-s.enteredAt<.35){const f=Math.max(0,(t-s.enteredAt)/.35);for(let i=0;i<11;i++){const a=i*2.4;circleScreen(x+Math.cos(a)*(8+f*25),y+Math.sin(a)*(12+f*35),1.5,'#e0f7f1');}}
+  ctx.restore();
+ }else{if(s.carrying&&active){ctx.save();ctx.globalAlpha=.35;quenchBlade(x+5,y+5,s,true);ctx.restore();if(quenchInBath(s.pos)){ctx.strokeStyle='#b6edb2';ctx.lineWidth=1.5;ctx.strokeRect(b.x+5,b.y+5,b.w-10,b.h-10);}}if(s.temp>60){ctx.save();ctx.globalAlpha=(s.temp-60)/100;circleScreen(x,y,24,'#d29b4d');ctx.restore();}quenchBlade(x,y,s);}
+ drawSteam(t,s);if(t-s.liftedAt<.5){const f=Math.max(0,(t-s.liftedAt)/.5);for(let i=0;i<8;i++)circleScreen(x+Math.sin(i*2.4)*(9+f*16),y+Math.cos(i*1.9)*(20+f*24),1.4,'#c1edf1');}
+ if(active){const c=s.immersed&&quenchInBand(s)?'#c2f59d':'#e8d7ab';const r=quenchGrabRect(s.pos);ctx.save();ctx.strokeStyle=c;ctx.setLineDash([3,3]);ctx.lineWidth=1;ctx.strokeRect(r.x,r.y,r.w,r.h);ctx.restore();}
+ castText(tx,151,s.immersed?'손을 떼면 인양':'좌클릭 유지 → 침수','#dbede1',9);
+ castText(85,151,Math.round(s.temp)+' / 100','#e8d3ae',10);
+}
+
+mount(GAME);PlayBridge.ready();</script></body></html>
