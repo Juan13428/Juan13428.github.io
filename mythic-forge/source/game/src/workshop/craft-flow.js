@@ -1,13 +1,9 @@
-/* 무구별 공정 순서대로 미니게임을 띄우고 점수를 모은다. 재료 차감과 보상은 game.js가 처리한다. */
+/* 무구별 공정 순서대로 미니게임을 띄우고 점수를 모은다. 재료 차감과 보상은 game.js가 처리한다.
+ * step.ref는 [무구 ID, 공정 순서]이고, 조절한 수치는 실험실(LabStore)에 모인다. */
 const CraftFlow=(()=>{
   'use strict';
   const el=id=>document.getElementById(id);
-  const TUNING_KEY='mythic-forge-process-tuning-v06';
-  // 조절한 수치는 공정, 재료, 형태가 같을 때만 다시 쓴다.
-  const tuneId=s=>[s.processId,s.materialId,s.shapeId].join('|');
   let run=null,serial=0,lockTimer=0;
-  const readTuning=()=>{try{return JSON.parse(localStorage.getItem(TUNING_KEY)||'{}')||{}}catch{return {}}};
-  let tuning=readTuning();
   const average=scores=>{const w=scores.reduce((n,s)=>n+s.weight,0);return w?Math.round(scores.reduce((n,s)=>n+s.score*s.weight,0)/w):0};
   function stepper(){
     el('flowSteps').innerHTML=run.steps.map((s,i)=>{const done=run.scores[i];return '<li class="'+(done?'done':i===run.index?'now':'')+'"'+(i===run.index?' aria-current="step"':'')+'><span>'+(done?'✓':i+1)+'</span>'+s.name+(done?'<b>'+done.score+'점</b>':'')+'</li>'}).join('');
@@ -37,7 +33,7 @@ const CraftFlow=(()=>{
   }
   function judged(){
     const last=run.index===run.steps.length-1,s=run.steps[run.index],score=run.scores[run.index].score;
-    footer('<p><strong>'+s.name+' '+score+'점</strong> · 평균 '+average(run.scores)+'점'+(run.tuned?'<br>테스트 수치 적용':'')+'</p><button class="gold-btn" id="flowNext" disabled>'+(last?'완성하기':'다음 · '+run.steps[run.index+1].name)+'</button>');
+    footer('<p><strong>'+s.name+' '+score+'점</strong> · 평균 '+average(run.scores)+'점'+(run.tuned?'<br>실험실 수치 적용':'')+'</p><button class="gold-btn" id="flowNext" disabled>'+(last?'완성하기':'다음 · '+run.steps[run.index+1].name)+'</button>');
     const next=el('flowNext');
     next.onclick=()=>{if(last){const {onComplete,scores,tuned}=run;close();onComplete(average(scores),scores,tuned)}else{run.index++;load()}};
     // 스페이스 연타가 다음 단계로 새지 않게 잠깐 잠근다.
@@ -47,10 +43,10 @@ const CraftFlow=(()=>{
     const m=e.data;
     if(!run||e.source!==run.frame?.contentWindow||m?.source!=='mythicforge-process')return;
     const s=run.steps[run.index];
-    if(m.type==='ready'){run.frame.contentWindow.postMessage({source:'mythicforge-workshop',type:'init',token:run.token,recipeKey:run.recipeKey,step:s,tuning:tuning[tuneId(s)]||{}},'*');run.frame.focus();return}
+    if(m.type==='ready'){run.frame.contentWindow.postMessage({source:'mythicforge-workshop',type:'init',token:run.token,recipeKey:run.recipeKey,step:s,tuning:LabStore.stepTuning(...s.ref)},'*');run.frame.focus();return}
     if(m.token!==run.token)return;
     if(m.type==='quit'){askQuit();return}
-    if(m.type==='tuning'){tuning={...tuning,[tuneId(s)]:m.params};try{localStorage.setItem(TUNING_KEY,JSON.stringify(tuning))}catch{}return}
+    if(m.type==='tuning'){LabStore.tune(...s.ref,m.params);return}
     if(m.type==='result'&&run.scores.length===run.index){
       const r=m.result;
       if(r?.processId!==s.processId||r.status!=='completed'||!Number.isFinite(r.rawScore))return;

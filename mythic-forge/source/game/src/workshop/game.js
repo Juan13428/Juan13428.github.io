@@ -3,58 +3,23 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const B=MF_BALANCE, M=MasteryRules.create(B), C=CraftLevelRules.create(B), X=MF_EXPLORATION, V=CaveRules.create(X);
 const atlasRects=[[58,151,101,108],[195,151,105,109],[337,151,110,109],[480,151,105,109],[58,347,104,111],[196,347,105,111],[337,347,110,111],[480,347,106,111],[57,544,103,103],[198,544,103,103],[339,544,108,103],[481,544,103,103],[58,723,104,101],[195,723,104,101],[337,723,103,101],[482,723,102,101]];
 const matRects={metal:[1549,308,85,85],wood:[1549,416,85,85],bio:[1549,524,85,85],crystal:[1549,633,85,85]};
-const matList=[
-{id:'iron',name:'철괴',group:'metal',sub:'일반 금속',grade:3,qty:24},
-{id:'bronze',name:'청동',group:'metal',sub:'일반 금속',grade:3,qty:16},
-{id:'steel',name:'청강',group:'metal',sub:'일반 금속',grade:3,qty:20},
-{id:'mithril',name:'미스릴',group:'metal',sub:'특수 금속',grade:2,qty:12,hue:30},
-{id:'meteor',name:'운철',group:'metal',sub:'특수 금속',grade:1,qty:8,hue:190},
-{id:'wood',name:'목재',group:'wood',sub:'일반 목재',grade:3,qty:24},
-{id:'bamboo',name:'대나무',group:'wood',sub:'일반 목재',grade:3,qty:14,hue:45},
-{id:'spiritwood',name:'영목',group:'wood',sub:'특수 목재',grade:2,qty:12,hue:65},
-{id:'leather',name:'가죽',group:'bio',sub:'가죽류',grade:3,qty:20},
-{id:'slime',name:'슬라임 점액',group:'bio',sub:'점액류',grade:3,qty:16,hue:90},
-{id:'dragonleather',name:'드래곤 가죽',group:'bio',sub:'가죽류',grade:2,qty:10,hue:-28},
-{id:'fang',name:'드래곤 이빨',group:'bio',sub:'골각류',grade:2,qty:10,hue:40},
-{id:'ice',name:'빙정석',group:'crystal',sub:'특수 결정',grade:2,qty:10},
-{id:'flame',name:'염정석',group:'crystal',sub:'특수 결정',grade:2,qty:10,hue:145},
-{id:'core',name:'드래곤 코어',group:'crystal',sub:'생체 코어',grade:1,qty:8,hue:125},
-{id:'jade',name:'옥석',group:'crystal',sub:'결정류',grade:3,qty:15,hue:-70}
-];
+const matList=MF_MATERIALS;
 const mats=Object.fromEntries(matList.map(m=>[m.id,m]));
 const groups={metal:'금속류',wood:'목재류',bio:'생물 소재',crystal:'결정·코어'};
 const stations=['단조대','주조대','조립대'];
 const cats=B.categories;
 const ticon={'단검':'†','검':'⚔','대검':'⚔','활':'◎','망치':'⚒','창':'↑','부채':'扇','법구':'✦','도':'⚔','봉':'↗'};
-const exact=(id,role)=>({id,role}), group=(category,grade,role,sub)=>({group:category,grade,role,sub});
-const recipes=[
-{n:'철단검',cat:0,type:'단검',st:0,desc:'가볍고 다루기 쉬운 단검. 초보 장인의 첫 작품이다.',slots:[exact('iron','주재료'),exact('wood','부재료')]},
-{n:'청강검',cat:0,type:'검',st:0,desc:'단단하고 균형이 좋은 검. 초보 대장장이도 제작할 수 있는 기본형 무구다.',slots:[exact('steel','주재료'),exact('wood','부재료'),exact('leather','보강재')]},
-{n:'철대검',cat:0,type:'대검',st:0,desc:'묵직한 힘과 단단한 날을 갖춘 대검.',slots:[exact('iron','주재료'),exact('wood','부재료'),exact('leather','보강재')]},
-{n:'대나무 활',cat:0,type:'활',st:2,desc:'탄성이 좋은 대나무를 다듬어 만든 활.',slots:[exact('bamboo','주재료'),exact('leather','부재료')]},
-{n:'청동 망치',cat:0,type:'망치',st:1,desc:'청동을 주조해 만든 견고한 망치.',slots:[exact('bronze','주재료'),exact('wood','부재료')]},
-{n:'은빛 창',cat:1,type:'창',st:0,desc:'은빛 금속으로 제작한 우아한 장병기.',slots:[exact('mithril','주재료'),exact('wood','부재료')]},
-{n:'바람 부채',cat:1,type:'부채',st:2,desc:'영목의 결을 살려 제작한 부채.',slots:[exact('spiritwood','주재료'),exact('leather','부재료'),exact('jade','특수재')]},
-{n:'옥빛 법장',cat:1,type:'법구',st:2,desc:'옥석과 영목의 기운을 조화시킨 법장.',slots:[exact('spiritwood','주재료'),exact('jade','특수재')]},
-{n:'진산추',cat:1,type:'망치',st:1,desc:'충격을 흡수하는 특수 망치에 관한 제작 단서.',slots:[group('metal',2,'주재료','특수 금속'),exact('wood','부재료'),exact('slime','촉매재')]},
-{n:'용아대검',cat:1,type:'대검',st:0,desc:'드래곤의 힘을 담은 전승 무구. 용의 흔적이 제작의 열쇠다.',slots:[group('metal',1,'주재료'),exact('dragonleather','부재료'),exact('fang','보강재'),exact('core','특수재')]},
-{n:'화령 법장',cat:1,type:'법구',st:2,desc:'열기를 품은 정수와 신비한 나무의 조합.',slots:[exact('spiritwood','주재료'),exact('flame','특수재'),exact('slime','촉매재')]},
-{n:'한빙 법륜',cat:1,type:'법구',st:1,desc:'차가운 결정과 금속을 하나로 합치는 비법.',slots:[group('metal',2,'주재료'),exact('ice','특수재'),exact('jade','부재료')]},
-{n:'월영도',cat:2,type:'도',st:0,desc:'달빛처럼 서늘한 도를 주문한 손님의 제작 의뢰.',slots:[exact('steel','주재료'),exact('ice','특수재'),exact('leather','부재료')]},
-{n:'천외검',cat:1,type:'검',st:0,desc:'하늘에서 떨어진 금속을 활용한 고유 무구.',slots:[exact('meteor','주재료'),exact('spiritwood','부재료'),exact('jade','특수재')]},
-{n:'용린검',cat:3,type:'검',st:0,desc:'용의 장비 세트. 가죽과 이빨의 흔적을 찾아보자.',slots:[exact('mithril','주재료'),exact('dragonleather','부재료'),exact('fang','특수재')]},
-{n:'용린봉',cat:3,type:'봉',st:2,desc:'용린검과 함께 완성하는 한 벌의 무구.',slots:[exact('spiritwood','주재료'),exact('fang','보강재'),exact('core','특수재')]}
-].map((r,i)=>({...r,id:i}));
+const recipes=MF_WEAPONS;
 const defaults=()=>({stock:Object.fromEntries(matList.map(m=>[m.id,m.qty])),known:[...B.starters],best:{},craftCounts:{},schemaVersion:5,weaponStock:[],coins:0,craftLevelXp:0,lampLevel:1,day:1,slimes:[],nextSlimeId:1});
 // V0.5부터 철단검 도면 하나로 새로 시작한다. 예전 저장(v01, v04)은 읽지도 지우지도 않는다.
-const key='mythic-forge-workshop-v05'; let state=defaults();
-try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&saved.stock&&Array.isArray(saved.known))state={...state,...saved};}catch(e){}
+const key='mythic-forge-workshop-v05'; let state=defaults(),hasSave=false;
+try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&saved.stock&&Array.isArray(saved.known)){state={...state,...saved};hasSave=true}}catch(e){}
 let selected=B.starters[0],category=-1,type='전체',draft=null,modalKind='',timer=0,activeCraft=null;
 const game=$('#game'),modal=$('#modal'),dialog=$('#dialog');
-function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
+function save(){hasSave=true;try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
 function fit(){const portrait=innerHeight>innerWidth;const w=portrait?800:1672,h=portrait?1420:941;game.style.transform='scale('+Math.min(innerWidth/w,innerHeight/h)+')';}
 addEventListener('resize',fit); fit();
-const routeOf=r=>MF_CRAFT_ROUTES.routes[r.id], routeText=r=>routeOf(r).steps.map(s=>s.name).join(' → ');
+const routeOf=r=>{const route=MF_CRAFT_ROUTES.routes[r.id];return {...route,steps:route.steps.map((s,i)=>({...s,ref:[r.id,i]}))}}, routeText=r=>routeOf(r).steps.map(s=>s.name).join(' → ');
 function known(r){return state.known.includes(r.id)}
 function best(r){return state.best[r.id]||0}
 function stars(r,n,cls='card-stars'){const g=M.grade(r.id);return '<span class="'+cls+(g.golden?' golden':'')+'" aria-label="별 '+n+'개, 최대 '+g.maxStars+'개">'+Array.from({length:g.maxStars},(_,i)=>'<span class="'+(i<n?'lit':'dim')+'">★</span>').join('')+'</span>'}
@@ -66,7 +31,7 @@ function starTable(r){const g=M.grade(r.id),row=n=>'<div class="mastery-table-ro
 function levelNote(l){return l.up?'<div class="status-box success">제작 레벨 '+l.after+'! '+Array.from({length:l.after-l.before},(_,i)=>C.unlocks(l.before+i+1)).flat().join(', ')+' 열림</div>':''}
 
 function art(rect,scale=1,cls='weapon-art',hue=0){let[x,y,w,h]=rect;return '<span aria-hidden="true" class="'+cls+'" style="width:'+w*scale+'px;height:'+h*scale+'px;background-size:'+1672*scale+'px '+941*scale+'px;background-position:-'+x*scale+'px -'+y*scale+'px;'+(hue?'filter:hue-rotate('+hue+'deg);':'')+'"></span>';}
-function wa(r,scale=1){const colorMap={8:4,9:2,10:7,11:7,12:1,13:1,14:2,15:5};const unlocked=r.id>=8&&known(r);return art(atlasRects[unlocked?colorMap[r.id]:r.id],scale,'weapon-art',unlocked?((r.id%3+1)*36):0)}
+function wa(r,scale=1,reveal=known(r)){const colorMap={8:4,9:2,10:7,11:7,12:1,13:1,14:2,15:5};const unlocked=r.id>=8&&reveal;return art(atlasRects[unlocked?colorMap[r.id]:r.id],scale,'weapon-art',unlocked?((r.id%3+1)*36):0)}
 function ma(id,scale=.72){const m=mats[id];return art(matRects[m?.group||'metal'],scale,'mat-art',m?.hue||0)}
 function render(){
   $('#progress').textContent=state.known.length+'/16';
@@ -148,5 +113,6 @@ open('pen','<h2>슬라임 우리</h2><p>'+state.day+'일째 · 배치 '+V.placed
 $$('[data-place]').forEach(b=>b.onclick=()=>{const s=state.slimes.find(s=>s.id===+b.dataset.place);V.setPlaced(state,s.id,!s.placed);save();render();showPen()});$$('[data-free]').forEach(b=>b.onclick=()=>{V.release(state,+b.dataset.free);save();render();showPen()});$('#penExplore').onclick=()=>showExplore();$('#harvest').onclick=()=>{const got=V.harvest(state);save();render();showPen('<div class="status-box success">'+Object.entries(got).map(([id,n])=>mats[id].name+' '+n+'개').join(', ')+'를 거뒀어.</div>')}}
 function showCraftLevel(){const p=C.progress(state.craftLevelXp),x=B.levelXp;open('craft-level','<h2>제작 레벨</h2><div class="mastery-panel"><div class="mastery-heading"><strong>Lv. '+p.level+'</strong><span>'+p.total+(p.next===null?'':' / '+p.next)+' 경험치</span></div><div class="weapon-exp" role="progressbar" aria-label="다음 제작 레벨 경험치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(p.percent)+'"><i style="width:'+p.percent+'%"></i></div></div><div class="unlock-list">'+B.levels.map((l,i)=>{const n=i+1,list=recipes.filter(r=>C.unlockLevel(r)===n);return '<div class="'+(n<=p.level?'open':'')+(n===p.level?' now':'')+'"><b>Lv.'+n+'</b><span>'+C.unlocks(n).join(', ')+'</span><small>'+(list.length?'무구 '+list.length+'종 · 도면 '+list.filter(known).length+'개 찾음':'새 무구 준비 중')+'</small></div>'}).join('')+'</div><p class="help">도면 +'+x.blueprint+' · 제작 한 번 +'+x.craft+' · 처음 만든 무구 +'+x.firstCraft+' · 새로 딴 별 하나마다 +'+x.newStar+'. 일괄 제작은 몇 개를 만들어도 한 번으로 세. 모두 시험용 수치야.</p><div class="button-row"><button class="secondary-btn" id="toBlueprints">동굴 탐험</button><button class="gold-btn" id="closeLevel">확인</button></div>');$('#closeLevel').onclick=closeModal;$('#toBlueprints').onclick=()=>showExplore();}
 function showInventory(){open('inventory','<h2>공방 보관함</h2><p>보유 화폐 '+state.coins+'전</p><div class="subnav"><button id="iMat" class="pill selected">소재</button><button id="iWeapon" class="pill">완성 무구 ('+state.weaponStock.length+')</button></div>'+'<div class="material-list">'+matList.map(m=>'<div class="mat-option grade'+m.grade+'">'+ma(m.id,.62)+'<strong>'+m.name+'</strong><small>× '+(state.stock[m.id]||0)+'</small></div>').join('')+'</div><div class="button-row"><button class="secondary-btn" id="restock">재료 보충 (테스트)</button></div>',true);$('#iWeapon').onclick=()=>showShop();if($('#restock'))$('#restock').onclick=()=>{for(const m of matList)state.stock[m.id]+=10;save();render();showInventory();toast('모든 소재 10개 보충')};}
-function showMenu(){open('menu','<h2>환상공방</h2><p>무구 제작·탐험 프로토타입 V0.8</p><div class="menu-buttons"><button class="gold-btn" id="resume">제작 계속하기</button><button class="secondary-btn" id="menuBook">무구 도감</button><button class="secondary-btn" id="menuBlueprints">동굴 탐험</button><button class="secondary-btn" id="menuPen">슬라임 우리</button><button class="secondary-btn" id="menuInventory">보관함</button><button class="secondary-btn" id="menuShop">판매대</button><button class="secondary-btn danger" id="reset">프로토타입 초기화</button></div><p class="help">재료와 제작 기록은 브라우저에 저장돼.</p>');$('#resume').onclick=closeModal;$('#menuBook').onclick=showBook;$('#menuBlueprints').onclick=()=>showExplore();$('#menuPen').onclick=()=>showPen();$('#menuInventory').onclick=()=>showInventory();$('#menuShop').onclick=()=>showShop();$('#reset').onclick=()=>{open('reset','<h2>진행 초기화</h2><p>현재 재료와 제작 기록을 초기 상태로 되돌릴까?</p><div class="button-row"><button class="secondary-btn" id="cancelReset">취소</button><button class="gold-btn" id="confirmReset">초기화</button></div>');$('#cancelReset').onclick=showMenu;$('#confirmReset').onclick=()=>{state=defaults();selected=B.starters[0];category=-1;type='전체';draft=null;save();render();closeModal();toast('초기 상태로 돌아왔어.')}}}
-$('#forgeAction').onclick=()=>act();$('#exploreAction').onclick=()=>showExplore();$('#filter').onclick=showFilter;$('#home').onclick=$('#back').onclick=showMenu;$$('[data-tab]').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='book')showBook();else if(b.dataset.tab==='inventory')showInventory();else if(b.dataset.tab==='shop')showShop();else if(b.dataset.tab==='craft-level')showCraftLevel();else closeModal()});render();save();
+function showMenu(){open('menu','<h2>환상공방</h2><p>무구 제작·탐험 프로토타입 V'+document.body.dataset.version+'</p><div class="menu-buttons"><button class="gold-btn" id="resume">제작 계속하기</button><button class="secondary-btn" id="menuBook">무구 도감</button><button class="secondary-btn" id="menuBlueprints">동굴 탐험</button><button class="secondary-btn" id="menuPen">슬라임 우리</button><button class="secondary-btn" id="menuInventory">보관함</button><button class="secondary-btn" id="menuShop">판매대</button><button class="secondary-btn" id="menuTitle">메인 화면으로</button></div><p class="help">재료와 제작 기록은 브라우저에 저장돼.</p>');$('#resume').onclick=closeModal;$('#menuBook').onclick=showBook;$('#menuBlueprints').onclick=()=>showExplore();$('#menuPen').onclick=()=>showPen();$('#menuInventory').onclick=()=>showInventory();$('#menuShop').onclick=()=>showShop();$('#menuTitle').onclick=()=>{closeModal();Screens.show('title')}}
+function newGame(){state=defaults();selected=B.starters[0];category=-1;type='전체';draft=null;save();render()}
+$('#forgeAction').onclick=()=>act();$('#exploreAction').onclick=()=>showExplore();$('#filter').onclick=showFilter;$('#home').onclick=$('#back').onclick=showMenu;$$('[data-tab]').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='book')showBook();else if(b.dataset.tab==='inventory')showInventory();else if(b.dataset.tab==='shop')showShop();else if(b.dataset.tab==='craft-level')showCraftLevel();else closeModal()});render();

@@ -5,7 +5,7 @@ import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'..'),src=(...p)=>fs.readFileSync(path.join(root,'src',...p),'utf8');
 const load=f=>{const m={exports:{}};new Function('module',src('workshop',f))(m);return m.exports};
 const B=JSON.parse(src('data','balance.json')),M=load('mastery.js').create(B),C=load('craft-level.js').create(B);
-const game=src('workshop','game.js'),recipes=new Function('MF_BALANCE',"const B=MF_BALANCE,cats=B.categories;"+game.slice(game.indexOf('const exact='),game.indexOf('const defaults='))+'return recipes')(B);
+const recipes=JSON.parse(src('data','weapons.json')).weapons;
 const byName=n=>recipes.find(r=>r.n===n),items=r=>r.slots.map((_,i)=>'m'+i);
 const fresh=(...known)=>({stock:{m0:99,m1:99,m2:99,m3:99},known,best:{},craftCounts:{},weaponStock:[],coins:0,craftLevelXp:0});
 

@@ -5,7 +5,7 @@ import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'..'),src=(...p)=>fs.readFileSync(path.join(root,'src',...p),'utf8');
 const load=f=>{const m={exports:{}};new Function('module',src('cave',f))(m);return m.exports};
 const X=JSON.parse(src('data','exploration.json')),V=load('rules.js').create(X),Map_=load('map.js');
-const matIds=[...src('workshop','game.js').matchAll(/^\{id:'(\w+)',name:/gm)].map(m=>m[1]);
+const matIds=JSON.parse(src('data','materials.json')).materials.map(m=>m.id);
 const state=()=>({stock:Object.fromEntries(matIds.map(id=>[id,0])),coins:0,day:1,lampLevel:1,slimes:[],nextSlimeId:1});
 const run=o=>({escaped:true,bag:{},coins:0,slimes:[],actions:9,...o});
 
