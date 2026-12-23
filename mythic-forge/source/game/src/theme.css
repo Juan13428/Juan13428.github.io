@@ -1,0 +1,5 @@
+/* 공방과 미니게임이 함께 쓰는 색과 버튼. 여기를 고치면 두 화면이 같이 바뀐다. */
+:root{--ink:#54382b;--ink-soft:#7d6452;--cream:#fbf3e4;--cream-2:#f0e0c4;--rim:#fff3df;--tan:#e7d6b9;--line:#d5ba91;--wood:#79543c;--plank:linear-gradient(100deg,#b67a30f5,#b47c33f5);--gold:#efc66d;--gold-deep:#a56a19;--good:#dde5ca;--good-ink:#4f713d;--good-line:#658c53;--bad:#f1d5c5;--bad-ink:#9b4433;font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-weight:600;color:var(--ink)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:4px solid #fadc82;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.5}button:not(:disabled):active{transform:translateY(2px)}
+.gold-btn,.secondary-btn{border:2px solid #c58c38;background:linear-gradient(#f5d282,#e7ab4c);box-shadow:0 3px 0 #a97436;border-radius:13px;font-size:23px;padding:13px 24px;font-weight:800;color:#52301d}.secondary-btn{border-color:#ad9470;background:#f6e8ce;box-shadow:0 3px 0 #ac9679;font-size:20px;color:var(--ink)}

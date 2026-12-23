@@ -93,19 +93,19 @@ function drawGemScene(t,s){
  // A low, dark jeweller's pad makes the facets and the cut guides legible.
  rect(82,9,156,150,'#291f1d');rect(85,12,150,144,'#8a7458');rect(88,15,144,138,'#303d38');rect(90,17,140,134,'#25352f');
  const goal=gemGoal(s.count,s.depth),complete=s.cuts.length===s.count,idx=s.cuts.length;
- const base=game?.profileMaterial?.color,palette=base&&base!=='#8ae5c5'?[.25,.05,-.2,.12,-.35,.5,-.12,.32].map(v=>materialTone(base,v)):['#8ae5c5','#51bcad','#328f85','#65c9b4','#1f746f','#b0edd0','#4ba79a','#74cfc0'];
- poly(s.poly.map(p=>[GEM_C.x+p.x+2,GEM_C.y+p.y+3]),'#111f20');poly(s.poly.map(gemScreen),'#445f57');
+ const base=game?.profileMaterial?.color,tinted=base&&base!=='#8ae5c5',tone=(v,c)=>tinted?materialTone(base,v):c,palette=tinted?[.25,.05,-.2,.12,-.35,.5,-.12,.32].map(v=>materialTone(base,v)):['#8ae5c5','#51bcad','#328f85','#65c9b4','#1f746f','#b0edd0','#4ba79a','#74cfc0'];
+ poly(s.poly.map(p=>[GEM_C.x+p.x+2,GEM_C.y+p.y+3]),'#111f20');poly(s.poly.map(gemScreen),tone(-.62,'#445f57'));
  ctx.save();gemPath(s.poly);ctx.clip();
  for(let i=0;i<s.count;i++){
   const n=gemNormal(i,s.count),l=gemRotate(n,-Math.PI/s.count),r=gemRotate(n,Math.PI/s.count),cut=s.cuts[i],bright=cut&&cut.score>=55;
   const pts=[{x:0,y:0},gemScale(l,95),gemScale(n,106),gemScale(r,95)];
-  poly(pts.map(gemScreen),cut?(bright?palette[i%palette.length]:'#52796b'):(i%2?'#506f62':'#587165'));
-  if(cut){const a=gemScale(l,25),b=gemScale(r,25),c=gemScale(n,Math.max(24,cut.d+9));poly([a,b,c].map(gemScreen),bright?'#b2ecd1':'#709081');if(cut.valid)gemFacetLine(cut.n,cut.d-.65,cut.perfect?'#e4ffe0':'#bad6bc',1.5);}
-  else{for(let j=0;j<6;j++){const q=gemScale(n,35+j*5),a=gemRotate(q,(j%3-1)*.20),[x,y]=gemScreen(a);rect(x,y,2+j%3,1+(j%2),'#798d7a');}}
+  poly(pts.map(gemScreen),cut?(bright?palette[i%palette.length]:tone(-.45,'#52796b')):(i%2?tone(-.56,'#506f62'):tone(-.5,'#587165')));
+  if(cut){const a=gemScale(l,25),b=gemScale(r,25),c=gemScale(n,Math.max(24,cut.d+9));poly([a,b,c].map(gemScreen),bright?tone(.45,'#b2ecd1'):tone(-.25,'#709081'));if(cut.valid)gemFacetLine(cut.n,cut.d-.65,cut.perfect?'#e4ffe0':'#bad6bc',1.5);}
+  else{for(let j=0;j<6;j++){const q=gemScale(n,35+j*5),a=gemRotate(q,(j%3-1)*.20),[x,y]=gemScreen(a);rect(x,y,2+j%3,1+(j%2),tone(-.3,'#798d7a'));}}
   gemLine({x:0,y:0},gemScale(l,100),'#223e36',1);
  }
  const table=Array.from({length:s.count},(_,i)=>gemScale(gemNormal(i,s.count),23/Math.cos(Math.PI/s.count))).map((p)=>gemRotate(p,Math.PI/s.count));
- poly(table.map(gemScreen),complete?'#79d4b6':'#779486');gemOutline(table,complete?'#d5ffe1':'#9db7a2',1.4);if(complete){poly([table[0],table[1],{x:0,y:0},table.at(-1)].map(gemScreen),'#b5ead2');}
+ poly(table.map(gemScreen),complete?tone(.1,'#79d4b6'):tone(-.3,'#779486'));gemOutline(table,complete?'#d5ffe1':'#9db7a2',1.4);if(complete){poly([table[0],table[1],{x:0,y:0},table.at(-1)].map(gemScreen),tone(.5,'#b5ead2'));}
  ctx.restore();gemOutline(s.poly,'#102821',2);
  if(!complete)gemOutline(goal,'#d2e5a58a',1,[3,3]);
  // The active cut has a dashed target line and a projected line during dragging.
@@ -120,7 +120,7 @@ function drawGemScene(t,s){
  }
  const age=t-s.impactAt;if(s.lastCut&&age>=0&&age<.55){const c=s.lastCut,n=gemNormal(c.i,s.count),p=gemScale(n,GEM_RADIUS-s.depth),[x,y]=gemScreen(p),f=age/.55;
   ctx.save();ctx.globalAlpha=1-f;for(let j=0;j<13;j++){const a=j*2.399,dist=4+f*25;rect(x+Math.cos(a)*dist,y+Math.sin(a)*dist,j%2?1:2,2,c.perfect?'#efffba':'#d7e9da')}ctx.restore();}
- castText(44,48,'비취 원석','#e6d1a6',9);castText(44,60,s.cuts.length+' / '+s.count+'면','#a8e8b6',10);
- castText(276,45,'목표','#e6d1a6',9);const mini=goal.map(p=>({x:276-GEM_C.x+p.x*.27,y:75-GEM_C.y+p.y*.27}));poly(mini.map(gemScreen),'#4c9d87');gemOutline(mini,'#b4efce',1);castText(276,100,s.count+'면','#b8e7c4',9);
+ castText(44,48,game?.profileMaterial?.name||'비취 원석','#e6d1a6',9);castText(44,60,s.cuts.length+' / '+s.count+'면','#a8e8b6',10);
+ castText(276,45,'목표','#e6d1a6',9);const mini=goal.map(p=>({x:276-GEM_C.x+p.x*.27,y:75-GEM_C.y+p.y*.27}));poly(mini.map(gemScreen),tone(-.1,'#4c9d87'));gemOutline(mini,'#b4efce',1);castText(276,100,s.count+'면','#b8e7c4',9);
  castText(160,169,complete?'보석 세공 완료':'금빛 점에서 초록점으로','#f5d5a4',9);
 }

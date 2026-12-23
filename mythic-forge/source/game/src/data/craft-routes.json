@@ -1,15 +1,140 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "status": "PROTOTYPE",
-  "note": "무구별 제작 공정 순서. 공정 목록과 가중치는 OPEN-09(미결정)이라 임시값이다. params에 값을 넣으면 해당 공정의 기본 수치만 덮어쓴다.",
+  "note": "무구별 제작 공정 순서. 공정 목록과 가중치는 OPEN-09(미결정)이라 임시값이다. part는 화면에 보여 줄 만드는 부분, params는 해당 공정의 기본 수치만 덮어쓴다.",
   "routes": {
+    "0": {
+      "recipeKey": "iron_dagger",
+      "steps": [
+        {"processId":"heating","name":"가열","materialId":"iron","shapeId":"billet","part":"칼날","weight":1,"params":{}},
+        {"processId":"forging","name":"단조","materialId":"iron","shapeId":"dagger_form","part":"칼날","weight":1,"params":{}},
+        {"processId":"sharpening","name":"연마","materialId":"iron","shapeId":"dagger_edge","part":"칼날","weight":1,"params":{}}
+      ]
+    },
     "1": {
       "recipeKey": "cheonggang_sword",
       "steps": [
-        { "processId": "heating", "name": "가열", "materialId": "steel", "shapeId": "billet", "weight": 1, "params": {} },
-        { "processId": "forging", "name": "단조", "materialId": "steel", "shapeId": "sword_form", "weight": 1, "params": {} },
-        { "processId": "quenching", "name": "담금질", "materialId": "steel", "shapeId": "sword_quench", "weight": 1, "params": {} },
-        { "processId": "sharpening", "name": "연마", "materialId": "steel", "shapeId": "sword_edge", "weight": 1, "params": {} }
+        {"processId":"heating","name":"가열","materialId":"steel","shapeId":"billet","part":"검날","weight":1,"params":{}},
+        {"processId":"forging","name":"단조","materialId":"steel","shapeId":"sword_form","part":"검날","weight":1,"params":{}},
+        {"processId":"quenching","name":"담금질","materialId":"steel","shapeId":"sword_quench","part":"검날","weight":1,"params":{}},
+        {"processId":"sharpening","name":"연마","materialId":"steel","shapeId":"sword_edge","part":"검날","weight":1,"params":{}}
+      ]
+    },
+    "2": {
+      "recipeKey": "iron_greatsword",
+      "steps": [
+        {"processId":"heating","name":"가열","materialId":"iron","shapeId":"wide_billet","part":"대검 날","weight":1,"params":{}},
+        {"processId":"forging","name":"단조","materialId":"iron","shapeId":"greatsword_form","part":"대검 날","weight":1,"params":{}},
+        {"processId":"grinding","name":"그라인더","materialId":"iron","shapeId":"five_zones","part":"대검 날","weight":1,"params":{}}
+      ]
+    },
+    "3": {
+      "recipeKey": "bamboo_bow",
+      "steps": [
+        {"processId":"sawing","name":"톱질","materialId":"bamboo","shapeId":"bow_cut","part":"활대","weight":1,"params":{}},
+        {"processId":"tanning","name":"무두질","materialId":"leather","shapeId":"small_hide","part":"손잡이 가죽","weight":1,"params":{}}
+      ]
+    },
+    "4": {
+      "recipeKey": "bronze_hammer",
+      "steps": [
+        {"processId":"casting","name":"주조","materialId":"bronze","shapeId":"hammer_molds","part":"망치 머리","weight":1,"params":{}},
+        {"processId":"sawing","name":"톱질","materialId":"wood","shapeId":"straight_cut","part":"자루","weight":1,"params":{}}
+      ]
+    },
+    "5": {
+      "recipeKey": "silver_spear",
+      "steps": [
+        {"processId":"sawing","name":"톱질","materialId":"wood","shapeId":"straight_cut","part":"창대","weight":1,"params":{}},
+        {"processId":"heating","name":"가열","materialId":"mithril","shapeId":"billet","part":"창날","weight":1,"params":{}},
+        {"processId":"forging","name":"단조","materialId":"mithril","shapeId":"spear_form","part":"창날","weight":1,"params":{}},
+        {"processId":"sharpening","name":"연마","materialId":"mithril","shapeId":"dagger_edge","part":"창날","weight":1,"params":{}}
+      ]
+    },
+    "6": {
+      "recipeKey": "wind_fan",
+      "steps": [
+        {"processId":"sawing","name":"톱질","materialId":"spiritwood","shapeId":"fan_cut","part":"부챗살","weight":1,"params":{}},
+        {"processId":"tanning","name":"무두질","materialId":"leather","shapeId":"small_hide","part":"부채 면","weight":1,"params":{}},
+        {"processId":"gemcutting","name":"보석 세공","materialId":"jade","shapeId":"round_gem","part":"장식 옥","weight":1,"params":{}}
+      ]
+    },
+    "7": {
+      "recipeKey": "jade_staff",
+      "steps": [
+        {"processId":"sawing","name":"톱질","materialId":"spiritwood","shapeId":"staff_cut","part":"지팡이","weight":1,"params":{}},
+        {"processId":"gemcutting","name":"보석 세공","materialId":"jade","shapeId":"rough_gem","part":"법장 머리","weight":1,"params":{}}
+      ]
+    },
+    "8": {
+      "recipeKey": "mountain_hammer",
+      "steps": [
+        {"processId":"casting","name":"주조","materialId":"mithril","shapeId":"hammer_molds","part":"망치 머리","weight":1,"params":{"moldCount":3}},
+        {"processId":"grinding","name":"그라인더","materialId":"mithril","shapeId":"three_zones","part":"망치 머리","weight":1,"params":{}},
+        {"processId":"sawing","name":"톱질","materialId":"wood","shapeId":"straight_cut","part":"자루","weight":1,"params":{}}
+      ]
+    },
+    "9": {
+      "recipeKey": "dragonfang_greatsword",
+      "steps": [
+        {"processId":"heating","name":"가열","materialId":"meteor","shapeId":"wide_billet","part":"대검 날","weight":1,"params":{}},
+        {"processId":"forging","name":"단조","materialId":"meteor","shapeId":"greatsword_form","part":"대검 날","weight":1,"params":{}},
+        {"processId":"quenching","name":"담금질","materialId":"meteor","shapeId":"sword_quench","part":"대검 날","weight":1,"params":{}},
+        {"processId":"grinding","name":"그라인더","materialId":"fang","shapeId":"fang_zones","part":"용아 칼등","weight":1,"params":{}},
+        {"processId":"tanning","name":"무두질","materialId":"dragonleather","shapeId":"hide","part":"손잡이 가죽","weight":1,"params":{}},
+        {"processId":"gemcutting","name":"보석 세공","materialId":"core","shapeId":"rough_gem","part":"드래곤 코어","weight":1,"params":{}}
+      ]
+    },
+    "10": {
+      "recipeKey": "flame_staff",
+      "steps": [
+        {"processId":"sawing","name":"톱질","materialId":"spiritwood","shapeId":"staff_cut","part":"지팡이","weight":1,"params":{}},
+        {"processId":"gemcutting","name":"보석 세공","materialId":"flame","shapeId":"rough_gem","part":"법장 머리","weight":1,"params":{}}
+      ]
+    },
+    "11": {
+      "recipeKey": "frost_wheel",
+      "steps": [
+        {"processId":"casting","name":"주조","materialId":"mithril","shapeId":"wheel_molds","part":"바퀴","weight":1,"params":{}},
+        {"processId":"grinding","name":"그라인더","materialId":"mithril","shapeId":"five_zones","part":"바퀴 테","weight":1,"params":{}},
+        {"processId":"gemcutting","name":"보석 세공","materialId":"ice","shapeId":"rough_gem","part":"중심 결정","weight":1,"params":{}}
+      ]
+    },
+    "12": {
+      "recipeKey": "moonshadow_blade",
+      "steps": [
+        {"processId":"heating","name":"가열","materialId":"steel","shapeId":"billet","part":"칼날","weight":1,"params":{}},
+        {"processId":"forging","name":"단조","materialId":"steel","shapeId":"curved_blade_form","part":"칼날","weight":1,"params":{"hitCount":9}},
+        {"processId":"quenching","name":"담금질","materialId":"steel","shapeId":"sword_quench","part":"칼날","weight":1,"params":{"coolRate":42}},
+        {"processId":"sharpening","name":"연마","materialId":"steel","shapeId":"sword_edge","part":"칼날","weight":1,"params":{}}
+      ]
+    },
+    "13": {
+      "recipeKey": "skyfall_sword",
+      "steps": [
+        {"processId":"heating","name":"가열","materialId":"meteor","shapeId":"billet","part":"검날","weight":1,"params":{}},
+        {"processId":"forging","name":"단조","materialId":"meteor","shapeId":"sword_form","part":"검날","weight":1,"params":{}},
+        {"processId":"quenching","name":"담금질","materialId":"meteor","shapeId":"sword_quench","part":"검날","weight":1,"params":{}},
+        {"processId":"sharpening","name":"연마","materialId":"meteor","shapeId":"sword_edge","part":"검날","weight":1,"params":{}},
+        {"processId":"gemcutting","name":"보석 세공","materialId":"jade","shapeId":"round_gem","part":"검자루 옥","weight":1,"params":{}}
+      ]
+    },
+    "14": {
+      "recipeKey": "dragonscale_sword",
+      "steps": [
+        {"processId":"heating","name":"가열","materialId":"mithril","shapeId":"billet","part":"검날","weight":1,"params":{}},
+        {"processId":"forging","name":"단조","materialId":"mithril","shapeId":"sword_form","part":"검날","weight":1,"params":{}},
+        {"processId":"quenching","name":"담금질","materialId":"mithril","shapeId":"sword_quench","part":"검날","weight":1,"params":{}},
+        {"processId":"sharpening","name":"연마","materialId":"mithril","shapeId":"sword_edge","part":"검날","weight":1,"params":{}},
+        {"processId":"tanning","name":"무두질","materialId":"dragonleather","shapeId":"hide","part":"용린 손잡이","weight":1,"params":{}}
+      ]
+    },
+    "15": {
+      "recipeKey": "dragonscale_staff",
+      "steps": [
+        {"processId":"sawing","name":"톱질","materialId":"spiritwood","shapeId":"staff_cut","part":"봉","weight":1,"params":{}},
+        {"processId":"grinding","name":"그라인더","materialId":"fang","shapeId":"fang_zones","part":"봉 끝","weight":1,"params":{}},
+        {"processId":"gemcutting","name":"보석 세공","materialId":"core","shapeId":"rough_gem","part":"드래곤 코어","weight":1,"params":{}}
       ]
     }
   }

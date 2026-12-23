@@ -14,6 +14,18 @@ const fresh=(...known)=>({stock:{m0:99,m1:99,m2:99,m3:99},known,best:{},craftCou
   for(const r of recipes){assert.ok(M.grade(r.id),r.n);assert.ok(B.categories[r.cat]);assert.ok(C.unlockLevel(r)>=1,r.n)}
   for(const g of Object.values(B.grades)){assert.equal(g.cuts.length,g.maxStars);assert.deepEqual(g.cuts,[...g.cuts].sort((a,b)=>a-b))}
 }
+{ // 제작 공정: 16종 모두 미니게임이 있고, 재료·형태·수치가 공정과 맞는다
+  const json=f=>JSON.parse(src(...f)),cat=json(['minigames','catalog.json']),extra=json(['data','process-materials.json']),routes=json(['data','craft-routes.json']).routes;
+  cat.materials.push(...extra.materials);cat.shapes.push(...extra.shapes);
+  const D=new Function('FORGE_CATALOG',src('minigames','data.js')+';return ForgeData')(cat);
+  extra.materials.forEach(D.validateMaterial);extra.shapes.forEach(D.validateShape);
+  const used=new Set();
+  for(const r of recipes){const steps=routes[r.id]?.steps;assert.ok(steps?.length>=2,r.n);
+    assert.equal(new Set(steps.map(s=>s.processId)).size,steps.length,r.n+': 같은 공정 반복');
+    for(const s of steps){used.add(s.processId);D.resolve(s.processId,s.materialId,s.shapeId,s.params);assert.equal(s.name,cat.processes[s.processId].name);
+      assert.ok(r.slots.some(x=>x.id?x.id===s.materialId:['mithril','meteor'].includes(s.materialId)),r.n+': 쓰지 않는 재료 '+s.materialId)}}
+  assert.equal(used.size,9);assert.equal(routes[byName('용아대검').id].steps.length,6);
+}
 { // 해금표: 레벨마다 처음 나오는 무구 (CL-07)
   const at=n=>recipes.filter(r=>C.unlockLevel(r)===n).map(r=>r.n);
   assert.deepEqual([1,2,3,4,5,6,7,8].map(at),[['철단검','청강검','철대검','대나무 활','청동 망치'],['은빛 창','바람 부채','옥빛 법장','진산추'],['월영도'],['화령 법장','한빙 법륜'],['천외검'],['용린검','용린봉'],['용아대검'],[]]);

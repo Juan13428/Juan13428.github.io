@@ -83,7 +83,7 @@ const GAME={
    if(!active)return;this.stopPour(true);state.judged=true;
    const count=state.molds.filter(m=>castInBand(this,m)).length,total=state.molds.length,success=count===total,scores=state.molds.map(m=>castScore(this,m)),avg=Math.round(mean(scores));
    const metrics={success:success?'성공':'실패',correctMolds:count+' / '+total,totalMolds:total,average:avg};
-   for(const m of state.molds){const b=castBand(this,m);metrics[m.id]=castPct(m)+'% / '+b.low+'–'+b.high+'% · '+castStatus(this,m);}
+   for(const m of state.molds){const b=castBand(this,m);this.labels[m.id]=m.name;metrics[m.id]=castPct(m)+'% / '+b.low+'–'+b.high+'% · '+castStatus(this,m);}
    finish(avg,metrics);
    $('#resultTitle').textContent=success?'주조 성공':'주조 실패';status(success?'주조 성공':'주조 실패',count+' / '+total+'개 주형 적정');
    say(success?'모든 주형을 적정량으로 채웠어!':'모든 주형이 적정량이어야 성공해. '+count+' / '+total+'개 성공.');

@@ -6,7 +6,7 @@ const SUCCESS_STYLES={
  sawing:{title:'재단',color:'#cfad77',light:'#f9e4b5',detail:'목재 형태 완성',notes:[440,587,740],wave:'triangle'},
  tanning:{title:'무두질',color:'#b4d49a',light:'#f7e6b6',detail:'가죽 표면 정리 완료',notes:[392,494,587],wave:'sine'},
  sharpening:{title:'연마',color:'#a9dce9',light:'#f5ffff',detail:'두 눈금 모두 적정',notes:[659,988,1319],wave:'sine'},
- grinding:{title:'그라인더',color:'#e4b38c',light:'#fff3c4',detail:'다섯 구간 정밀 가공 완료',notes:[440,659,880],wave:'triangle'},
+ grinding:{title:'그라인더',color:'#e4b38c',light:'#fff3c4',detail:'모든 구간 정밀 가공 완료',notes:[440,659,880],wave:'triangle'},
  quenching:{title:'담금질',color:'#8cd9e1',light:'#e6ffff',detail:'적정 냉각 구간 도달',notes:[392,587,784],wave:'sine'},
  gemcutting:{title:'보석 세공',color:'#9de8c7',light:'#f2ffda',detail:'보석의 면 가공 완료',notes:[659,880,1175],wave:'sine'}
 };

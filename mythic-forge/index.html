@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#543323"><title>환상공방 · 무구 제작</title><meta name="claude:search" content="대장간에서 무구를 만들어 파는 게임 환상공방(Mythic Forge)의 V0.5 프로토타입. 무구를 직접 만들어 별을 따고, 제작 레벨을 올려 더 높은 등급의 도면을 연다. 벚꽃이 핀 동양풍 공방 화면."><link rel="stylesheet" href="style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#543323"><title>환상공방 · 무구 제작</title><meta name="claude:search" content="대장간에서 무구를 만들어 파는 게임 환상공방(Mythic Forge)의 V0.6 프로토타입. 무구마다 다른 미니게임으로 직접 만들어 별을 따고, 제작 레벨을 올려 더 높은 등급의 도면을 연다. 벚꽃이 핀 동양풍 공방 화면."><link rel="stylesheet" href="style.css"></head>
 <body>
 <div id="viewport"><main id="game" aria-label="환상공방 무구 제작">
 <div class="scene"></div><div class="shade"></div>
@@ -11,8 +11,8 @@
 <button class="forge-action" id="forgeAction"><span class="action-symbol">⚒</span><span id="actionLabel">무구 제작</span></button>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="modal" class="modal" hidden><div class="scrim"></div><section id="dialog" class="dialog" role="dialog" aria-modal="true" aria-label="제작 설정"></section></div>
+<section id="craftFlow" class="craft-flow" hidden role="dialog" aria-modal="true" aria-labelledby="flowTitle"><header><span id="flowArt" class="flow-art"></span><strong id="flowTitle"></strong><ol id="flowSteps"></ol></header><button class="back" id="flowQuit" title="제작 그만두기" aria-label="제작 그만두기">↩</button><div id="flowBody"></div><footer id="flowFoot"></footer></section>
 </main></div>
-<div id="craftFlow" class="craft-flow" hidden role="dialog" aria-modal="true" aria-labelledby="flowTitle"><header><strong id="flowTitle"></strong><ol id="flowSteps"></ol></header><div id="flowBody"></div><footer id="flowFoot"></footer></div>
 <script src="balance.js"></script>
 <script src="mastery.js"></script>
 <script src="craft-level.js"></script>
