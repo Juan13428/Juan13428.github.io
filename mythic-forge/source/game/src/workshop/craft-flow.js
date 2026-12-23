@@ -1,8 +1,10 @@
-/* V0.4: 무구별 공정 순서대로 미니게임을 띄우고 점수를 모은다. 재료 차감과 보상은 game.js가 처리한다. */
+/* 무구별 공정 순서대로 미니게임을 띄우고 점수를 모은다. 재료 차감과 보상은 game.js가 처리한다. */
 const CraftFlow=(()=>{
   'use strict';
   const el=id=>document.getElementById(id);
-  const TUNING_KEY='mythic-forge-process-tuning-v04';
+  const TUNING_KEY='mythic-forge-process-tuning-v06';
+  // 조절한 수치는 공정, 재료, 형태가 같을 때만 다시 쓴다.
+  const tuneId=s=>[s.processId,s.materialId,s.shapeId].join('|');
   let run=null,serial=0,lockTimer=0;
   const readTuning=()=>{try{return JSON.parse(localStorage.getItem(TUNING_KEY)||'{}')||{}}catch{return {}}};
   let tuning=readTuning();
@@ -13,12 +15,11 @@ const CraftFlow=(()=>{
   function footer(html){clearTimeout(lockTimer);el('flowFoot').innerHTML=html}
   function idle(){
     const s=run.steps[run.index];
-    footer('<p>공정 '+(run.index+1)+' / '+run.steps.length+' · '+s.name+(run.scores.length?' · 지금까지 평균 '+average(run.scores)+'점':'')+'</p><button class="flow-quit" id="flowQuit">제작 그만두기</button>');
-    el('flowQuit').onclick=askQuit;
+    footer('<p>공정 '+(run.index+1)+' / '+run.steps.length+' · '+s.name+(run.scores.length?'<br>지금까지 평균 <strong>'+average(run.scores)+'점</strong>':'')+'</p>');
   }
   function askQuit(){
     if(!run)return;
-    footer('<p>그만두면 지금까지의 공정 점수는 사라지고, 재료는 그대로 남아.</p><button class="flow-quit" id="flowStop">그만두기</button><button class="flow-next" id="flowStay">계속 만들기</button>');
+    footer('<p>그만두면 공정 점수는 사라지고, 재료는 그대로 남아.</p><button class="secondary-btn" id="flowStop">그만두기</button><button class="gold-btn" id="flowStay">계속 만들기</button>');
     el('flowStay').onclick=()=>run.scores.length>run.index?judged():idle();
     el('flowStop').onclick=()=>{const quit=run.onQuit;close();quit()};
     el('flowStay').focus();
@@ -36,8 +37,7 @@ const CraftFlow=(()=>{
   }
   function judged(){
     const last=run.index===run.steps.length-1,s=run.steps[run.index],score=run.scores[run.index].score;
-    footer('<p><strong>'+s.name+' '+score+'점</strong> · 평균 '+average(run.scores)+'점'+(run.tuned?' · 테스트 수치 적용':'')+'</p><button class="flow-quit" id="flowQuit">제작 그만두기</button><button class="flow-next" id="flowNext" disabled>'+(last?run.name+' 완성하기':'다음 공정 · '+run.steps[run.index+1].name)+'</button>');
-    el('flowQuit').onclick=askQuit;
+    footer('<p><strong>'+s.name+' '+score+'점</strong> · 평균 '+average(run.scores)+'점'+(run.tuned?'<br>테스트 수치 적용':'')+'</p><button class="gold-btn" id="flowNext" disabled>'+(last?'완성하기':'다음 · '+run.steps[run.index+1].name)+'</button>');
     const next=el('flowNext');
     next.onclick=()=>{if(last){const {onComplete,scores,tuned}=run;close();onComplete(average(scores),scores,tuned)}else{run.index++;load()}};
     // 스페이스 연타가 다음 단계로 새지 않게 잠깐 잠근다.
@@ -47,9 +47,10 @@ const CraftFlow=(()=>{
     const m=e.data;
     if(!run||e.source!==run.frame?.contentWindow||m?.source!=='mythicforge-process')return;
     const s=run.steps[run.index];
-    if(m.type==='ready'){run.frame.contentWindow.postMessage({source:'mythicforge-workshop',type:'init',token:run.token,recipeKey:run.recipeKey,step:s,tuning:tuning[s.processId]||{}},'*');run.frame.focus();return}
+    if(m.type==='ready'){run.frame.contentWindow.postMessage({source:'mythicforge-workshop',type:'init',token:run.token,recipeKey:run.recipeKey,step:s,tuning:tuning[tuneId(s)]||{}},'*');run.frame.focus();return}
     if(m.token!==run.token)return;
-    if(m.type==='tuning'){tuning={...tuning,[s.processId]:m.params};try{localStorage.setItem(TUNING_KEY,JSON.stringify(tuning))}catch{}return}
+    if(m.type==='quit'){askQuit();return}
+    if(m.type==='tuning'){tuning={...tuning,[tuneId(s)]:m.params};try{localStorage.setItem(TUNING_KEY,JSON.stringify(tuning))}catch{}return}
     if(m.type==='result'&&run.scores.length===run.index){
       const r=m.result;
       if(r?.processId!==s.processId||r.status!=='completed'||!Number.isFinite(r.rawScore))return;
@@ -58,10 +59,11 @@ const CraftFlow=(()=>{
     }
   });
   addEventListener('keydown',e=>{if(run&&e.key==='Escape'){e.preventDefault();askQuit()}});
-  function close(){clearTimeout(lockTimer);run=null;el('flowBody').replaceChildren();el('craftFlow').hidden=true}
-  function start({name,route,onComplete,onQuit}){
+  function close(){clearTimeout(lockTimer);run=null;el('flowBody').replaceChildren();el('craftFlow').hidden=true;el('game').classList.remove('crafting')}
+  el('flowQuit').onclick=askQuit;
+  function start({name,art,route,onComplete,onQuit}){
     run={name,recipeKey:route.recipeKey,steps:route.steps,index:0,scores:[],tuned:false,onComplete,onQuit};
-    el('flowTitle').textContent=name+' 제작';el('craftFlow').hidden=false;load();
+    el('flowTitle').textContent=name;el('flowArt').innerHTML=art;el('craftFlow').hidden=false;el('game').classList.add('crafting');load();
   }
   return {start,average,get active(){return !!run}};
 })();

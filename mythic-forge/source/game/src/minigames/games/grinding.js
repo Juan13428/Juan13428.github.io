@@ -15,7 +15,7 @@ function grindStep(s,g,dt){
 const GAME={
  id:'grinding',material:'rough-blank',materialName:'거친 무구 표면',tool:'grinder',manualFinish:true,
  wearRate:38,heatRate:24,coolRate:32,heatLimit:80,targetLow:70,targetHigh:84,falloff:40,damagePenalty:20,
- intro:'회전 연삭기로 다섯 가공 구간을 고르게 정리하자.',
+ intro:'회전 연삭기로 모든 가공 구간을 고르게 정리하자.',
  guide:'작업물 위에 마우스를 올리면 연삭기가 따라와. 좌클릭을 누르면 해당 구간이 깎이고 열이 올라가. 손을 떼면 냉각돼. 각 구간의 가공량을 초록 범위에 맞추되 과열과 과다 가공을 피한 뒤 작업 종료를 눌러.',
  ready:'작업물 위에서 클릭을 누르고 구간별로 표면을 가공해.',
  labels:{zones:'적정 가공 구간',average:'평균 가공량',heat:'최고 열 지수',overheat:'과열 시간(초)',work:'가공 시간(초)',success:'공정 판정',zone1:'1구간',zone2:'2구간',zone3:'3구간',zone4:'4구간',zone5:'5구간'},
@@ -54,13 +54,13 @@ function drawGrindScene(t,s){
  rect(46,35,228,102,'#302b28');rect(49,38,222,96,'#646762');rect(51,40,218,92,'#3a403f');for(const x of [54,265])for(const y of [43,128])circleScreen(x,y,2,'#c5b49a','#292521',1);
  castText(160,29,'회전 연삭기 · 표면 가공','#f2d2a4',9);
  // Each material segment has a visible excess thickness; the green band is the intended contour.
- const base=73,edge=109,scale=.30;
+ const base=73,edge=109,scale=.30,mat=game?.profileMaterial?.color,tone=mat&&mat!=='#a2aaa3'?mat:'#a2b0ad';
  poly([[38,83],[57,83],[57,98],[38,98],[33,94],[33,87]],'#728187');rect(35,86,19,3,'#c2c9c0');
  for(let i=0;i<GRIND_N;i++){
   const x=z.x+i*w,v=s.values[i],target=grindInBand(v,game),bad=v>game.targetHigh,top=base+(v-75)*scale;
   rect(x,55,w,68,selected===i?'#5b5350':'#434846');
   rect(x+2,edge-26, w-4,26,'#6a7c80');
-  poly([[x+1,edge],[x+1,top],[x+w*.25,top-2],[x+w*.52,top+1],[x+w*.76,top-1],[x+w-1,top],[x+w-1,edge]],target?'#b9cbc0':bad?'#8f7a6e':'#a2b0ad');
+  poly([[x+1,edge],[x+1,top],[x+w*.25,top-2],[x+w*.52,top+1],[x+w*.76,top-1],[x+w-1,top],[x+w-1,edge]],target?'#b9cbc0':bad?'#8f7a6e':tone);
   rect(x+2,base+(game.targetLow-75)*scale,w-4,Math.max(2,(game.targetHigh-game.targetLow)*scale),'#83bb8077');
   rect(x+2,base+(game.targetLow-75)*scale,w-4,1,'#b6e49d');rect(x+2,edge-4,w-4,2,'#d1d9d1');
   if(bad)rect(x+3,edge-2,w-6,2,'#e18c65');
