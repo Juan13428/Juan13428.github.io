@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#543323"><title>환상공방 · 무구 제작</title><meta name="claude:search" content="대장간에서 무구를 만들어 파는 게임 환상공방(Mythic Forge)의 V0.6 프로토타입. 무구마다 다른 미니게임으로 직접 만들어 별을 따고, 제작 레벨을 올려 더 높은 등급의 도면을 연다. 벚꽃이 핀 동양풍 공방 화면."><link rel="stylesheet" href="style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#543323"><title>환상공방 · 무구 제작</title><meta name="claude:search" content="대장간에서 무구를 만들어 파는 게임 환상공방(Mythic Forge)의 V0.7 프로토타입. 수직 동굴에서 재료와 도면을 찾고 슬라임을 생포한다. 무구마다 다른 미니게임으로 직접 만들어 별을 따고, 제작 레벨을 올려 더 높은 등급의 도면을 연다. 벚꽃이 핀 동양풍 공방 화면."><link rel="stylesheet" href="style.css"></head>
 <body>
 <div id="viewport"><main id="game" aria-label="환상공방 무구 제작">
 <div class="scene"></div><div class="shade"></div>
@@ -8,15 +8,35 @@
 <section class="catalog" aria-label="무구 도감"><div class="cards" id="cards"></div><button class="filter" id="filter"><span class="round-icon">↔</span> 무구 필터 <span id="filterText"></span></button></section>
 <section id="detail" class="detail" aria-label="선택 무구 정보"></section>
 <aside class="material-rail" aria-label="제작 재료 선택" id="rail"></aside>
+<div class="pen" id="pen"></div>
+<button class="forge-action explore-action" id="exploreAction"><span class="action-symbol">⛏</span><span>동굴 탐험</span></button>
 <button class="forge-action" id="forgeAction"><span class="action-symbol">⚒</span><span id="actionLabel">무구 제작</span></button>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="modal" class="modal" hidden><div class="scrim"></div><section id="dialog" class="dialog" role="dialog" aria-modal="true" aria-label="제작 설정"></section></div>
 <section id="craftFlow" class="craft-flow" hidden role="dialog" aria-modal="true" aria-labelledby="flowTitle"><header><span id="flowArt" class="flow-art"></span><strong id="flowTitle"></strong><ol id="flowSteps"></ol></header><button class="back" id="flowQuit" title="제작 그만두기" aria-label="제작 그만두기">↩</button><div id="flowBody"></div><footer id="flowFoot"></footer></section>
+<section id="cave" class="cave" hidden aria-label="수직 동굴 탐험"><div class="cave-stage">
+<canvas id="caveCanvas" tabindex="0" aria-label="동굴 화면. 키보드와 마우스로 움직여."></canvas>
+<div id="caveFloats" aria-hidden="true"></div>
+<div id="cavePrompt" class="cave-prompt" hidden><kbd>F</kbd><span id="cavePromptText"></span><i id="cavePromptBar"></i></div>
+<div id="caveGauges" class="cave-gauges"><strong id="cavePlace"></strong><div class="gauge curse"><span>저주 <em id="caveTrend"></em></span><b><i id="caveCurse"></i></b></div><div class="gauge oil"><span>기름</span><b><i id="caveOil"></i></b></div><small><kbd>Q</kbd><span id="caveLampState"></span> <kbd>R</kbd>점액으로 기름 채우기</small></div>
+<ul id="caveTools" class="cave-tools"></ul>
+<div class="cave-depth" aria-hidden="true"><i id="caveDepthDot"></i></div>
+<ul id="caveBag" class="cave-bag" aria-label="가방"></ul>
+<p class="cave-keys"><kbd>A</kbd><kbd>D</kbd>이동 <kbd>Space</kbd>점프 <kbd>W</kbd><kbd>S</kbd>사다리·내려가기 <kbd>F</kbd>채집·열기 <kbd>좌클릭</kbd>공격 <kbd>우클릭</kbd>누른 채 조준, 좌클릭 발사</p>
+<button id="caveMenu" class="cave-menu" aria-label="잠깐 멈추기">Ⅱ</button>
+<div id="caveBanner" class="cave-banner" role="status"></div>
+<div id="cavePause" class="cave-pause" hidden><section><h2>잠깐 멈춤</h2><p>입구의 밧줄이나 맨 아래 바람길까지 가면 전부 가지고 나갈 수 있어. 여기서 포기하면 재료 절반을 잃어.</p><button class="gold-btn" id="caveResume">계속 탐험하기</button><button class="secondary-btn" id="caveGiveUp">포기하고 돌아가기</button></section></div>
+</div></section>
 </main></div>
 <script src="balance.js"></script>
 <script src="mastery.js"></script>
 <script src="craft-level.js"></script>
 <script src="craft-routes.js"></script>
 <script src="craft-flow.js"></script>
+<script src="exploration.js"></script>
+<script src="cave-rules.js"></script>
+<script src="cave-map.js"></script>
+<script src="cave-art.js"></script>
+<script src="cave.js"></script>
 <script src="game.js"></script>
 </body></html>

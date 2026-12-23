@@ -16,7 +16,6 @@
     const unlockLevel=recipe=>1+Math.max(B.levels.findIndex(l=>l.grades.includes(B.weaponGrades[recipe.id])),B.levels.findIndex(l=>l.categories.includes(recipe.cat)));
     const opened=(state,recipe)=>progress(state.craftLevelXp).level>=unlockLevel(recipe);
     const unlocks=level=>{const l=B.levels[level-1];return l?[...l.grades.map(g=>B.grades[g].name+' 등급'),...l.categories.map(c=>B.categories[c])]:[]};
-    const blueprintCost=recipe=>B.blueprintCost.base+B.grades[B.weaponGrades[recipe.id]].tier*B.blueprintCost.perTier;
     function gain(state,amount){
       const before=progress(state.craftLevelXp).level;
       state.craftLevelXp+=amount;
@@ -28,16 +27,13 @@
       const x=B.levelXp;
       return gain(state,x.craft+(result.mode==='direct'?(result.first?x.firstCraft:0)+(result.best-result.prev)*x.newStar:0));
     }
-    /* 탐험이 생기기 전까지 쓰는 임시 방법: 열린 무구의 도면을 돈으로 얻는다. */
-    function buyBlueprint(state,recipe){
-      const cost=blueprintCost(recipe);
-      if(state.known.includes(recipe.id))return {ok:false,error:'이미 가진 도면이야.'};
-      if(!opened(state,recipe))return {ok:false,error:'제작 레벨 '+unlockLevel(recipe)+'에 열리는 무구야.'};
-      if(state.coins<cost)return {ok:false,error:'돈이 부족해.'};
-      state.coins-=cost;state.known.push(recipe.id);
-      return {ok:true,cost,level:gain(state,B.levelXp.blueprint)};
+    /* 도면은 탐험에서만 얻는다. 열린 등급의 도면만 나온다 (R-01, R-09). */
+    const findable=(state,recipes)=>recipes.filter(r=>!state.known.includes(r.id)&&opened(state,r));
+    function learnBlueprint(state,recipe){
+      if(state.known.includes(recipe.id)||!opened(state,recipe))return null;
+      state.known.push(recipe.id);return gain(state,B.levelXp.blueprint);
     }
-    return {max,progress,unlockLevel,opened,unlocks,blueprintCost,awardProduction,buyBlueprint};
+    return {max,progress,unlockLevel,opened,unlocks,awardProduction,findable,learnBlueprint};
   }
   return {create};
 });
