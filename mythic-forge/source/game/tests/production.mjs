@@ -53,22 +53,20 @@ const fresh=(...known)=>({stock:{m0:99,m1:99,m2:99,m3:99},known,best:{},craftCou
   assert.equal(M.produce(s,r,items(r),'batch',6).ok,false);assert.equal(M.produce(s,r,items(r),'direct',2,90).ok,false);
   s.stock.m1=1;assert.equal(M.maxBatch(s,r.id,items(r)),1);assert.equal(M.produce(s,r,items(r),'batch',2).ok,false);
 }
-{ // 도면: 없으면 못 만들고, 잠긴 무구는 살 수 없고, 돈이 모자라면 그대로 (R-01, R-09)
+{ // 도면: 없으면 못 만들고, 열린 무구의 도면만 배울 수 있다 (R-01, R-09)
   assert.deepEqual(B.starters.map(id=>recipes[id].n),['철단검']);
   const s=fresh(0),bow=byName('대나무 활'),spear=byName('은빛 창');
   assert.equal(M.produce(s,bow,items(bow),'direct',1,90).ok,false);
-  assert.equal(C.buyBlueprint(s,bow).ok,false);s.coins=1000;assert.equal(C.buyBlueprint(s,spear).ok,false);assert.equal(s.coins,1000);
-  assert.ok(C.buyBlueprint(s,bow).ok);assert.equal(s.coins,950);assert.equal(C.buyBlueprint(s,bow).ok,false);
-  s.craftLevelXp=B.levels[1].xp;assert.ok(C.buyBlueprint(s,spear).ok);
-  // 별을 못 딴 첫 무구만 팔아도 다음 도면 값이 두 번 안에 모인다
-  assert.ok(M.salePrice(0,0)*2>=C.blueprintCost(bow));
+  assert.equal(C.learnBlueprint(s,spear),null);assert.ok(!C.findable(s,recipes).includes(spear));
+  assert.ok(C.learnBlueprint(s,bow));assert.equal(C.learnBlueprint(s,bow),null);assert.ok(!C.findable(s,recipes).includes(bow));
+  s.craftLevelXp=B.levels[1].xp;assert.ok(C.learnBlueprint(s,spear));
 }
 { // 레벨: 같은 무구를 반복하지 않고 새 무구를 최고 별로 만들기만 해도 끝까지 오른다
-  const s=fresh(0);s.coins=1e6;
+  const s=fresh(0);
   for(let level=1;level<=C.max;level++){
     assert.ok(C.progress(s.craftLevelXp).level>=level,'레벨 '+level+'에서 막힘');
     for(const r of recipes.filter(r=>C.unlockLevel(r)===level)){
-      if(!s.known.includes(r.id))assert.ok(C.buyBlueprint(s,r).ok);
+      if(!s.known.includes(r.id))assert.ok(C.learnBlueprint(s,r));
       C.awardProduction(s,M.produce(s,r,items(r),'direct',1,100));
     }
   }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "PROTOTYPE",
-  "note": "임시값. 규칙 ID: GR-01~05, M-04, M-08, CL-07. 별 점수(cuts), 가격, 레벨 경험치, 도면 값은 OPEN-04·05라 시험용이다. cuts는 별 1개, 2개…를 얻는 최소 점수다.",
+  "note": "임시값. 규칙 ID: GR-01~05, M-04, M-08, CL-07. 별 점수(cuts), 가격, 레벨 경험치는 OPEN-04·05라 시험용이다. cuts는 별 1개, 2개…를 얻는 최소 점수다.",
   "grades": {
     "common": {"name": "일반", "tier": 0, "maxStars": 1, "cuts": [60]},
     "rare": {"name": "희귀", "tier": 1, "maxStars": 2, "cuts": [0, 70]},
@@ -21,7 +21,6 @@
   "starters": [0],
   "batch": {"fromStars": 3, "max": {"1": 5, "2": 5, "3": 5, "4": 8, "5": 10}},
   "price": {"base": 40, "perTier": 25, "perStar": 30, "goldenStar": 240},
-  "blueprintCost": {"base": 50, "perTier": 50},
   "levels": [
     {"xp": 0, "grades": ["common"], "categories": [0]},
     {"xp": 15, "grades": ["rare"], "categories": [1]},
