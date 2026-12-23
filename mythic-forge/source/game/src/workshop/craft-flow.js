@@ -1,5 +1,5 @@
 /* 무구별 공정 순서대로 미니게임을 띄우고 점수를 모은다. 재료 차감과 보상은 game.js가 처리한다.
- * step.ref는 [무구 ID, 공정 순서]이고, 조절한 수치는 실험실(LabStore)에 모인다. */
+ * step.ref는 [무구 ID, 공정 ID]이고, 조절한 수치는 실험실(LabStore)에 모인다. */
 const CraftFlow=(()=>{
   'use strict';
   const el=id=>document.getElementById(id);

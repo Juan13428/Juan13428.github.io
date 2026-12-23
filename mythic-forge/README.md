@@ -1,6 +1,6 @@
 # 환상공방 | Mythic Forge
 
-- [게임 하기 (V0.9)](https://juan13428.github.io/mythic-forge/)
+- [게임 하기 (V0.9.1)](https://juan13428.github.io/mythic-forge/)
 - [제작 미니게임 실험실 (V1.7)](https://juan13428.github.io/mythic-forge/lab/)
 - [이전 버전 (V0.11)](https://juan13428.github.io/mythic-forge/v0.11/)
 
@@ -32,6 +32,7 @@
 | `lab/fields.js` | 실험실 표의 목록. 칸을 더하면 화면, 검사, 내보내기에 함께 나온다 |
 | `lab/store.js` | 바꾼 값의 저장, 검사, 적용 |
 | `lab/lab.js` | 실험실 화면 |
+| `lab/bench.js` | 제작 공정 작업대. 무기, 공정, 수치 순서로 고른다 |
 | `workshop/`, `cave/` | 공방과 동굴 |
 | `process/`, `minigames/` | 제작 미니게임. `minigames/`는 `source/minigames/src`와 같은 내용으로 둔다 |
 

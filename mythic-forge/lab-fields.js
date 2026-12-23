@@ -21,11 +21,14 @@
         text('weapons.'+w.id+'.n',12),pick('balance.weaponGrades.'+w.id,grades),pick('weapons.'+w.id+'.cat',cats),
         'Lv.'+C.unlockLevel(w),g.golden?'골든 1':String(g.maxStars),M.salePrice(w.id,0)+'~'+M.salePrice(w.id,g.maxStars)+'전',w.slots.map(s=>s.id?mats[s.id]:s.sub||rarity[s.grade]).join(', '))}),{sort:true}),
       table('무구 설명',['무구','설명'],D.weapons.map(w=>row({weapon:w.id},text('weapons.'+w.id+'.desc',60))))]}},
-    {id:'process',name:'제작 공정',perWeapon:true,note:'무구마다 공정의 난이도를 따로 정해. 미니게임 안의 "수치 조절"에서 바꾼 값도 여기에 모여.',tables:({D,forge,weapon})=>
-      D.routes.routes[weapon].steps.map((s,i)=>{const at=['params',weapon,i].join('.');return table((i+1)+'. '+s.name+(s.part?' · '+s.part:''),['조절할 것','값','범위'],
-        [...forge.spec(s.processId).fields.map(f=>row(f.label,num(at+'.'+f.key,f.min,f.max,f.step,f.unit),f.min+'~'+f.max)),
-        row('평균 점수에서 차지하는 비중',num(['routes.routes',weapon,'steps',i,'weight'].join('.'),.5,5,.5,'배'),'0.5~5')],{half:true,actions:[{label:'이 공정만 해 보기',run:'step',arg:i}]})}),
-      actions:[{label:'처음부터 끝까지 만들어 보기',run:'route'}]},
+    /* 제작 공정은 표 대신 작업대 화면(bench.js)으로 보여 준다. 여기 있는 표는 고칠 수 있는 칸의 목록이다. */
+    {id:'process',name:'제작 공정',perWeapon:true,view:'bench',note:'',tables:({D,forge,weapon,fit})=>[
+      table('공정 순서',['항목','값'],[row('공정 순서',{path:'flow.'+weapon,type:'flow',weapon})]),
+      ...Object.entries(fit[weapon]).map(([p,materials])=>{const at='params.'+weapon+'.'+p+'.',step='steps.'+weapon+'.'+p+'.';return table(forge.spec(p).name,['조절할 것','값'],[
+        row('재료',pick(step+'materialId',materials.map(id=>[id,forge.find('materials',id).name]))),
+        row('작업물 형태',pick(step+'shapeId',forge.list('shapes').filter(s=>s.process===p).map(s=>[s.id,s.name]))),
+        row('점수 비중',num(step+'weight',.5,5,.5,'배')),
+        ...forge.spec(p).fields.map(f=>row(f.label,num(at+f.key,f.min,f.max,f.step,f.unit)))])})]},
     {id:'stars',name:'등급과 별',note:'별 칸은 그 별을 얻는 최소 점수야. 최대 별 수는 정해진 규칙이라 여기서는 바꾸지 않아.',tables:({D})=>[
       table('등급',['등급','열리는 레벨',...[1,2,3,4,5].map(n=>'별 '+n)],Object.entries(D.balance.grades).map(([id,g])=>row({grade:id},num('unlock.grades.'+id,1,D.balance.levels.length),
         ...[0,1,2,3,4].map(i=>g.golden?(i?'':'모든 공정 100점'):i<g.maxStars?num('balance.grades.'+id+'.cuts.'+i,0,100,1,'점'):'')))),

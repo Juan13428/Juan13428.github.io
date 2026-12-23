@@ -19,7 +19,7 @@ const game=$('#game'),modal=$('#modal'),dialog=$('#dialog');
 function save(){hasSave=true;try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
 function fit(){const portrait=innerHeight>innerWidth;const w=portrait?800:1672,h=portrait?1420:941;game.style.transform='scale('+Math.min(innerWidth/w,innerHeight/h)+')';}
 addEventListener('resize',fit); fit();
-const routeOf=r=>{const route=MF_CRAFT_ROUTES.routes[r.id];return {...route,steps:route.steps.map((s,i)=>({...s,ref:[r.id,i]}))}}, routeText=r=>routeOf(r).steps.map(s=>s.name).join(' → ');
+const routeOf=r=>{const route=MF_CRAFT_ROUTES.routes[r.id];return {...route,steps:route.steps.map(s=>({...s,ref:[r.id,s.processId]}))}}, routeText=r=>routeOf(r).steps.map(s=>s.name).join(' → ');
 function known(r){return state.known.includes(r.id)}
 function best(r){return state.best[r.id]||0}
 function stars(r,n,cls='card-stars'){const g=M.grade(r.id);return '<span class="'+cls+(g.golden?' golden':'')+'" aria-label="별 '+n+'개, 최대 '+g.maxStars+'개">'+Array.from({length:g.maxStars},(_,i)=>'<span class="'+(i<n?'lit':'dim')+'">★</span>').join('')+'</span>'}

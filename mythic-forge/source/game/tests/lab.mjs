@@ -30,16 +30,16 @@ function boot(storage=memory()){
 }
 { // 잘못된 값은 이유를 알려 주고 아무것도 바꾸지 않는다
   const {S,d}=boot();
-  for(const [p,v] of [['balance.price.base',-1],['balance.price.base',NaN],['balance.price.base','5'],['balance.price.base',1.5],['balance.grades.ancient.cuts.1',80],['balance.levels.2.xp',10],['weapons.0.n',''],['weapons.0.n','<b>검</b>'],['balance.weaponGrades.0','신'],['params.0.0.low',90],['exploration.chest.coins.0',31],['없는.값',1],['__proto__.x',1],['balance.grades.common.maxStars',5]])assert.ok(S.set(p,v),p+' '+v);
+  for(const [p,v] of [['balance.price.base',-1],['balance.price.base',NaN],['balance.price.base','5'],['balance.price.base',1.5],['balance.grades.ancient.cuts.1',80],['balance.levels.2.xp',10],['weapons.0.n',''],['weapons.0.n','<b>검</b>'],['balance.weaponGrades.0','신'],['params.0.heating.low',90],['exploration.chest.coins.0',31],['없는.값',1],['__proto__.x',1],['balance.grades.common.maxStars',5]])assert.ok(S.set(p,v),p+' '+v);
   assert.equal(S.count,0);assert.deepEqual(d.balance,json('data','balance.json'));assert.equal(({}).x,undefined);
   for(const s of ['small','medium'])assert.equal(S.set('exploration.zones.0.sizes.'+s,0),null);assert.ok(S.set('exploration.zones.0.sizes.large',0));
 }
 { // 공정 수치: 미니게임 안에서 조절한 값과 실험실 표가 같은 값을 본다
   const {S,forge,d}=boot(),s=d.routes.routes[1].steps[0];
-  assert.equal(S.tune(1,0,{low:50,gain:30}),null);assert.equal(S.value('params.1.0.low'),50);assert.equal(S.set('params.1.0.limit',40),null);
-  assert.deepEqual(S.stepTuning(1,0),{low:50,gain:30,limit:40});assert.deepEqual(S.stepTuning(1,1),{});assert.deepEqual(S.stepTuning(2,0),{});
-  assert.equal(forge.resolve(s.processId,s.materialId,s.shapeId,{...s.params,...S.stepTuning(1,0)}).params.low,50);
-  S.tune(1,0,{});assert.equal(S.count,0);
+  assert.equal(S.tune(1,'heating',{low:50,gain:30}),null);assert.equal(S.value('params.1.heating.low'),50);assert.equal(S.set('params.1.heating.limit',40),null);
+  assert.deepEqual(S.stepTuning(1,'heating'),{low:50,gain:30,limit:40});assert.deepEqual(S.stepTuning(1,'forging'),{});assert.deepEqual(S.stepTuning(2,'heating'),{});
+  assert.equal(forge.resolve(s.processId,s.materialId,s.shapeId,{...s.params,...S.stepTuning(1,'heating')}).params.low,50);
+  S.tune(1,'heating',{});assert.equal(S.count,0);
 }
 { // 저장: 다시 켜도 남고, 파일로 옮길 수 있고, 맞지 않는 값만 버린다
   const a=boot();a.S.set('weapons.1.n','푸른 검');a.S.set('exploration.tools.net',9);
@@ -49,7 +49,22 @@ function boot(storage=memory()){
   const d=boot(memory({[Lab.KEY]:JSON.stringify({changes:{'balance.price.base':70,'사라진.값':1}})}));assert.equal(d.S.count,1);assert.equal(d.d.balance.price.base,70);
 }
 { // V0.8의 미니게임 수치 조절을 한 번 옮겨 온다. 다시 기본값으로 되돌리면 또 살아나지 않는다
-  const st=memory({[Lab.OLD_TUNING]:JSON.stringify({'heating|steel|billet':{low:55}})}),a=boot(st);assert.equal(a.S.value('params.1.0.low'),55);
+  const st=memory({[Lab.OLD_TUNING]:JSON.stringify({'heating|steel|billet':{low:55}})}),a=boot(st);assert.equal(a.S.value('params.1.heating.low'),55);
   a.S.reset();assert.equal(boot(st).S.count,0);
+}
+{ // 공정 넣기, 빼기, 순서: 게임이 읽는 제작 공정이 바로 바뀌고, 되돌리면 원본과 같다
+  const {S,d,forge}=boot(),steps=()=>d.routes.routes[0].steps;
+  assert.deepEqual(d.routes,json('data','craft-routes.json'));
+  for(const [w,f] of Object.entries(S.fit))for(const [p,l] of Object.entries(f))for(const m of l)for(const s of forge.list('shapes').filter(s=>s.process===p))forge.resolve(p,m,s.id,{});
+  assert.equal(S.setFlow(0,['sawing','heating','sharpening']),null);assert.deepEqual(steps().map(s=>[s.name,s.materialId]),[['톱질','wood'],['가열','iron'],['연마','iron']]);
+  assert.equal(S.set('params.0.sawing.tolerance',6),null);assert.equal(S.set('steps.0.sawing.shapeId','bent_cut'),null);assert.equal(steps()[0].shapeId,'bent_cut');assert.equal(S.count,3);
+  assert.equal(S.setFlow(0,['heating','sharpening']),null);assert.equal(S.count,1);
+  assert.ok(S.setFlow(0,[]));assert.ok(S.setFlow(0,['heating','heating']));assert.ok(S.setFlow(0,['tanning']));assert.ok(S.setFlow(0,['없음']));assert.equal(steps().length,2);
+  S.set('balance.price.base',50);S.set('params.10.sawing.tolerance',6);assert.equal(S.resetWeapon(0),null);assert.equal(S.count,2);S.resetWeapon(1);assert.equal(S.count,2);
+  S.reset();assert.deepEqual(d.routes,json('data','craft-routes.json'));
+}
+{ // V0.9가 순서 번호로 저장한 값도 이어서 쓴다
+  const {S}=boot(memory({[Lab.KEY]:JSON.stringify({changes:{'params.1.0.gain':45,'routes.routes.1.steps.3.weight':2}})}));
+  assert.equal(S.value('params.1.heating.gain'),45);assert.equal(S.value('steps.1.sharpening.weight'),2);
 }
 console.log('개발자 실험실 검사 통과');
