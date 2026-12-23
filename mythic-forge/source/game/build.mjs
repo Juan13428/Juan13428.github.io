@@ -4,7 +4,7 @@ import path from 'node:path';
 const root=import.meta.dirname, at=(...p)=>path.join(root,...p);
 const read=(...p)=>fs.readFileSync(at('src',...p),'utf8');
 const write=(p,s)=>{fs.mkdirSync(path.dirname(at(p)),{recursive:true});fs.writeFileSync(at(p),s)};
-const VERSION='0.4';
+const VERSION='0.5';
 
 const routes=JSON.parse(read('data','craft-routes.json')), catalog=JSON.parse(read('minigames','catalog.json'));
 const find=(list,id,what)=>list.find(x=>x.id===id)||(()=>{throw new Error(what+' 없음: '+id)})();
@@ -30,7 +30,7 @@ const pages=Object.fromEntries(Object.entries(names).map(([file,name])=>[file,re
 
 // 2) 폴더형
 fs.rmSync(at('dist'),{recursive:true,force:true});
-const scripts={'craft-routes.js':'window.MF_CRAFT_ROUTES='+JSON.stringify(routes)+';\n'};
+const scripts={'balance.js':'window.MF_BALANCE='+JSON.stringify(JSON.parse(read('data','balance.json')))+';\n','craft-routes.js':'window.MF_CRAFT_ROUTES='+JSON.stringify(routes)+';\n'};
 for(const f of ['mastery.js','craft-level.js','craft-flow.js','game.js'])scripts[f]=read('workshop',f);
 for(const [f,s] of Object.entries(scripts))write('dist/'+f,s);
 for(const [f,s] of Object.entries(pages))write(`dist/process/${f}.html`,s);
