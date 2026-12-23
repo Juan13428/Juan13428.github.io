@@ -1,0 +1,17 @@
+/* 큰 화면 전환과 메인 화면 */
+#game:not([data-screen=play])>:is(.topbar,.catalog,.detail,.material-rail,.forge-action,.pen,.lab-badge){visibility:hidden}
+.lab-badge{position:absolute;right:28px;top:122px;z-index:3;display:none;padding:9px 18px;border-radius:20px;border:2px solid #e6b95f;background:#3d2926e6;color:#ffe2a0;font-size:18px}.lab-badge.on{display:block}
+.title-view{position:absolute;inset:0;z-index:13;background:linear-gradient(90deg,#1d0f0bd9 0%,#24130dab 34%,#2a171030 56%,transparent 70%)}
+.title-view h1{position:absolute;left:104px;top:112px;margin:0;width:600px}.title-view h1 svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 6px 0 #4a2413) drop-shadow(0 14px 22px #000a)}.logo-edge{fill:none;stroke:#5a2c17;stroke-width:64;stroke-linejoin:round}
+.title-view h1 span{display:flex;align-items:center;gap:18px;margin-top:4px;color:#f6d794;font-size:25px;letter-spacing:.42em;text-shadow:0 2px 5px #1d0f0b}.title-view h1 span:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#f6d794,transparent)}
+.title-view nav{position:absolute;left:104px;top:438px;width:470px;display:grid;gap:20px}
+.title-btn{display:grid;gap:4px;text-align:left;padding:18px 70px 20px 34px;color:#fff3de;background:var(--plank);clip-path:polygon(0 0,95% 0,100% 50%,95% 100%,0 100%);transition:transform .16s,filter .16s}.title-btn b{font-size:33px;line-height:1.2}.title-btn small{font-size:20px;color:#ffe7c0}
+.title-btn.main{background:linear-gradient(100deg,#f8d588,#eeb046);color:#51301b}.title-btn.main small{color:#7c4b1d}
+.title-btn:hover,.title-btn:focus-visible{transform:translateX(12px);filter:brightness(1.07)}.title-btn:focus-visible{outline:none;box-shadow:inset 8px 0 #fff3c9}
+.title-new{justify-self:start;padding:10px 14px;margin-left:20px;background:none;color:#f7e3c4;font-size:22px;text-decoration:underline;text-decoration-color:#d9a65c;text-underline-offset:7px}
+.title-foot{position:absolute;left:104px;bottom:32px;margin:0;color:#ecd6b6;font-size:18px;text-shadow:0 1px 3px #1d0f0b}
+.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none}.petals i{position:absolute;top:-30px;left:calc(40% + var(--x)*1%);width:15px;height:11px;border-radius:90% 10% 80% 20%;background:#ffc3d6;opacity:.85;animation:petal var(--d) var(--w) linear infinite}
+.petals i:nth-child(4n+1){--x:3;--d:13s;--w:-2s}.petals i:nth-child(4n+2){--x:17;--d:16s;--w:-9s}.petals i:nth-child(4n+3){--x:29;--d:12s;--w:-6s}.petals i:nth-child(4n){--x:44;--d:18s;--w:-13s}.petals i:nth-child(n+5){margin-left:70px;animation-delay:calc(var(--w) - 5s);scale:.75}.petals i:nth-child(n+9){margin-left:-60px;animation-delay:calc(var(--w) - 8s);scale:1.15}
+@keyframes petal{to{transform:translate(-420px,1010px) rotate(620deg)}}
+@media(prefers-reduced-motion:reduce){.petals{display:none}}
+@media(orientation:portrait){.title-view{background:linear-gradient(180deg,#1d0f0bc9 0%,#24130d50 30%,transparent 46%,#1d0f0be0 82%)}.title-view h1{left:90px;top:80px;width:620px}.title-view nav{left:90px;top:auto;bottom:130px;width:620px}.title-btn b{font-size:40px}.title-btn small{font-size:25px}.title-new{font-size:27px}.title-foot{left:0;right:0;text-align:center;font-size:21px}.petals i{animation-duration:calc(var(--d)*1.4)}@keyframes petal{to{transform:translate(-420px,1480px) rotate(620deg)}}.lab-badge{right:23px;top:auto;bottom:3px;padding:2px 18px;font-size:19px}}

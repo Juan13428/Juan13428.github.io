@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "status": "PROTOTYPE",
+  "note": "공방 재료. grade는 1 진귀, 2 희귀, 3 일반. qty는 새로 시작할 때 주는 개수(임시값).",
+  "materials": [
+    {"id":"iron","name":"철괴","group":"metal","sub":"일반 금속","grade":3,"qty":24},
+    {"id":"bronze","name":"청동","group":"metal","sub":"일반 금속","grade":3,"qty":16},
+    {"id":"steel","name":"청강","group":"metal","sub":"일반 금속","grade":3,"qty":20},
+    {"id":"mithril","name":"미스릴","group":"metal","sub":"특수 금속","grade":2,"qty":12,"hue":30},
+    {"id":"meteor","name":"운철","group":"metal","sub":"특수 금속","grade":1,"qty":8,"hue":190},
+    {"id":"wood","name":"목재","group":"wood","sub":"일반 목재","grade":3,"qty":24},
+    {"id":"bamboo","name":"대나무","group":"wood","sub":"일반 목재","grade":3,"qty":14,"hue":45},
+    {"id":"spiritwood","name":"영목","group":"wood","sub":"특수 목재","grade":2,"qty":12,"hue":65},
+    {"id":"leather","name":"가죽","group":"bio","sub":"가죽류","grade":3,"qty":20},
+    {"id":"slime","name":"슬라임 점액","group":"bio","sub":"점액류","grade":3,"qty":16,"hue":90},
+    {"id":"dragonleather","name":"드래곤 가죽","group":"bio","sub":"가죽류","grade":2,"qty":10,"hue":-28},
+    {"id":"fang","name":"드래곤 이빨","group":"bio","sub":"골각류","grade":2,"qty":10,"hue":40},
+    {"id":"ice","name":"빙정석","group":"crystal","sub":"특수 결정","grade":2,"qty":10},
+    {"id":"flame","name":"염정석","group":"crystal","sub":"특수 결정","grade":2,"qty":10,"hue":145},
+    {"id":"core","name":"드래곤 코어","group":"crystal","sub":"생체 코어","grade":1,"qty":8,"hue":125},
+    {"id":"jade","name":"옥석","group":"crystal","sub":"결정류","grade":3,"qty":15,"hue":-70}
+  ]
+}

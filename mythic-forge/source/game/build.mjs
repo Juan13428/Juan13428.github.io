@@ -4,7 +4,7 @@ import path from 'node:path';
 const root=import.meta.dirname, at=(...p)=>path.join(root,...p);
 const read=(...p)=>fs.readFileSync(at('src',...p),'utf8');
 const write=(p,s)=>{fs.mkdirSync(path.dirname(at(p)),{recursive:true});fs.writeFileSync(at(p),s)};
-const VERSION='0.7';
+const VERSION='0.9.1';
 
 const routes=JSON.parse(read('data','craft-routes.json')), catalog=JSON.parse(read('minigames','catalog.json'));
 // 공방 재료와 형태를 미니게임 데이터 뒤에 붙인다. 미니게임 폴더는 실험실과 같은 내용으로 둔다.
@@ -33,23 +33,28 @@ const pages=Object.fromEntries(Object.entries(names).map(([file,name])=>[file,re
   .replace('__TUNING__',()=>read('minigames','tuning.js')).replace('__GAME__',()=>read('minigames','games',file+'.js'))]));
 
 // 2) 폴더형
+const index=read('workshop','index.html').replaceAll('__VERSION__',VERSION),gameCss=theme+['workshop/style.css','cave/cave.css','title/title.css','lab/lab.css'].map(f=>read(f)).join('\n');
 fs.rmSync(at('dist'),{recursive:true,force:true});
 const scripts={'balance.js':'window.MF_BALANCE='+JSON.stringify(balance)+';\n','craft-routes.js':'window.MF_CRAFT_ROUTES='+JSON.stringify(routes)+';\n'};
+const weapons=JSON.parse(read('data','weapons.json')).weapons,materials=JSON.parse(read('data','materials.json')).materials;
+scripts['game-data.js']='window.MF_WEAPONS='+JSON.stringify(weapons)+';\nwindow.MF_MATERIALS='+JSON.stringify(materials)+';\n';
+scripts['process-data.js']='window.FORGE_CATALOG='+JSON.stringify(catalog)+';\n'+read('minigames','data.js');
 scripts['exploration.js']='window.MF_EXPLORATION='+JSON.stringify(exploration)+';\n';
 for(const [f,s] of [['cave-rules.js','rules.js'],['cave-map.js','map.js'],['cave-art.js','art.js'],['cave.js','cave.js']])scripts[f]=read('cave',s);
 for(const f of ['mastery.js','craft-level.js','craft-flow.js','game.js'])scripts[f]=read('workshop',f);
+for(const [f,s] of [['lab-fields.js','lab/fields.js'],['lab-store.js','lab/store.js'],['lab-setup.js','lab/setup.js'],['screens.js','screens.js'],['title.js','title/title.js'],['lab-bench.js','lab/bench.js'],['lab.js','lab/lab.js']])scripts[f]=read(s);
 for(const [f,s] of Object.entries(scripts))write('dist/'+f,s);
 for(const [f,s] of Object.entries(pages))write(`dist/process/${f}.html`,s);
-write('dist/style.css',theme+read('workshop','style.css')+read('cave','cave.css'));write('dist/index.html',read('workshop','index.html'));
+write('dist/style.css',gameCss);write('dist/index.html',index);
 fs.mkdirSync(at('dist/assets'),{recursive:true});
 const images=['atlas','workshop'];
 for(const f of images)fs.copyFileSync(at('src/assets',f+'.webp'),at('dist/assets',f+'.webp'));
 
 // 3) 파일 하나짜리: 그림과 공정 페이지를 모두 안에 넣는다.
 const inline=s=>s.replaceAll('</script','<\\/script');
-let style=theme+read('workshop','style.css')+read('cave','cave.css');
+let style=gameCss;
 for(const f of images)style=style.replaceAll(`assets/${f}.webp`,'data:image/webp;base64,'+fs.readFileSync(at('src/assets',f+'.webp')).toString('base64'));
-let html=read('workshop','index.html').replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+style+'</style>');
+let html=index.replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+style+'</style>');
 for(const [f,s] of Object.entries(scripts))html=html.replace(`<script src="${f}"></script>`,()=>(f==='craft-flow.js'?'<script>window.MF_PROCESS_PAGES='+inline(JSON.stringify(pages))+'</script>\n':'')+'<script>'+inline(s)+'</script>');
 if(/(src|href)="(?!data:)[^"]+\.(js|css)"/.test(html.replace(/<script>[\s\S]*?<\/script>/g,'')))throw new Error('안에 넣지 못한 파일이 남음');
 write(`dist-single/Mythic_Forge_Workshop_V${VERSION}.html`,html);

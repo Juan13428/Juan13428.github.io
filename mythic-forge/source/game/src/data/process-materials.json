@@ -5,7 +5,7 @@
   "materials": [
     {"id":"iron","name":"철괴","group":"metal","color":"#8f9498","overrides":{"heating":{"gain":36,"coolRate":12,"low":58,"high":78},"forging":{"hitCount":6,"halfWidth":10,"pinSpeed":0.95}}},
     {"id":"meteor","name":"운철","group":"metal","color":"#8d86a8","overrides":{"heating":{"gain":34,"coolRate":17,"low":70,"high":82},"forging":{"hitCount":12,"halfWidth":7,"pinSpeed":0.75},"quenching":{"coolRate":34,"targetLow":24,"targetHigh":33},"sharpening":{"centerRate":0.115,"gapRate":0.17}}},
-    {"id":"fang","name":"드래곤 이빨","group":"metal","color":"#d9cfae","overrides":{"grinding":{"wearRate":34,"heatRate":34,"heatLimit":72,"targetLow":72,"targetHigh":83}}},
+    {"id":"fang","name":"드래곤 이빨","group":"metal","color":"#d9cfae","processes":["grinding"],"overrides":{"grinding":{"wearRate":34,"heatRate":34,"heatLimit":72,"targetLow":72,"targetHigh":83}}},
     {"id":"bamboo","name":"대나무","group":"wood","color":"#a9b56b","overrides":{"sawing":{"tolerance":5}}},
     {"id":"spiritwood","name":"영목","group":"wood","color":"#7fa07a","overrides":{"sawing":{"tolerance":3}}},
     {"id":"dragonleather","name":"드래곤 가죽","group":"leather","color":"#b06a5a","overrides":{"tanning":{"dirtDurability":42,"safeDurability":155,"damageDurability":38,"allowance":10,"rubPower":2.1}}},
