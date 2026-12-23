@@ -73,7 +73,7 @@
       }
       for(let k=int(2,3);k--;)put('ore',i,spot(i,4),{drop:next('o'+zone,Z.ores)});
       for(let k=int(1,2);k--;)put('tree',i,spot(i,4,4),{drop:next('t'+zone,Z.trees)});
-      for(let k=i?int(2,3):1;k--;){const p=spot(i,3);if(p){const kind=next('s'+zone,Z.slimes);slimes.push({kind,drop:next('d'+kind,X.slimes[kind].drops),hp:Z.slimeHp,floor:i,x:p.x,y:p.y})}}
+      for(let k=i?int(2,3):1;k--;){const p=spot(i,3);if(p){const kind=next('s'+zone,Z.slimes);const size=next('z'+zone,Object.entries(Z.sizes).flatMap(([id,n])=>Array(n).fill(id))),S=X.sizes[size];slimes.push({kind,size,temper:next('m'+size,S.tempers),drop:next('d'+kind,X.slimes[kind].drops),hp:Z.slimeHp+S.hp,floor:i,x:p.x,y:p.y})}}
     }
     // 장식: 버섯, 수정, 종유석, 덩굴
     const decor=[];

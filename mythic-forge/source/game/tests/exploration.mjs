@@ -45,12 +45,19 @@ const run=o=>({escaped:true,bag:{},coins:0,slimes:[],actions:9,...o});
   let s=state(),r=V.settle(s,run({bag:{iron:5,wood:1},coins:20}));assert.equal(s.stock.iron,5);assert.equal(s.coins,20);assert.deepEqual(r.lost,{});assert.equal(s.day,2);
   s=state();r=V.settle(s,run({escaped:false,bag:{iron:5,wood:1},coins:20,slimes:[{kind:'moss',drop:'slime'}]}));assert.equal(s.stock.iron,2);assert.equal(s.stock.wood,0);assert.deepEqual(r.lost,{iron:3,wood:1});assert.equal(s.slimes.length,1);assert.equal(s.coins,20);
 }
-{ // 우리: 하루 1개, 3개까지, 자리 4개. 바로 나온 탐험은 하루로 세지 않는다 (S-04)
-  const s=state(),one={kind:'dragon',drop:'fang'};
-  V.settle(s,run({slimes:Array(5).fill(one)}));assert.equal(V.placed(s).length,X.farm.slots);assert.ok(s.slimes.every(x=>x.ready===0));
+{ // 크기: 곡괭이는 모두에게, 그물은 소형과 굳은 중형에게만 통한다. 소형은 도망만, 대형은 도망가지 않는다
+  const ids=Object.keys(X.sizes);assert.deepEqual(ids,['small','medium','large']);
+  assert.deepEqual(ids.map(z=>V.netResult(z,false)),['catch','tear','none']);assert.deepEqual(ids.map(z=>V.netResult(z,true)),['catch','catch','none']);
+  assert.deepEqual(X.sizes.small.tempers,['flee']);assert.deepEqual(X.sizes.medium.tempers,['flee','attack']);assert.deepEqual(X.sizes.large.tempers,['attack','patrol']);
+  const seen=new Set();for(let seed=1;seed<=30;seed++)for(const s of Map_.build(X,seed).slimes){seen.add(s.size+s.temper);assert.ok(X.sizes[s.size].tempers.includes(s.temper)&&s.hp>=1)}assert.equal(seen.size,5);
+}
+{ // 우리: 크기대로 하루 1·2·3개, 사흘치까지, 자리 4개. 바로 나온 탐험은 하루로 세지 않는다 (S-04)
+  const s=state(),one=size=>({kind:'dragon',drop:'fang',size});
+  V.settle(s,run({slimes:['small','medium','large',undefined,'large'].map(one)}));assert.equal(V.placed(s).length,X.farm.slots);assert.ok(s.slimes.every(x=>x.ready===0));
   V.settle(s,run({actions:0}));assert.ok(s.slimes.every(x=>x.ready===0));
-  V.settle(s,run());assert.deepEqual(V.harvest(s),{fang:4});assert.equal(s.stock.fang,4);assert.deepEqual(V.harvest(s),{});
-  for(let i=0;i<9;i++)V.settle(s,run());assert.equal(V.placed(s)[0].ready,X.farm.hold);assert.equal(s.slimes[4].ready,0);
+  V.settle(s,run());assert.deepEqual(V.harvest(s),{fang:8});assert.equal(s.stock.fang,8);assert.deepEqual(V.harvest(s),{});
+  for(let i=0;i<9;i++)V.settle(s,run());assert.deepEqual(s.slimes.map(x=>x.ready),[3,6,9,6,0]);
   assert.equal(V.setPlaced(s,s.slimes[4].id,true),false);assert.ok(V.setPlaced(s,s.slimes[0].id,false));assert.ok(V.setPlaced(s,s.slimes[4].id,true));assert.ok(V.release(s,s.slimes[0].id));assert.equal(s.slimes.length,4);
+  const old=state();old.slimes=[{id:1,kind:'moss',drop:'slime',ready:3,placed:true}];V.passDay(old);assert.equal(old.slimes[0].ready,5);
 }
 console.log('탐험 규칙 검사 통과');

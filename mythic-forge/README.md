@@ -1,6 +1,6 @@
 # 환상공방 | Mythic Forge
 
-- [게임 하기 (V0.7)](https://juan13428.github.io/mythic-forge/)
+- [게임 하기 (V0.8)](https://juan13428.github.io/mythic-forge/)
 - [제작 미니게임 실험실 (V1.7)](https://juan13428.github.io/mythic-forge/lab/)
 - [이전 버전 (V0.11)](https://juan13428.github.io/mythic-forge/v0.11/)
 

@@ -36,32 +36,43 @@ const CaveGame=(()=>{
   function give(id,n,x,y){CaveRules.add(run.bag,id,n);say('+'+n+' '+run.names[id],x,y,run.icon(id,.3));sfx.get();hud()}
 
   /* 슬라임 */
-  function spawn(s){const big=s.kind==='dragon';return {...s,x:s.x*T+8,y:s.y*T,vx:0,vy:0,w:big?24:17,h:big?17:12,state:'free',t:0,hop:Math.random()*1.5,dir:Math.random()<.5?-1:1,flash:0,ground:false}}
+  function spawn(s){const [w,h]={small:[11,8],medium:[17,12],large:[29,20]}[s.size];return {home:s.x*T+8,rest:0,...s,x:s.x*T+8,y:s.y*T,vx:0,vy:0,w,h,state:'free',t:0,hop:Math.random()*1.5,dir:Math.random()<.5?-1:1,flash:0,ground:false}}
   const gone=s=>{s.state='gone';run.actions++;hud()};
   function pop(s){burst(s.x,s.y-7,A.slimeColor[s.kind],18,130);sfx.pop();give(s.drop,X.gather.kill.amount,s.x,s.y-18);gone(s)}
+  /* 대형의 돌진: 웅크리기 → 돌진 → 지쳐서 쉬기. 쉬는 동안이 곡괭이로 때릴 틈이다. */
+  function charge(s,dt,hunt){
+    const C=X.charge;s.rest-=dt;
+    if(!s.charge){if(hunt&&s.ground&&s.rest<=0){s.charge='windup';s.ct=C.windup;s.dir=sign(run.p.x-s.x);s.vx=0;beep(120,200,.3,'sawtooth',.05)}return}
+    s.ct-=dt;
+    if(s.charge==='windup'){s.vx=0;if(s.ct<=0){s.charge='dash';s.ct=C.seconds;s.steps=true;sfx.jump()}}
+    else{s.vx=s.dir*C.speed;if(Math.random()<dt*24)run.fx.push({x:s.x-s.dir*12,y:s.y-2,vx:0,vy:-20,life:.4,c:'#b9a28e',r:2});
+      if(s.hitWall||s.ct<=0){if(s.hitWall){burst(s.x+s.dir*14,s.y-8,['#d9c7b0','#8a7568'],12);sfx.hit()}s.charge=null;s.steps=s.hitWall=false;s.vx=0;s.rest=C.rest;s.hop=C.rest}}}
   function slimeStep(s,dt){
     s.flash=Math.max(0,s.flash-dt);const p=run.p,far=Math.abs(s.x-p.x)>420||Math.abs(s.y-p.y)>300;
     if(far&&s.state==='free')return;
-    if(s.state==='net'){s.t-=dt;if(s.t<=0){s.state='free';say('그물을 빠져나갔어!',s.x,s.y-20)}}
+    if(s.state==='net'){s.t-=dt;if(s.t<=0){s.state='free';say(s.tear?'그물을 찢고 나왔어!':'그물을 빠져나갔어!',s.x,s.y-s.h-8);s.tear=false}}
     if(s.state==='solid'){s.t-=dt;if(s.t<=0){s.state='free';say('굳은 게 풀렸어!',s.x,s.y-20)}}
     if(s.state==='flee'){
       s.t-=dt;if(Math.random()<dt*14)run.fx.push({x:s.x,y:s.y-2,vx:0,vy:0,life:2.5,c:'#c9dcf0',r:2,still:true});
       if(s.t<=0&&s.ground){s.state='solid';s.t=X.coagulant.solid;s.vx=0;burst(s.x,s.y-8,['#fff','#bccadb'],12,70);say('굳었어! F로 해체',s.x,s.y-20);beep(900,1400,.1,'triangle',.06)}
     }
     if(s.state==='free'||s.state==='flee'){
-      const flee=s.state==='flee',left=flee?clamp(s.t/X.coagulant.flee,0,1):1;
-      if(s.ground){s.vx*=Math.pow(.0005,dt);s.hop-=dt;
+      const flee=s.state==='flee',left=flee?clamp(s.t/X.coagulant.flee,0,1):1,Z=X.sizes[s.size],near=!flee&&Math.abs(p.x-s.x)<Z.sight&&Math.abs(p.y-s.y)<44;
+      const scared=near&&s.temper==='flee',hunt=near&&s.temper==='attack';
+      if(near&&!s.near&&s.temper!=='patrol')say(scared?'!?':'!!',s.x,s.y-s.h-8);s.near=near;
+      if(!flee&&s.size==='large'&&s.temper==='attack')charge(s,dt,hunt);
+      if(s.charge)s.hop=.3;
+      if(s.ground&&!s.charge){s.vx*=Math.pow(.0005,dt);s.hop-=dt;
         if(s.hop<=0&&!(flee&&s.t<=0)){
-          const near=Math.abs(p.x-s.x)<120&&Math.abs(p.y-s.y)<44,hunt=!flee&&near&&run.map.zoneOf[s.floor]>0;
-          if(flee){s.dir=s.turn>0?s.dir:sign(s.x-p.x);s.turn=(s.turn||0)-1}else if(hunt)s.dir=sign(p.x-s.x);else if(Math.random()<.3)s.dir*=-1;
+          if(flee||scared){s.dir=s.turn>0?s.dir:sign(s.x-p.x);s.turn=(s.turn||0)-1}else if(hunt)s.dir=sign(p.x-s.x);else if(s.temper==='patrol'){if(Math.abs(s.x-s.home)>X.patrol)s.dir=sign(s.home-s.x)}else if(Math.random()<.3)s.dir*=-1;
           // 돌아다닐 때는 갱도로 떨어지지 않는다. 도망칠 때는 갱도로도 뛰어든다.
-          if(!flee&&!hunt){const ax=s.x+s.dir*34;if(!rock(ax,s.y+4)&&!rock(ax,s.y+20))s.dir*=-1}
-          s.vx=s.dir*(flee?60+90*left:hunt?72:42);s.vy=-(flee?90+75*left:hunt?150:110);s.ground=false;s.hop=flee?.08+.7*(1-left):hunt?.75:1+Math.random()*1.4}
+          if(!flee&&!hunt&&!scared){const ax=s.x+s.dir*34;if(!rock(ax,s.y+4)&&!rock(ax,s.y+20))s.dir*=-1}
+          const quick=s.size==='small'?1:.8,pace=s.temper==='patrol';s.vx=s.dir*(flee?60+90*left:scared?122*quick:hunt?84:pace?52:42);s.vy=-(flee?90+75*left:scared||hunt?150:110);s.ground=false;s.hop=flee?.08+.7*(1-left):scared?.18:hunt?.6:pace?.35:1+Math.random()*1.4}
       }
-      const vx=s.vx;move(s,(s.vy+=520*dt,dt),flee&&plank(s.x,s.y+2)&&Math.random()<.4);if(s.wall){/* 뛰어오르는 동안에는 턱을 넘으려고 계속 민다 */if(s.vy<0)s.vx=vx;else{s.dir=-s.wall;s.turn=2;s.vx=-vx*.4}}
-      if(!flee&&p.safe<=0&&Math.abs(p.x-s.x)<(p.w+s.w)/2-1&&p.y>s.y-s.h&&p.y-p.h<s.y){
-        const c=R.touchCurse(depth());run.curse+=c;p.safe=1.2;p.stun=.18;p.vx=sign(p.x-s.x)*130;p.vy=-130;p.climb=false;run.hold=0;burst(p.x,p.y-14,['#b77be0','#6f3fa3'],12);say('저주 +'+Math.round(c),p.x,p.y-34);sfx.hurt()}
-      for(const t of run.traps)if(!t.slime&&s.state!=='gone'&&Math.abs(t.x-s.x)<12&&Math.abs(t.y-s.y)<8){t.slime=s;s.state='trap';s.x=t.x;s.y=t.y;s.vx=s.vy=0;say('덫에 걸렸어!',s.x,s.y-22);sfx.hit()}
+      const vx=s.vx;move(s,(s.vy+=520*dt,dt),flee&&plank(s.x,s.y+2)&&Math.random()<.4);if(s.wall&&s.charge)s.hitWall=true;else if(s.wall){/* 뛰어오르는 동안에는 턱을 넘으려고 계속 민다 */if(s.vy<0)s.vx=vx;else{s.dir=-s.wall;s.turn=2;s.vx=-vx*.4}}
+      if(!flee&&Z.touch&&p.safe<=0&&Math.abs(p.x-s.x)<(p.w+s.w)/2-1&&p.y>s.y-s.h&&p.y-p.h<s.y){
+        const c=R.touchCurse(depth())*Z.touch;run.curse+=c;p.safe=1.2;p.stun=.18;p.vx=sign(p.x-s.x)*130;p.vy=-130;p.climb=false;run.hold=0;burst(p.x,p.y-14,['#b77be0','#6f3fa3'],12);say('저주 +'+Math.round(c),p.x,p.y-34);sfx.hurt()}
+      for(const t of run.traps)if(!t.slime&&s.state!=='gone'&&Math.abs(t.x-s.x)<12&&Math.abs(t.y-s.y)<8){t.slime=s;s.state='trap';s.charge=null;s.x=t.x;s.y=t.y;s.vx=s.vy=0;say('덫에 걸렸어!',s.x,s.y-22);sfx.hit()}
     }else if(!s.ground){s.vx=0;s.vy+=520*dt;move(s,dt)}
   }
 
@@ -78,14 +89,16 @@ const CaveGame=(()=>{
   function attack(){const p=run.p;if(p.swing>0||p.climb||run.hold)return;p.face=sign(world().x-p.x);p.swing=.3;p.struck=false}
   function strike(){
     const p=run.p,cx=p.x+p.face*16;let hit=false;
-    for(const s of run.slimes)if((s.state==='free'||s.state==='flee')&&Math.abs(s.x-cx)<15+s.w/2&&s.y>p.y-34&&s.y-s.h<p.y+8){hit=true;s.hp--;s.flash=.12;s.vx=p.face*110;s.vy=-90;s.ground=false;burst(s.x,s.y-6,A.slimeColor[s.kind],6);if(s.hp<=0)pop(s);else sfx.hit()}
+    for(const s of run.slimes)if((s.state==='free'||s.state==='flee')&&Math.abs(s.x-cx)<15+s.w/2&&s.y>p.y-34&&s.y-s.h<p.y+8){hit=true;s.hp--;s.flash=.12;if(s.size!=='large'){s.vx=p.face*110;s.vy=-90;s.ground=false}burst(s.x,s.y-6,A.slimeColor[s.kind],6);if(s.hp<=0)pop(s);else sfx.hit()}
     if(!hit)beep(150,90,.05,'triangle',.03)}
   function shotStep(b,dt){
     b.life-=dt;b.vy+=300*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;
     const r=b.kind==='net'?11:5;
-    for(const s of run.slimes)if(s.state==='free'&&Math.abs(s.x-b.x)<s.w/2+r&&b.y>s.y-s.h-r&&b.y<s.y+r){b.life=0;
-      if(b.kind==='net'){s.state='net';s.t=X.netHold;s.vx=0;say('그물로 잡았어! F로 담기',s.x,s.y-22);sfx.pop()}
-      else{s.state='flee';s.t=X.coagulant.flee;s.hop=0;s.turn=0;burst(b.x,b.y,['#fff','#bccadb','#8d9bb0'],14);say('도망간다! 쫓아가!',s.x,s.y-22);sfx.hit()}return}
+    for(const s of run.slimes)if((s.state==='free'||(b.kind==='net'&&(s.state==='flee'||s.state==='solid')))&&Math.abs(s.x-b.x)<s.w/2+r&&b.y>s.y-s.h-r&&b.y<s.y+r){b.life=0;
+      if(b.kind==='net'){const got=R.netResult(s.size,s.state!=='free'),top=s.y-s.h-8;
+        if(got==='none'){burst(b.x,b.y,['#f1e2bd'],12);say('너무 커서 그물이 안 통해! 덫을 써 봐',s.x,top);sfx.hit();return}
+        s.state='net';s.charge=null;s.vx=0;s.tear=got==='tear';s.t=s.tear?X.netTear:X.netHold;say(s.tear?'그물을 찢고 있어! 응고제를 먼저 맞혀야 해':'그물로 잡았어! F로 담기',s.x,top);sfx.pop()}
+      else{s.state='flee';s.charge=null;s.steps=false;s.t=X.coagulant.flee;s.hop=0;s.turn=0;burst(b.x,b.y,['#fff','#bccadb','#8d9bb0'],14);say('도망간다! 쫓아가!',s.x,s.y-22);sfx.hit()}return}
     if(rock(b.x,b.y)){b.life=0;burst(b.x,b.y,b.kind==='net'?['#f1e2bd']:['#fff','#bccadb'],7,60)}}
 
   /* F키: 가장 가까운 것 하나에만 반응한다. */
@@ -95,7 +108,7 @@ const CaveGame=(()=>{
       if(o.type==='exit')list.push({o,hold:G.exit.seconds,label:o.label});
       else if(o.type==='chest'&&!o.done)list.push({o,label:'상자 열기'});
       else if(!o.done&&(o.type==='ore'||o.type==='tree'))list.push({o,hold:G[o.type].seconds,label:run.names[o.drop]+(o.type==='ore'?' 캐기':' 베기')})}
-    for(const s of run.slimes)if(near(s.x,s.y,26)){if(s.state==='solid')list.push({o:s,slime:true,hold:G.dismantle.seconds,label:'굳은 슬라임 해체'});if(s.state==='net'||s.state==='trap')list.push({o:s,slime:true,label:X.slimes[s.kind].name+' 담기'})}
+    for(const s of run.slimes)if(near(s.x,s.y,26)){if(s.state==='solid')list.push({o:s,slime:true,hold:G.dismantle.seconds,label:'굳은 슬라임 해체'});if((s.state==='net'&&!s.tear)||s.state==='trap')list.push({o:s,slime:true,label:X.sizes[s.size].name+' '+X.slimes[s.kind].name+' 담기'})}
     for(const t of run.traps)if(!t.slime&&near(t.x,t.y,12))list.push({o:t,trap:true,label:'덫 거두기'});
     const pos=q=>Math.abs((q.o.px??q.o.x)-p.x)+(q.trap?14:0)-(q.slime?8:0);
     return list.sort((a,b)=>pos(a)-pos(b))[0]||null}
@@ -104,7 +117,7 @@ const CaveGame=(()=>{
     if(q.trap){run.traps.splice(run.traps.indexOf(o),1);run.ammo.trap++;hud();return}
     if(q.slime){
       if(o.state==='solid'){burst(o.x,o.y-8,['#fff','#bccadb',...A.slimeColor[o.kind]],20,120);sfx.pop();give(o.drop,G.dismantle.amount,o.x,o.y-18);gone(o);return}
-      run.traps=run.traps.filter(t=>t.slime!==o);run.caught.push({kind:o.kind,drop:o.drop});say(X.slimes[o.kind].name+' 생포!',o.x,o.y-22);sfx.chest();gone(o);return}
+      run.traps=run.traps.filter(t=>t.slime!==o);run.caught.push({kind:o.kind,size:o.size,drop:o.drop});say(X.slimes[o.kind].name+' 생포!',o.x,o.y-22);sfx.chest();gone(o);return}
     if(o.type==='exit'){finish(true);return}
     o.done=true;run.actions++;
     if(o.type==='chest'){
@@ -165,7 +178,7 @@ const CaveGame=(()=>{
     for(const s of run.slimes)if(seen(s.x,s.y)){
       const fr=s.state==='solid'?1:!s.ground?2:Math.sin(t*4+s.x)>.5?0:1,look=s.state==='trap'?'shut':s.state,z=M.depth(s.y/T);
       if(z>.2&&s.state==='free'){ctx.fillStyle='rgba(158,86,214,'+(.1+z*.22)+')';const r=s.w*.75+Math.sin(t*3+s.x)*2;for(const k of [1,.72]){ctx.beginPath();ctx.ellipse(s.x-vx,s.y-vy-s.h/2-1,r*k+3,r*k,0,0,7);ctx.fill()}}
-      if(s.flash>0)ctx.filter='brightness(2.2)';put(A.slime(s.kind,fr,look,s.drop),s.x+(s.state==='net'?Math.sin(t*30):0),s.y+2);ctx.filter='none';if(s.state==='trap')put(A.trap(true),s.x,s.y+2)}
+      if(s.flash>0)ctx.filter='brightness(2.2)';put(A.slime(s.kind,s.charge==='windup'?0:fr,look,s.drop,s.size,s.temper==='attack'),s.x+(s.state==='net'||s.charge==='windup'?Math.sin(t*30):0),s.y+2);ctx.filter='none';if(s.state==='trap')put(A.trap(true),s.x,s.y+2)}
     // 주인공
     const left=p.face<0,pose=p.climb?'climb'+((p.phase/9|0)%2):!p.ground?'jump':Math.abs(p.vx)>12?'run'+((p.phase/11|0)%4):'idle'+((t*1.6|0)%2);
     if(p.safe<=0||Math.floor(t*14)%2){
@@ -193,7 +206,7 @@ const CaveGame=(()=>{
   }
   function overlay(){
     const pct=(x,y)=>({left:(x-run.vx)/VW*100+'%',top:(y-run.vy)/VH*100+'%'}),pr=el('cavePrompt'),q=run.over||run.paused?null:run.target;
-    pr.hidden=!q;if(q){Object.assign(pr.style,pct(q.o.px??q.o.x,(q.o.py??q.o.y)-(q.o.type==='tree'?62:q.o.gate==='door'?54:34)));const text=(q.hold?'꾹 눌러 ':'')+q.label;if(pr.dataset.t!==text){pr.dataset.t=text;el('cavePromptText').textContent=text}el('cavePromptBar').style.width=(q.hold?clamp(run.hold/q.hold,0,1)*100:0)+'%'}
+    pr.hidden=!q;if(q){Object.assign(pr.style,pct(q.o.px??q.o.x,(q.o.py??q.o.y)-(q.slime?q.o.h+20:q.o.type==='tree'?62:q.o.gate==='door'?54:34)));const text=(q.hold?'꾹 눌러 ':'')+q.label;if(pr.dataset.t!==text){pr.dataset.t=text;el('cavePromptText').textContent=text}el('cavePromptBar').style.width=(q.hold?clamp(run.hold/q.hold,0,1)*100:0)+'%'}
     run.floats=run.floats.filter(f=>{f.t+=1/60;if(f.t>1.7){f.d.remove();return false}Object.assign(f.d.style,pct(f.x,f.y-f.t*12),{opacity:Math.min(1,(1.7-f.t)*3)});return true});
     el('caveCurse').style.width=run.curse/X.curse.max*100+'%';el('caveOil').style.width=run.oil/X.lamp.oil*100+'%';
     const trend=run.rate>.02?(run.rate>1?'▲▲':'▲'):run.rate<-.02?'▼':'';if(el('caveTrend').textContent!==trend)el('caveTrend').textContent=trend;
@@ -203,7 +216,7 @@ const CaveGame=(()=>{
   }
   function hud(){
     el('caveTools').innerHTML=TOOLS.map(t=>'<li class="'+(run.tool===t.id?'on ':'')+(run.ammo[t.id]?'':'none')+'"><kbd>'+t.key+'</kbd>'+t.name+'<b>'+run.ammo[t.id]+'</b></li>').join('');
-    el('caveBag').innerHTML=Object.entries(run.bag).filter(([,n])=>n).map(([id,n])=>'<li>'+run.icon(id,.42)+'<b>'+n+'</b></li>').join('')+run.caught.map(s=>'<li class="live"><img src="'+A.slimeURL(s.kind,s.drop)+'" alt="'+X.slimes[s.kind].name+'"></li>').join('')+(run.blueprints.length?'<li class="paper">📜<b>'+run.blueprints.length+'</b></li>':'')}
+    el('caveBag').innerHTML=Object.entries(run.bag).filter(([,n])=>n).map(([id,n])=>'<li>'+run.icon(id,.42)+'<b>'+n+'</b></li>').join('')+run.caught.map(s=>'<li class="live"><img src="'+A.slimeURL(s.kind,s.drop,s.size)+'" alt="'+X.slimes[s.kind].name+'"></li>').join('')+(run.blueprints.length?'<li class="paper">📜<b>'+run.blueprints.length+'</b></li>':'')}
   function banner(title,sub){const b=el('caveBanner');b.innerHTML='<strong></strong><span></span>';b.firstChild.textContent=title;b.lastChild.textContent=sub;b.classList.remove('show');void b.offsetWidth;b.classList.add('show')}
   function pause(on){if(!run||run.over)return;run.paused=on;keys.clear();mouse.aim=false;el('cavePause').hidden=!on;if(on)el('caveResume').focus();else el('caveCanvas').focus()}
   function finish(escaped){

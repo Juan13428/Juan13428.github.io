@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#543323"><title>환상공방 · 무구 제작</title><meta name="claude:search" content="대장간에서 무구를 만들어 파는 게임 환상공방(Mythic Forge)의 V0.7 프로토타입. 수직 동굴에서 재료와 도면을 찾고 슬라임을 생포한다. 무구마다 다른 미니게임으로 직접 만들어 별을 따고, 제작 레벨을 올려 더 높은 등급의 도면을 연다. 벚꽃이 핀 동양풍 공방 화면."><link rel="stylesheet" href="style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#543323"><title>환상공방 · 무구 제작</title><meta name="claude:search" content="대장간에서 무구를 만들어 파는 게임 환상공방(Mythic Forge)의 V0.8 프로토타입. 수직 동굴에서 재료와 도면을 찾고 슬라임을 생포한다. 무구마다 다른 미니게임으로 직접 만들어 별을 따고, 제작 레벨을 올려 더 높은 등급의 도면을 연다. 벚꽃이 핀 동양풍 공방 화면."><link rel="stylesheet" href="style.css"></head>
 <body>
 <div id="viewport"><main id="game" aria-label="환상공방 무구 제작">
 <div class="scene"></div><div class="shade"></div>
@@ -22,7 +22,7 @@
 <ul id="caveTools" class="cave-tools"></ul>
 <div class="cave-depth" aria-hidden="true"><i id="caveDepthDot"></i></div>
 <ul id="caveBag" class="cave-bag" aria-label="가방"></ul>
-<p class="cave-keys"><kbd>A</kbd><kbd>D</kbd>이동 <kbd>Space</kbd>점프 <kbd>W</kbd><kbd>S</kbd>사다리·내려가기 <kbd>F</kbd>채집·열기 <kbd>좌클릭</kbd>공격 <kbd>우클릭</kbd>누른 채 조준, 좌클릭 발사</p>
+<p class="cave-keys"><kbd>A</kbd><kbd>D</kbd>이동 <kbd>Space</kbd>점프 <kbd>W</kbd><kbd>S</kbd>사다리·내려가기 <kbd>F</kbd>채집·열기 <kbd>좌클릭</kbd>곡괭이 <kbd>우클릭</kbd>누른 채 조준, 좌클릭 발사</p>
 <button id="caveMenu" class="cave-menu" aria-label="잠깐 멈추기">Ⅱ</button>
 <div id="caveBanner" class="cave-banner" role="status"></div>
 <div id="cavePause" class="cave-pause" hidden><section><h2>잠깐 멈춤</h2><p>입구의 밧줄이나 맨 아래 바람길까지 가면 전부 가지고 나갈 수 있어. 여기서 포기하면 재료 절반을 잃어.</p><button class="gold-btn" id="caveResume">계속 탐험하기</button><button class="secondary-btn" id="caveGiveUp">포기하고 돌아가기</button></section></div>
