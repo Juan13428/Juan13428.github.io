@@ -36,26 +36,29 @@ const CaveArt=(()=>{
   /* 슬라임. 삼킨 것의 특징이 몸에 남는다 (S-01). */
   const SLIME={moss:['#4f9d54','#86d36c','#d3f5a2','#2f6644'],fur:['#a86d43','#d79a62','#f6d2a0','#6d4230'],frost:['#4b9ec9','#8ad6ee','#e4fbff','#2d6391'],ember:['#d8512f','#f78f3f','#ffe08a','#8c2a2a'],dragon:['#7a2f59','#b5487a','#f5a3b5','#47203f']};
   const DROP={dragonleather:'#c46a3e',fang:'#fff2d2',core:'#ff6a4d'};
-  function slime(kind,frame=1,look='free',drop=''){return once(['slime',kind,frame,look,drop].join(),()=>{
-    const big=kind==='dragon',w=big?28:21,h=(big?19:14)+(frame-1)*2,W=w+12,H=big?36:30,c=canvas(W,H),g=c.getContext('2d'),[m,l,hi,dk]=look==='solid'?['#8d9bb0','#bccadb','#f4fbff','#5a6680']:SLIME[kind],cx=W/2,by=H-2;
+  const SIZE={small:[14,9],medium:[21,14],large:[34,24]};
+  function slime(kind,frame=1,look='free',drop='',size='medium',mad=false){return once(['slime',kind,frame,look,drop,size,mad].join(),()=>{
+    const [w,h0]=SIZE[size],K=w/21,r=v=>Math.round(v*K),big=size==='large',h=h0+(frame-1)*(big?3:size==='small'?1:2),W=w+(w%2)+12,H=h0+r(9)+7,c=canvas(W,H),g=c.getContext('2d'),[m,l,hi,dk]=look==='solid'?['#8d9bb0','#bccadb','#f4fbff','#5a6680']:SLIME[kind],cx=W/2,by=H-2;
     const ww=w-(frame-1)*2;
-    if(kind==='dragon'){for(const s of[-1,1]){px(g,dk,cx+s*12-(s<0?5:0),by-h+4,5,7);px(g,m,cx+s*12-(s<0?4:1),by-h+5,4,3)}}
+    if(kind==='dragon'){for(const s of[-1,1]){const q=ww/2-1;px(g,dk,cx+s*q-(s<0?r(4):0),by-h+r(4),r(4),r(6));px(g,m,cx+s*q-(s<0?r(3):0),by-h+r(5),r(3),r(2))}}
     for(let y=0;y<h;y++){const t=y/(h-1),half=Math.round(ww/2*Math.sqrt(1-Math.pow(1-Math.min(1,t*1.15+.05),2.3))),yy=by-h+y;px(g,t>.8?dk:t>.55?m:l,cx-half,yy,half*2,1);if(t>.3&&t<.82){px(g,m,cx-half,yy,2,1);px(g,m,cx+half-3,yy,3,1)}}
     px(g,hi,cx-w/4-1,by-h+3,4,2);px(g,hi,cx-w/4-2,by-h+5,2,2);
     const top=by-h;
-    if(kind==='moss'){px(g,'#3f7a3c',cx-1,top-4,2,5);px(g,'#7cc65a',cx+1,top-6,5,3);px(g,'#a8e07c',cx-5,top-4,4,2)}
-    if(kind==='fur')for(let i=-3;i<=3;i++)px(g,i%2?hi:m,cx+i*3-1,top-2+Math.abs(i),2,4);
-    if(kind==='frost')for(const [x,n] of [[-6,5],[-1,8],[5,5]]){px(g,'#c8f3ff',cx+x,top+2-n,3,n);px(g,'#ffffff',cx+x,top+2-n,1,n)}
-    if(kind==='ember'){px(g,'#ffb13d',cx-3,top-5,7,7);px(g,'#ffef9c',cx-1,top-3,3,5);px(g,'#ffb13d',cx,top-8,2,4)}
-    if(big){for(const s of[-1,1]){px(g,'#f3dcae',cx+s*6-1,top-4,3,6);px(g,'#d3ad77',cx+s*7-1,top-6,2,3)}px(g,DROP[drop]||hi,cx-2,top+1,4,3)}
+    if(kind==='moss'){px(g,'#3f7a3c',cx-1,top-r(4),Math.max(1,r(2)),r(5));px(g,'#7cc65a',cx+1,top-r(6),r(5),r(3));px(g,'#a8e07c',cx-r(5),top-r(4),r(4),r(2))}
+    if(kind==='fur')for(let i=-3;i<=3;i++)px(g,i%2?hi:m,cx+r(i*3)-1,top-2+r(Math.abs(i)),r(2),r(4));
+    if(kind==='frost')for(const [x,n] of [[-6,5],[-1,8],[5,5]]){px(g,'#c8f3ff',cx+r(x),top+2-r(n),r(3),r(n));px(g,'#ffffff',cx+r(x),top+2-r(n),1,r(n))}
+    if(kind==='ember'){px(g,'#ffb13d',cx-r(3),top-r(5),r(7),r(7));px(g,'#ffef9c',cx-1,top-r(3),r(3),r(5));px(g,'#ffb13d',cx,top-r(8),r(2),r(4))}
+    if(kind==='dragon'){for(const s of[-1,1]){px(g,'#f3dcae',cx+r(s*5)-1,top-r(3),r(3),r(5));px(g,'#d3ad77',cx+r(s*6)-1,top-r(5),r(2),r(3))}px(g,DROP[drop]||hi,cx-r(2),top+1,r(4),r(3))}
     const ey=by-Math.round(h*.52),shut=look!=='free'&&look!=='flee';
-    for(const x of [cx-5,cx+4]){if(shut)px(g,INK,x-1,ey+1,4,1);else{px(g,INK,x,ey,2,3);px(g,'#fff',x,ey,1,1)}}
+    const ew=big?3:2,eh=big?5:size==='small'?2:3,ex=r(4.5);for(const x of [cx-ex-1,cx+ex-1]){if(shut)px(g,INK,x-1,ey+1,ew+2,1);else{px(g,INK,x,ey,ew,eh);px(g,mad?'#ff5a4a':'#fff',x,ey,big?2:1,big?2:1)}}
+    // 달려드는 슬라임은 눈썹이 치켜 올라간다
+    if(mad&&!shut)for(const s of[-1,1])for(let i=0;i<ew+2;i++)px(g,INK,cx+s*(ex-1+i-1)-(s<0?1:0),ey-2-(i>>1),1,big?2:1);
     if(look==='flee'){px(g,INK,cx-1,ey+3,3,2);px(g,'#cfe6ff',cx+w/2-4,ey-3,2,3)}else px(g,dk,cx-1,ey+3,3,1);
     if(look==='solid'){for(const [x,y,n] of [[-7,4,4],[-3,7,3],[3,3,5],[6,8,3]])px(g,'#ffffff',cx+x,top+y,1,n)}
     outline(c);
     if(look==='net'){for(let i=-w;i<w*2;i+=8)for(let y=0;y<h+3;y++){const a=i+y;for(const x of[a,w-a])if(x>=-2&&x<=w+1)px(g,'#f1e2bd',cx-w/2+x,top-2+y)}}
     return c})}
-  const slimeURL=(kind,drop)=>once('url'+kind+drop,()=>slime(kind,1,'free',drop).toDataURL());
+  const slimeURL=(kind,drop,size='medium')=>once('url'+kind+drop+size,()=>slime(kind,1,'free',drop,size).toDataURL());
   function trap(shut){return once('trap'+shut,()=>{const c=canvas(26,14),g=c.getContext('2d');px(g,'#6a4028',3,10,20,3);px(g,'#a56a40',3,10,20,1);for(let i=0;i<6;i++)px(g,'#cfd8e0',4+i*3,shut?3:7,2,shut?7:3);if(shut)px(g,'#8d98a8',3,2,20,2);return outline(c)})}
 
   /* 채집물 */

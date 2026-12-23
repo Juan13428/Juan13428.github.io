@@ -28,9 +28,13 @@
       return out;
     }
     /* 하루: 채집·상자·슬라임을 합쳐 dayNeeds번 이상 하고 돌아오면 지난다. 들어갔다 바로 나오는 것으로는 지나지 않는다. */
+    /* 큰 슬라임일수록 하루에 재료를 더 만든다. 크기가 없는 V0.7 저장은 중형으로 본다. */
+    const size=s=>X.sizes[s.size]?s.size:'medium',perDay=s=>X.sizes[size(s)].perDay,hold=s=>perDay(s)*X.farm.holdDays;
+    /* 그물이 통하는지: catch 잡힘, tear 찢고 나옴, none 튕겨 나감. coagulated는 응고제를 맞은 상태. */
+    const netResult=(sizeId,coagulated)=>({catch:'catch',never:'none',afterCoagulant:coagulated?'catch':'tear'})[X.sizes[sizeId].net];
     function passDay(state){
       state.day++;
-      for(const s of state.slimes)if(s.placed)s.ready=Math.min(X.farm.hold,s.ready+X.farm.perDay);
+      for(const s of state.slimes)if(s.placed)s.ready=Math.min(hold(s),s.ready+perDay(s));
     }
     const placed=state=>state.slimes.filter(s=>s.placed);
     function setPlaced(state,id,on){
@@ -54,12 +58,12 @@
       for(const [id,n] of Object.entries(kept))add(state.stock,id,n);
       state.coins+=run.coins;
       const slimes=run.slimes.map(s=>{
-        const one={id:state.nextSlimeId++,kind:s.kind,drop:s.drop,ready:0,placed:placed(state).length<X.farm.slots};
+        const one={id:state.nextSlimeId++,kind:s.kind,size:size(s),drop:s.drop,ready:0,placed:placed(state).length<X.farm.slots};
         state.slimes.push(one);return one;
       });
       return {kept,lost,slimes,day};
     }
-    return {curseRate,touchCurse,lamp,lampCost,canUpgradeLamp,upgradeLamp,openChest,passDay,placed,setPlaced,harvest,release,settle};
+    return {curseRate,touchCurse,lamp,lampCost,canUpgradeLamp,upgradeLamp,openChest,size,perDay,hold,netResult,passDay,placed,setPlaced,harvest,release,settle};
   }
   return {create,add};
 });
