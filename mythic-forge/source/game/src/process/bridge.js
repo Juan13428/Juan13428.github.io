@@ -17,7 +17,7 @@ const PlayBridge=(()=>{
  const params=()=>Object.fromEntries(ForgeData.spec(g.id).fields.map(f=>[f.key,g[f.key]]));
  const changes=()=>Object.fromEntries(Object.entries(params()).filter(([k,v])=>v!==current.base[k]));
  const phase=v=>{document.body.dataset.phase=v;};
- function note(){const tuned=Object.keys(changes()).length;$('#profileNote').textContent=tuned?'바꾼 값 '+tuned+'개가 다음 제작에도 유지돼.':'기본값을 쓰고 있어.';const tip=TIPS[g.id];$('#tip').textContent=tip?tip(g):'';}
+ function note(){const tuned=Object.keys(changes()).length;$('#profileNote').textContent=tuned?'바꾼 값 '+tuned+'개가 이 무구에 저장됐어. 개발자 실험실에서도 볼 수 있어.':'기본값을 쓰고 있어.';const tip=TIPS[g.id];$('#tip').textContent=tip?tip(g):'';}
  function attach(next){
   current=next;g.profileGeometry=ForgeData.copy(next.shape.geometry);g.profileMaterial=next.material;g.profileSlots=next.shape.slots;
   g.material=next.material.id;g.materialName=next.material.name+' · '+next.shape.name;

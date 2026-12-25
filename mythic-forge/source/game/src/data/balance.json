@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "PROTOTYPE",
-  "note": "임시값. 규칙 ID: GR-01~05, M-04, M-08, CL-07. 별 점수(cuts), 가격, 레벨 경험치는 OPEN-04·05라 시험용이다. cuts는 별 1개, 2개…를 얻는 최소 점수다.",
+  "note": "임시값. 규칙 ID: GR-01~05, M-04, M-08, CL-07. 별 점수(cuts), 가격, 레벨 경험치는 OPEN-04·05라 시험용이다. cuts는 별 1개, 2개…를 얻는 최소 점수다. 판매 가격 = (모든 재료 판매 비용 + 등급 추가 비용 price.grade) × 별 보너스 배율. 배율은 price.star에 별 0개부터 5개까지, 골든 별은 price.golden. 재료 판매 비용은 materials.json의 price.",
   "grades": {
     "common": {"name": "일반", "tier": 0, "maxStars": 1, "cuts": [60]},
     "rare": {"name": "희귀", "tier": 1, "maxStars": 2, "cuts": [0, 70]},
@@ -20,7 +20,11 @@
   },
   "starters": [0],
   "batch": {"fromStars": 3, "max": {"1": 5, "2": 5, "3": 5, "4": 8, "5": 10}},
-  "price": {"base": 40, "perTier": 25, "perStar": 30, "goldenStar": 240},
+  "price": {
+    "grade": {"common": 30, "rare": 50, "epic": 80, "legendary": 120, "ancient": 200, "mythic": 350},
+    "star": [1, 1.2, 1.4, 1.6, 1.8, 2],
+    "golden": 3
+  },
   "levels": [
     {"xp": 0, "grades": ["common"], "categories": [0]},
     {"xp": 15, "grades": ["rare"], "categories": [1]},

@@ -5,7 +5,7 @@
   else root.MasteryRules=factory();
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
   'use strict';
-  function create(B){
+  function create(B,materials){
     const grade=id=>B.grades[B.weaponGrades[id]];
     /* 골든 별은 평균이 아니라 모든 공정이 100점일 때만 나온다 (GR-02). */
     function stars(id,score,steps=[]){
@@ -19,8 +19,14 @@
       const need=batchStars(id);
       return need===null||best<need?0:B.batch.max[best];
     }
-    const basePrice=id=>B.price.base+grade(id).tier*B.price.perTier;
-    const salePrice=(id,n)=>basePrice(id)+n*(grade(id).golden?B.price.goldenStar:B.price.perStar);
+    const matches=(slot,m)=>slot.id?slot.id===m.id:m.group===slot.group&&m.grade===slot.grade&&(!slot.sub||slot.sub===m.sub);
+    const defaultItems=recipe=>recipe.slots.map(s=>materials.find(m=>matches(s,m)).id);
+    /* 판매 가격 = (모든 재료 판매 비용 + 등급 추가 비용) × 별 보너스 배율. 들인 재료값에 제작한 수고를 얹어 보상한다. */
+    function sale(recipe,n,items=defaultItems(recipe)){
+      const cost=items.reduce((sum,id)=>sum+materials.find(m=>m.id===id).price,0),bonus=B.price.grade[B.weaponGrades[recipe.id]];
+      const rate=n&&grade(recipe.id).golden?B.price.golden:B.price.star[n];
+      return {cost,bonus,rate,price:Math.round((cost+bonus)*Math.round(rate*100)/100)};
+    }
     function materialNeeds(items,count=1){
       return items.reduce((n,id)=>{if(id)n[id]=(n[id]||0)+count;return n;},{});
     }
@@ -39,16 +45,16 @@
       if(items.length!==recipe.slots.length||items.some(x=>!x))return {ok:false,error:'소재를 모두 선택해.'};
       const needed=materialNeeds(items,count);
       if(!Object.entries(needed).every(([m,n])=>(state.stock[m]||0)>=n))return {ok:false,error:'제작 재료가 부족해.'};
-      const direct=mode==='direct',n=direct?stars(id,score,steps):prev,price=salePrice(id,n);
+      const direct=mode==='direct',n=direct?stars(id,score,steps):prev,priced=sale(recipe,n,items),price=priced.price;
       const first=!state.craftCounts[id],best=Math.max(prev,n);
-      const created=Array.from({length:count},()=>({id:Date.now()+Math.random(),recipe:id,stars:n,score:direct?score:null,price,mode,steps}));
+      const created=Array.from({length:count},()=>({id:Date.now()+Math.random(),recipe:id,stars:n,score:direct?score:null,price,sale:priced,mode,steps}));
       Object.entries(needed).forEach(([m,k])=>state.stock[m]-=k);
       state.best[id]=best;
       state.craftCounts[id]=(state.craftCounts[id]||0)+count;
       state.weaponStock.push(...created);
-      return {ok:true,mode,count,score,steps,stars:n,prev,best,first,price,totalPrice:price*count,perfect:n===5||!!(grade(id).golden&&n),batchOpened:!batchLimit(id,prev)&&batchLimit(id,best)>0,created};
+      return {ok:true,mode,count,score,steps,stars:n,prev,best,first,price,sale:priced,totalPrice:price*count,perfect:n===5||!!(grade(id).golden&&n),batchOpened:!batchLimit(id,prev)&&batchLimit(id,best)>0,created};
     }
-    return {grade,stars,batchStars,batchLimit,basePrice,salePrice,materialNeeds,maxBatch,produce};
+    return {grade,stars,batchStars,batchLimit,sale,materialNeeds,maxBatch,produce};
   }
   return {create};
 });

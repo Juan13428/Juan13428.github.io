@@ -4,10 +4,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'..'),src=(...p)=>fs.readFileSync(path.join(root,'src',...p),'utf8');
 const load=f=>{const m={exports:{}};new Function('module',src('workshop',f))(m);return m.exports};
-const B=JSON.parse(src('data','balance.json')),M=load('mastery.js').create(B),C=load('craft-level.js').create(B);
-const game=src('workshop','game.js'),recipes=new Function('MF_BALANCE',"const B=MF_BALANCE,cats=B.categories;"+game.slice(game.indexOf('const exact='),game.indexOf('const defaults='))+'return recipes')(B);
-const byName=n=>recipes.find(r=>r.n===n),items=r=>r.slots.map((_,i)=>'m'+i);
-const fresh=(...known)=>({stock:{m0:99,m1:99,m2:99,m3:99},known,best:{},craftCounts:{},weaponStock:[],coins:0,craftLevelXp:0});
+const materials=JSON.parse(src('data','materials.json')).materials;
+const B=JSON.parse(src('data','balance.json')),M=load('mastery.js').create(B,materials),C=load('craft-level.js').create(B);
+const recipes=JSON.parse(src('data','weapons.json')).weapons;
+const byName=n=>recipes.find(r=>r.n===n),items=r=>r.slots.map(s=>materials.find(m=>s.id?m.id===s.id:m.group===s.group&&m.grade===s.grade).id);
+const fresh=(...known)=>({stock:Object.fromEntries(materials.map(m=>[m.id,99])),known,best:{},craftCounts:{},weaponStock:[],coins:0,craftLevelXp:0});
 
 { // 데이터: 무구마다 등급이 있고, 별 점수 칸 수가 최대 별과 같다
   assert.equal(recipes.length,16);
@@ -38,20 +39,20 @@ const fresh=(...known)=>({stock:{m0:99,m1:99,m2:99,m3:99},known,best:{},craftCou
   assert.deepEqual([0,1,2,3,4,5].map(n=>M.batchLimit(9,n)),[0,0,0,5,8,10]);assert.equal(M.batchLimit(5,1),0);
 }
 { // 신화: 모든 공정 100점만 골든 별, 못 얻으면 별 없음, 일괄 제작 없음 (GR-02~04)
-  const X=load('mastery.js').create({...B,weaponGrades:{...B.weaponGrades,99:'mythic'}}),r={id:99,slots:[1]},s=fresh(99);
+  const X=load('mastery.js').create({...B,weaponGrades:{...B.weaponGrades,99:'mythic'}},materials),r={id:99,slots:[{id:'iron'}]},s=fresh(99);
   assert.equal(X.stars(99,100,[{score:100},{score:99}]),0);assert.equal(X.stars(99,100,[{score:100},{score:100}]),1);
-  let p=X.produce(s,r,['m0'],'direct',1,99);assert.ok(p.ok);assert.equal(p.stars,0);
-  p=X.produce(s,r,['m0'],'direct',1,100);assert.ok(p.perfect);assert.equal(s.best[99],1);assert.equal(X.produce(s,r,['m0'],'batch',1).ok,false);
-  assert.ok(X.salePrice(99,1)>X.salePrice(9,5));
+  let p=X.produce(s,r,['iron'],'direct',1,99);assert.ok(p.ok);assert.equal(p.stars,0);
+  p=X.produce(s,r,['iron'],'direct',1,100);assert.ok(p.perfect);assert.equal(s.best[99],1);assert.equal(X.produce(s,r,['iron'],'batch',1).ok,false);
+  assert.ok(X.sale(r,1).price>X.sale(recipes[9],5).price);
 }
 { // 최고 별은 내려가지 않고, 일괄 제작은 최고 별로 나오며 별을 바꾸지 않는다 (M-01, B-01)
   const r=byName('은빛 창'),s=fresh(r.id);
-  assert.equal(M.produce(s,r,items(r),'batch',1).ok,false);assert.equal(s.stock.m0,99);
+  assert.equal(M.produce(s,r,items(r),'batch',1).ok,false);assert.equal(s.stock.mithril,99);
   let p=M.produce(s,r,items(r),'direct',1,90);assert.ok(p.batchOpened&&p.first);
   assert.equal(M.produce(s,r,items(r),'direct',1,10).stars,1);assert.equal(s.best[r.id],2);
-  p=M.produce(s,r,items(r),'batch',5);assert.equal(p.stars,2);assert.equal(s.stock.m0,99-7);assert.equal(s.best[r.id],2);
+  p=M.produce(s,r,items(r),'batch',5);assert.equal(p.stars,2);assert.equal(s.stock.mithril,99-7);assert.equal(s.best[r.id],2);
   assert.equal(M.produce(s,r,items(r),'batch',6).ok,false);assert.equal(M.produce(s,r,items(r),'direct',2,90).ok,false);
-  s.stock.m1=1;assert.equal(M.maxBatch(s,r.id,items(r)),1);assert.equal(M.produce(s,r,items(r),'batch',2).ok,false);
+  s.stock.wood=1;assert.equal(M.maxBatch(s,r.id,items(r)),1);assert.equal(M.produce(s,r,items(r),'batch',2).ok,false);
 }
 { // 도면: 없으면 못 만들고, 열린 무구의 도면만 배울 수 있다 (R-01, R-09)
   assert.deepEqual(B.starters.map(id=>recipes[id].n),['철단검']);
@@ -72,5 +73,14 @@ const fresh=(...known)=>({stock:{m0:99,m1:99,m2:99,m3:99},known,best:{},craftCou
   }
   assert.equal(C.progress(s.craftLevelXp).level,8);assert.equal(C.progress(9999).percent,100);
   const r=recipes[0],before=s.craftLevelXp;C.awardProduction(s,M.produce(s,r,items(r),'batch',5));assert.equal(s.craftLevelXp-before,B.levelXp.craft);
+}
+{ // 판매 가격 = (모든 재료 판매 비용 + 등급 추가 비용) × 별 보너스 배율
+  const price=n=>materials.find(m=>m.id===n).price,by=n=>{const r=byName(n);return M.sale(r,M.grade(r.id).maxStars)};
+  assert.deepEqual(by('청강검'),{cost:30,bonus:30,rate:1.2,price:72});assert.deepEqual(by('용아대검'),{cost:220,bonus:200,rate:2,price:840});
+  for(const r of recipes){const list=items(r),sum=list.reduce((n,id)=>n+price(id),0),max=M.grade(r.id).maxStars;
+    for(let n=0;n<=max;n++){assert.equal(M.sale(r,n,list).price,Math.round((sum+B.price.grade[B.weaponGrades[r.id]])*B.price.star[n]),r.n);if(n)assert.ok(M.sale(r,n).price>M.sale(r,n-1).price)}
+    assert.ok(M.sale(r,0).price>sum,r.n+': 재료값보다 싸다')}
+  const r=byName('은빛 창'),s=fresh(r.id),p=M.produce(s,r,items(r),'direct',1,90),b=M.produce(s,r,items(r),'batch',3);
+  assert.equal(p.price,126);assert.equal(b.totalPrice,378);assert.equal(s.weaponStock[0].price,126);
 }
 console.log('제작 규칙 검사 통과');
