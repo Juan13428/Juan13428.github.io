@@ -65,7 +65,7 @@
   function bindAgain(f){$('#labAgain').onclick=()=>{closeModal();f()};$('#labDone').onclick=closeModal}
   function craft(steps){const r=recipes[ui.weapon],full=steps.length===routeOf(r).steps.length;
     CraftFlow.start({name:r.n+' 시험',art:wa(r,.7,true),route:{...routeOf(r),steps},onQuit(){},onComplete(score,scores){const n=M.stars(r.id,score,scores);
-      open('lab-result','<div class="result"><h2>시험 결과 '+score+'점</h2>'+(full?stars(r,n,'stars'):'')+'<ul class="step-scores">'+scores.map(s=>'<li>'+s.name+'<b>'+s.score+'</b></li>').join('')+'</ul><p>'+(full?'판매가 '+M.salePrice(r.id,n)+'전. ':'')+'시험이라 게임 기록에는 남지 않아.</p></div>'+again());bindAgain(()=>craft(steps))}})}
+      open('lab-result','<div class="result"><h2>시험 결과 '+score+'점</h2>'+(full?stars(r,n,'stars'):'')+'<ul class="step-scores">'+scores.map(s=>'<li>'+s.name+'<b>'+s.score+'</b></li>').join('')+'</ul><p>'+(full?'판매가 '+saleText(r,M.sale(r,n))+'. ':'')+'시험이라 게임 기록에는 남지 않아.</p></div>'+again());bindAgain(()=>craft(steps))}})}
 
   /* 바꾼 값 모아 보기, 파일로 저장하고 불러오기 */
   const asText=()=>'환상공방 V'+document.body.dataset.version+' 실험실에서 바꾼 값\n'+S.list().map(c=>'- '+c.label+': '+c.from+' → '+c.to).join('\n');

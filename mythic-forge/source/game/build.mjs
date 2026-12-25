@@ -4,7 +4,7 @@ import path from 'node:path';
 const root=import.meta.dirname, at=(...p)=>path.join(root,...p);
 const read=(...p)=>fs.readFileSync(at('src',...p),'utf8');
 const write=(p,s)=>{fs.mkdirSync(path.dirname(at(p)),{recursive:true});fs.writeFileSync(at(p),s)};
-const VERSION='0.9.1';
+const VERSION='0.9.2';
 
 const routes=JSON.parse(read('data','craft-routes.json')), catalog=JSON.parse(read('minigames','catalog.json'));
 // 공방 재료와 형태를 미니게임 데이터 뒤에 붙인다. 미니게임 폴더는 실험실과 같은 내용으로 둔다.

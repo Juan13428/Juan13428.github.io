@@ -113,7 +113,9 @@
     const show=(path,v)=>{const f=fields.get(path);return f.type==='flow'?v.split(',').map(p=>forge.spec(p).name).join(', '):f.type==='pick'?f.options.find(([id])=>id===v)[1]:v+(f.unit||'')};
     const list=()=>Object.entries(changes).map(([path,v])=>({path,section:fields.get(path).section,label:fields.get(path).label,from:show(path,get(base,path)),to:show(path,v)}));
     /* V0.9는 공정을 순서 번호로 적었다. 이제 공정을 넣고 뺄 수 있어 공정 이름으로 적는다. */
-    const modern=saved=>Object.fromEntries(Object.entries(saved).map(([path,v])=>{
+    /* V0.9.1까지의 가격 항목은 공식이 바뀌어 없어졌다. */
+    const gone=/^balance\.price\.(base|perTier|perStar|goldenStar)$/;
+    const modern=saved=>Object.fromEntries(Object.entries(saved).filter(([p])=>!gone.test(p)).map(([path,v])=>{
       const m=path.match(/^(?:params\.(\d+)\.(\d+)\.(\w+)|routes\.routes\.(\d+)\.steps\.(\d+)\.weight)$/),w=m&&(m[1]??m[4]),p=m&&Object.keys(start[w]||{})[m[2]??m[5]];
       return [p?(m[1]?'params.'+w+'.'+p+'.'+m[3]:'steps.'+w+'.'+p+'.weight'):path,v];
     }));

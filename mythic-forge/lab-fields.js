@@ -19,7 +19,7 @@
       const grades=Object.entries(D.balance.grades).map(([id,g])=>[id,g.name]),cats=D.balance.categories.map((n,i)=>[i,n]);
       return [table('무구 목록',['무구','이름','등급','분류','열리는 레벨','최대 별','판매가','필요 재료'],D.weapons.map(w=>{const g=M.grade(w.id);return row({weapon:w.id},
         text('weapons.'+w.id+'.n',12),pick('balance.weaponGrades.'+w.id,grades),pick('weapons.'+w.id+'.cat',cats),
-        'Lv.'+C.unlockLevel(w),g.golden?'골든 1':String(g.maxStars),M.salePrice(w.id,0)+'~'+M.salePrice(w.id,g.maxStars)+'전',w.slots.map(s=>s.id?mats[s.id]:s.sub||rarity[s.grade]).join(', '))}),{sort:true}),
+        'Lv.'+C.unlockLevel(w),g.golden?'골든 1':String(g.maxStars),M.sale(w,g.cuts[0]>0?0:1).price+'~'+M.sale(w,g.maxStars).price+'전',w.slots.map(s=>s.id?mats[s.id]:s.sub||rarity[s.grade]).join(', '))}),{sort:true}),
       table('무구 설명',['무구','설명'],D.weapons.map(w=>row({weapon:w.id},text('weapons.'+w.id+'.desc',60))))]}},
     /* 제작 공정은 표 대신 작업대 화면(bench.js)으로 보여 준다. 여기 있는 표는 고칠 수 있는 칸의 목록이다. */
     {id:'process',name:'제작 공정',perWeapon:true,view:'bench',note:'',tables:({D,forge,weapon,fit})=>[
@@ -36,13 +36,15 @@
     {id:'levels',name:'제작 레벨',note:'등급과 분류가 열리는 레벨은 "등급과 별"에서 바꿔.',tables:({D,C})=>[
       table('레벨마다 필요한 경험치',['레벨','누적 경험치','열리는 것'],D.balance.levels.map((l,i)=>row('Lv.'+(i+1),i?num('balance.levels.'+i+'.xp',1,9999):'0',C.unlocks(i+1).join(', ')||'없음')),{half:true}),
       table('경험치를 얻는 방법',['행동','경험치'],[['blueprint','새 도면 찾기'],['craft','제작 한 번'],['firstCraft','처음 만든 무구'],['newStar','새로 딴 별 하나']].map(([k,n])=>row(n,num('balance.levelXp.'+k,0,100))),{half:true})]},
-    {id:'economy',name:'가격과 일괄 제작',note:'이미 만들어 둔 무구의 가격은 바뀌지 않고, 새로 만드는 것부터 적용돼.',tables:({D,M})=>[
-      table('판매 가격',['항목','값'],[['base','기본 가격'],['perTier','등급이 하나 오를 때마다'],['perStar','별 하나마다'],['goldenStar','골든 별']].map(([k,n])=>row(n,num('balance.price.'+k,0,99999,1,'전'))),{half:true}),
+    {id:'economy',name:'가격과 일괄 제작',note:'판매 가격 = (모든 재료 판매 비용 + 등급 추가 비용) × 별 보너스 배율. 이미 만들어 둔 무구의 가격은 바뀌지 않고, 새로 만드는 것부터 적용돼.',tables:({D,M})=>[
+      table('등급 추가 비용',['등급','추가 비용'],Object.keys(D.balance.grades).map(id=>row({grade:id},num('balance.price.grade.'+id,0,99999,1,'전'))),{half:true}),
+      table('별 보너스 배율',['별','보너스 배율'],[...D.balance.price.star.map((_,n)=>row(n?'별 '+n+'개':'별 없음',num('balance.price.star.'+n,0,100,.05,'배'))),row('골든 별',num('balance.price.golden',0,100,.05,'배'))],{half:true}),
+      table('재료 판매 비용',['재료','판매 비용'],D.materials.map((m,i)=>row({material:m.id},num('materials.'+i+'.price',0,99999,1,'전'))),{half:true}),
       table('일괄 제작',['내 최고 별','한 번에 만드는 수'],[1,2,3,4,5].map(n=>row('별 '+n+'개',num('balance.batch.max.'+n,1,10,1,'개'))),{half:true}),
-      table('등급별 가격 미리 보기',['등급',...[0,1,2,3,4,5].map(n=>n?'별 '+n:'별 없음')],Object.entries(D.balance.grades).map(([id,g])=>{const p=D.balance.price;return row({grade:id},...[0,1,2,3,4,5].map(n=>n<=g.maxStars?(p.base+g.tier*p.perTier+n*(g.golden?p.goldenStar:p.perStar))+'전':''))}))]},
-    {id:'materials',name:'재료',note:'처음 주는 개수는 "처음부터 하기"로 새로 시작할 때 적용돼.',tables:({D})=>{
+      table('무구별 판매가 미리 보기',['무구','재료 합','등급 추가',...[0,1,2,3,4,5].map(n=>n?'별 '+n:'별 없음')],D.weapons.map(w=>{const g=M.grade(w.id),{cost,bonus}=M.sale(w,0);return row({weapon:w.id},cost+'전',bonus+'전',...[0,1,2,3,4,5].map(n=>n<=g.maxStars&&(n||g.cuts[0]>0)?M.sale(w,n).price+'전':''))}),{sort:true})]},
+    {id:'materials',name:'재료',note:'처음 주는 개수는 "처음부터 하기"로 새로 시작할 때 적용돼. 판매 비용은 "가격과 일괄 제작"에서 바꿔.',tables:({D})=>{
       const groups={metal:'금속류',wood:'목재류',bio:'생물 소재',crystal:'결정·코어'},rarity=['','진귀','희귀','일반'];
-      return [table('재료 목록',['재료','이름','분류','희귀도','처음 주는 개수','쓰는 무구'],D.materials.map((m,i)=>row({material:m.id},text('materials.'+i+'.name',12),groups[m.group]+' · '+m.sub,rarity[m.grade],num('materials.'+i+'.qty',0,999,1,'개'),
+      return [table('재료 목록',['재료','이름','분류','희귀도','판매 비용','처음 주는 개수','쓰는 무구'],D.materials.map((m,i)=>row({material:m.id},text('materials.'+i+'.name',12),groups[m.group]+' · '+m.sub,rarity[m.grade],m.price+'전',num('materials.'+i+'.qty',0,999,1,'개'),
         D.weapons.filter(w=>w.slots.some(s=>s.id?s.id===m.id:s.group===m.group&&s.grade===m.grade&&(!s.sub||s.sub===m.sub))).length+'종')),{sort:true})]}},
     {id:'cave',name:'동굴 탐험',actions:[1,2,3].map(n=>({label:'등불 '+n+'단계로 탐험해 보기',run:'cave',arg:n})),note:'시간은 초야. 저주가 100이 되면 쓰러져.',tables:({D})=>{const X='exploration.',E=D.exploration,name=Object.fromEntries(D.materials.map(m=>[m.id,m.name]));return [
       table('지역',['지역','이름','슬라임 기본 체력','소형 비율','중형 비율','대형 비율'],E.zones.map((z,i)=>row((i+1)+'번째 지역',text(X+'zones.'+i+'.name',12),num(X+'zones.'+i+'.slimeHp',1,20),...['small','medium','large'].map(s=>num(X+'zones.'+i+'.sizes.'+s,0,20))))),
